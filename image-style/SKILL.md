@@ -65,6 +65,7 @@ A library of concrete styles for converting existing images. Each style keeps a 
 | [detective-conan](styles/detective-conan/STYLE.md) | TV anime cel art in the Detective Conan look, with thin black lines, flat cel shading, highlighted eyes, curled ears, and chunky glossy hair | Turning photos of people into Detective Conan-style anime frames that keep their faces and poses |
 | [ink-gouache-editorial](styles/ink-gouache-editorial/STYLE.md) | Editorial illustration with chunky broken black brush ink, opaque gouache fields, dry-brush grain, one vivid accent, and white paper | Turning street and building photos into lively travel-poster-style paintings |
 | [retro-dot-poster](styles/retro-dot-poster/STYLE.md) | Japanese retro flat illustration with rounded black outlines, limited flat colors, a black screen-print dot field, a thin English title, and small symbols on cream | Turning everyday photos into minimal retro posters with a title |
+| [linocut-art-print](styles/linocut-art-print/STYLE.md) | Hand-pulled linocut on cream paper with carved black masses, white gouge lines, one off-register muted color, a hand-carved uppercase title, and pencil edition marks | Turning photos of a single subject into gallery-style signed block prints |
 
 ## Convert an image
 
