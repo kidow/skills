@@ -63,6 +63,7 @@ A library of concrete styles for converting existing images. Each style keeps a 
 | [junji-ito](styles/junji-ito/STYLE.md) | Black-and-white horror manga with fine pen hatching, wide staring eyes, flowing ink hair, and subtle spiral patterns | Turning photos of people into eerie Junji Ito-style manga panels |
 | [blue-pen-illustration](styles/blue-pen-illustration/STYLE.md) | Decorative pen-and-ink drawing with supple dark-blue contours, restrained flat colors, stylized plants, and white paper | Turning street and building photos into calm travel-poster-style illustrations |
 | [detective-conan](styles/detective-conan/STYLE.md) | TV anime cel art in the Detective Conan look, with thin black lines, flat cel shading, highlighted eyes, curled ears, and chunky glossy hair | Turning photos of people into Detective Conan-style anime frames that keep their faces and poses |
+| [ink-gouache-editorial](styles/ink-gouache-editorial/STYLE.md) | Editorial illustration with chunky broken black brush ink, opaque gouache fields, dry-brush grain, one vivid accent, and white paper | Turning street and building photos into lively travel-poster-style paintings |
 
 ## Convert an image
 
