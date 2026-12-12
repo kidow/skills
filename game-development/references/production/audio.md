@@ -1,5 +1,28 @@
 # Sound cues and music transitions
 
+## Plan the cues
+
+Start from a playable sequence. List the sounds that explain a decision, confirm an action or establish a place. Leave room for silence. For each cue record its ID, trigger, start and stop conditions, intended feeling, duration, loop policy, priority, voice limit, source, license evidence, runtime path and review status. Reuse the project's existing audio tools and assets when suitable.
+
+## Choose a production tool
+
+| Task | Preferred starting point | When to change course |
+|---|---|---|
+| Instrumental background music | [Stable Audio 3 Small-Music](https://huggingface.co/stabilityai/stable-audio-3-small-music) for a short theme or loop candidate | Try [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) for a more structured arrangement or a vocal theme. If available, use songwriting to draft the ACE-Step prompt. A prompt alone is not an audio asset. |
+| Environmental beds and textured effects | [Stable Audio 3 Small-SFX](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) for material sounds, movement and ambience | Use the [sound generation guide](../audio/sound-generation.md) for alternative models, video synchronization and comparison tests. |
+| Short UI cues | Synthesize PCM with Python's math and wave modules. Shape a sine or triangle tone with a brief attack and decay, ending at zero. | Use recorded or generated material when the cue needs a recognizable physical texture. |
+| Editing and delivery | [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html) for trimming, fades, level analysis, resampling and encoding | Use an audio editor for manual loop points or repairs that require listening and waveform inspection. |
+
+The two small models share the [Stable Audio 3 library](https://github.com/Stability-AI/stable-audio-3). Select the matching small-music or small-sfx preset. Check available tools, checkpoint access and [current license terms](https://stability.ai/license) for the intended use. Render one representative cue locally before batching. Record the model revision, prompt, seed when supported and processing steps.
+
+If a model is unavailable, use original procedural cues, cleared assets or clearly labeled placeholders. Do not silently switch to a paid API, transmit private material or accept model agreements. Keep generators and model weights out of the shipped game unless runtime generation is an explicit requirement.
+
+## Build and verify the mix
+
+For a music brief, specify scene, player emotion, tempo, meter, instrumentation, motif, intensity and transition points. For example, eight bars of 4/4 at 120 BPM span 16 seconds. Treat this as a target. Check the rendered downbeats by ear before trimming. For adaptive layers, align the same musical timeline and test transitions at several intensities.
+
+Keep a lossless WAV master. Trim excess lead-in, preserve the initial transient and check tails. Match levels in context across music, ambience, dialogue, effects and UI buses. Avoid normalizing every cue to the same loudness. Use FFmpeg to export the chosen engine format, then audition the encoded file across repeated loop boundaries and during interruption.
+
 Map events to cues, priorities, concurrency limits, and visual equivalents. Define music behavior on pause, restart, and scene changes.
 
 Trigger several cues at once. Confirm important signals survive the mix, loops stop on exit, and volume settings persist. Repeat muted.

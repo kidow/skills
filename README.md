@@ -64,7 +64,7 @@ A collection of agent skills for discovering and exploring open source packages 
 
 ## Creative
 
-- **game-development** — Tracks game design, gameplay, production, playtesting, and release readiness in one engine-independent checklist.
+- **game-development** — Guides a game from a blank folder through prototyping, story and level design, production, testing, publishing, and live operations. Includes focused genre guides and optional Python tools for project records and release checks.
 
   ```bash
   npx skills@latest add kidow/skills/game-development

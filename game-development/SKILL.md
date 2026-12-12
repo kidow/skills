@@ -1,6 +1,6 @@
 ---
 name: game-development
-description: Start a game from scratch in an empty folder, even without an idea or engine. Plan, prototype, implement, balance, playtest, and review games across engines and platforms. Use for game design documents, gameplay features, production checklists, missing requirements, and release readiness.
+description: Start a game from scratch in an empty folder, even without an idea or engine. Plan, prototype, implement, balance, playtest, and review games across engines and platforms. Use for game design documents, gameplay features, production checklists, missing requirements, story and level design, packaging, publishing, live operations, and release readiness.
 ---
 
 # Game Development
@@ -13,8 +13,27 @@ Inspect the target directory, including hidden project markers and nested projec
 
 - Empty folder or notes only: if the premise is missing, read brainstorming first. If an idea exists, summarize the action, obstacle, feedback, stopping point, and one open question. Ask only for blocking choices, including device or engine when needed. Wait unless the user delegated those choices.
 - For planning, use game-design-document and stop at a brief and experiment plan. For a requested first build, use prototyping and the relevant platform. If the engine is delegated, explain the choice briefly.
-- Existing game: identify the milestone and affected behavior. trace the change through rules, presentation, persistence, and tests. Preserve unrelated behavior. Run relevant checks and exercise the changed path when possible.
+- Existing game: identify the milestone and affected behavior. Trace the change through rules, presentation, persistence, and tests. Preserve unrelated behavior. Run relevant checks and exercise the changed path when possible.
 
+## Manage the work
+
+For a new game, milestone change, resumed development or launch, use [lifecycle](references/workflow/lifecycle.md). Determine scope from the requested outcome. Keep one-off fixes focused. Stop at the requested deliverable, including when it is a plan or prototype.
+
+For ongoing implementation, inspect existing design, issue tracker and progress records first. Use [project records](references/templates/records.md) in docs/game/ when no equivalent exists. Update evidence and the next step at handoff. Avoid generating a document suite for an experiment.
+
+Ask before proceeding when a missing choice affects the premise, target, engine, art direction, monetization, large scope change, expense or public release. Reuse explicit decisions and delegated choices. Keep accounts, credentials, legal attestations and external publication under the owner's control. Never publish merely because a local check passed.
+
+If agency depends on knowledge or story order, route to narrative. If position, traversal or sightlines matter, route to levels. Surface these dependencies even when unnamed. Cross-check story and map changes together when they affect progression.
+
+## Task routes
+
+- [Discovery](references/discovery/market.md) and [experience design](references/design/experience.md) for positioning, motivation, pacing, onboarding and learning.
+- [Narrative](references/narrative/index.md), [levels](references/levels/index.md), [characters](references/characters/actors.md) and [content](references/content/catalog.md) for authored experiences. Follow only the relevant topic links.
+- [Engine selection](references/engines/index.md), [architecture](references/engineering/architecture.md), [saving](references/engineering/saves.md), [math](references/mathematics/models.md), [AI](references/ai/behavior.md) and [services](references/backend/services.md) for implementation.
+- [Asset pipeline](references/production/pipeline.md) for source-to-runtime workflows and presentation. [Business model](references/monetization/model.md) for pricing and entitlements.
+- [Quality](references/quality/release.md), [rights and disclosures](references/compliance/review.md), [marketing](references/marketing/store.md) and [publishing](references/publishing/index.md) for distribution. Consult the selected channel early for external lead times and again before submission.
+- [Measurement](references/analytics/events.md) and [operations](references/live-ops/operations.md) for improvements and incidents.
+- [Optional local tools](scripts/usage.md) for scaffolding, status, audits, economy experiments, asset checks and release evidence. All workflows also work manually. Use installed specialist skills when helpful and authorized, for example visualstorming for concepts or image-style for art direction. Do not require them.
 ## Select references
 
 Read only the linked files needed for the current decision. Use the descriptions below as the initial coverage check. Reassess when the task changes. Do not preload a directory.
@@ -22,7 +41,7 @@ Read only the linked files needed for the current decision. Use the descriptions
 - Combine genres by active mechanics. Use systems for shared rules. A genre alone never implies a shop, network play, or progression.
 - Example: for offline gains in a browser idle RPG, start with idle and economy. Add web for tab suspension, RPG only if character builds affect production.
 - If no genre fits, start with core-loop and select by behavior. Use multiple platforms only for actual targets.
-- For a full audit or release review, open audit and account for all 32 items across eight sections. For a focused review, inspect only affected topics. Update an existing checklist when requested, otherwise report in chat.
+- For a full audit or release review, open audit and account for all 32 items across eight sections. For a focused review, inspect only affected topics. For read-only audits report findings in chat.
 
 Track each applicable item with its status, evidence or acceptance test, and next action. Use **Open**, **Designed**, **Built**, **Verified**, **Deferred** (name the milestone), or **N/A** (give the reason). Identify unknowns explicitly. A design can be verified against a brief while gameplay remains untested.
 
@@ -36,6 +55,7 @@ Use only the references relevant to the current checklist item. The checks below
 - [game-design-document](references/workflow/game-design-document.md) — Scope, rules, or a design document
 - [prototyping](references/workflow/prototyping.md) — First playable build or risky mechanic
 - [playtesting](references/workflow/playtesting.md) — Player observation and iteration
+- [audit](references/workflow/audit.md) — Full audit or release readiness
 
 ### genres
 
@@ -106,7 +126,8 @@ Select the narrowest match for the current question. Read the shared genre guide
 
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback
 - [art](references/production/art.md) — Visual direction, sprites, and models
-- [audio](references/production/audio.md) — Sound cues and music transitions
+- [Audio production](references/production/audio.md) — Plan cues, choose local music and effects tools, prepare loops and verify the in-game mix
+- [Sound generation](references/audio/sound-generation.md) — Choose a local audio language model, diffusion model or video-to-Foley workflow for game effects and ambience
 - [ui-ux](references/production/ui-ux.md) — Navigation, controls, and accessibility
 - [optimization](references/production/optimization.md) — Frame time, memory, and runtime behavior
 
@@ -116,10 +137,6 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [mobile](references/platforms/mobile.md) — Touch and mobile lifecycle
 - [desktop](references/platforms/desktop.md) — Desktop windows and peripherals
 
-### workflow
-
-- [audit](references/workflow/audit.md) — Full audit or release readiness
-
 ## Finish
 
-Finish with what was checked, what remains unverified, and the next highest-impact action. Never infer fun from a passing build or claim a playtest without observation.
+Report the milestone reached, build identity where applicable, evidence, untested risks, and next decision. Separate playable, packaged, submitted, approved and publicly available. Never infer fun from a passing build or claim an unobserved playtest.
