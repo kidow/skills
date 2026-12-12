@@ -1,0 +1,59 @@
+# Full audit or release readiness
+
+### 1. Concept and scope
+
+- [ ] Define the audience, fantasy, distinctive interaction, and experience to avoid.
+- [ ] Set the smallest playable scope, exclusions, resource constraints, dependencies, and milestone exit criteria.
+- [ ] Identify the riskiest assumption about fun and the cheapest playable experiment that could disprove it.
+
+### 2. Rules and player agency
+
+- [ ] Map action → cost or risk → state change → perceptible feedback → next decision.
+- [ ] Specify goals, legal actions, timing, movement, camera, collisions, interactions, and invalid inputs as applicable.
+- [ ] Resolve success, failure, ties, simultaneous events, unwinnable states, undo, retry, and quit. Define what resets and what persists.
+- [ ] For opponents or simulations, define behavior, warning cues, counterplay, randomness, and reproducible scenarios.
+
+### 3. Content, progression, and balance
+
+- [ ] Sketch the first encounter, how the player practices, how challenges combine, and what mastery unlocks.
+- [ ] Inventory levels, encounters, puzzles, items, characters, dialogue, and endings as applicable. Define authoring and validation steps for repeatable content.
+- [ ] Record tunable values with units and expected ranges. Compare novice, typical, and expert paths for difficulty spikes, dominant strategies, and dead ends.
+- [ ] Trace reward sources, spending, caps, unlocks, and recovery from depletion. Check pacing over one session and across returns.
+
+### 4. Player journey and accessibility
+
+- [ ] Walk through launch, first meaningful action, instruction, play, pause, settings, results, restart, resume, and exit. Include loading, empty, and error states.
+- [ ] Map each action to supported devices. Check focus, remapping, touch targets, screen sizes, safe areas, and accidental repeated input.
+- [ ] Make goals and consequences readable. Check contrast, text scaling, non-color cues, subtitles, motion reduction, audio controls, and timing assistance where relevant.
+- [ ] Allow for translated text, font coverage, number formats, and accessible instructions.
+
+### 5. Art, sound, and feel
+
+- [ ] Define visual hierarchy, scale, palette, silhouettes, animation states, environment readability, and asset budgets.
+- [ ] Pair important actions with anticipation, response, and recovery. Tune input latency, camera motion, effects, sound, and optional haptics together.
+- [ ] Plan music transitions, sound priorities, mixing, mute behavior, and equivalent cues when playing silently.
+- [ ] Track asset origin, usage rights, attribution, placeholders, and replacements.
+
+### 6. Engineering and reliability
+
+- [ ] Establish build and run steps, target hardware, engine constraints, version control, and reproducible test builds.
+- [ ] Define who owns game state, transitions, input, simulation time, rendering, and content data. Check pause, focus loss, suspension, and repeated scene loads.
+- [ ] Specify save boundaries, version migration, interrupted writes, corruption recovery, and offline behavior. Test reopening after termination.
+- [ ] Set device-specific frame time, memory, loading, download, and battery goals where relevant. Profile demanding scenes on representative devices.
+
+### 7. Conditional systems
+
+- [ ] **Multiplayer** — define authority, matchmaking, synchronization, latency handling, disconnects, rejoining, fairness, and session termination.
+- [ ] **Accounts and community** — review identity, privacy, deletion, parental controls, moderation, reporting, and blocking.
+- [ ] **Commerce and ads** — trace consent, price display, cancellation, pending transactions, duplicate callbacks, restoration, and reward delivery.
+- [ ] **Live operations** — define event schedules, time zones, configuration changes, telemetry consent, support, rollback, and compatibility across versions.
+- [ ] **Platform services** — check permissions, sign-in failures, cloud save conflicts, achievements, leaderboards, and platform-specific submission requirements.
+
+### 8. Testing, launch, and maintenance
+
+- [ ] Automate deterministic rules and regressions. Exercise boundaries, unusual action order, repeated restarts, and long sessions.
+- [ ] Observe a new player without coaching. Record their first action, hesitation, understanding of outcomes, and voluntary retries. Separate observations from interpretations.
+- [ ] Test the packaged build on target devices, including clean install, update, save continuity, interruptions, and poor connectivity when applicable.
+- [ ] Review distribution assets, age ratings, disclosures, credits, licenses, crash reporting, release blockers, rollback, and post-launch ownership.
+
+- **Review** — lead with blockers, then omissions and deferred work. For each finding give player impact, evidence, and a concrete test or fix. Report coverage by heading for a full audit.

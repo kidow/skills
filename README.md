@@ -64,6 +64,12 @@ A collection of agent skills for discovering and exploring open source packages 
 
 ## Creative
 
+- **game-development** — Tracks game design, gameplay, production, playtesting, and release readiness in one engine-independent checklist.
+
+  ```bash
+  npx skills@latest add kidow/skills/game-development
+  ```
+
 - **create-product-demo** — Creates short feature-intro and how-to videos using the real product UI, covering step-by-step draft agreement, filming mockups, natural cursor, typing, and processing waits, and MP4 verification.
 
   ```
