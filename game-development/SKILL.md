@@ -1,11 +1,11 @@
 ---
 name: game-development
-description: Start a game from scratch in an empty folder, even without an idea or engine. Plan, prototype, implement, balance, playtest, and review games across engines and platforms. Use for game design documents, gameplay features, production checklists, missing requirements, and release readiness. 빈 폴더에서 첫 게임 시작, 게임 기획, 게임 제작, 밸런싱, 플레이테스트, 출시 전 누락 점검에 사용한다.
+description: Start a game from scratch in an empty folder, even without an idea or engine. Plan, prototype, implement, balance, playtest, and review games across engines and platforms. Use for game design documents, gameplay features, production checklists, missing requirements, and release readiness.
 ---
 
 # Game Development
 
-Keep track of what the player experiences, what the team has built, and what still needs proof. Respond in the user's language.
+Keep track of what the player experiences, what the team has built, and what still needs proof. Respond in the user's language. Match local genre terms to the English guides by gameplay mechanics. Ask for clarification only when ambiguity changes the work.
 
 ## Start
 
@@ -39,14 +39,59 @@ Use only the references relevant to the current checklist item. The checks below
 
 ### genres
 
+Select the narrowest match for the current question. Read the shared genre guides only for cross-cutting decisions. Sources illustrate individual mechanics. Prototype sizes, tuning examples and tests are suggested exercises.
+
 - [action](references/genres/action.md) — Real-time movement and reactions
 - [rpg](references/genres/rpg.md) — Character builds and role choices
-- [puzzle](references/genres/puzzle.md) — Constraint solving and level solvability
-- [idle](references/genres/idle.md) — Automation and offline progress
-- [roguelike](references/genres/roguelike.md) — Procedural runs and reset boundaries
 - [simulation](references/genres/simulation.md) — Interacting models and time steps
 - [strategy](references/genres/strategy.md) — Planning, trade-offs, and counterplay
-- [rhythm](references/genres/rhythm.md) — Beat synchronization and timing judgments
+
+#### Role-playing and shared worlds
+
+- [MMORPG](references/genres/mmorpg.md) — Shared worlds and persistence
+- [Action RPG](references/genres/action-rpg.md) — Execution and character builds
+- [Turn-based RPG](references/genres/turn-based-rpg.md) — Initiative and action costs
+- [Collection RPG](references/genres/collection-rpg.md) — Roster building and team composition
+
+#### Competitive play, exploration and runs
+
+- [Team and competitive shooters](references/genres/team-shooter.md) — Rounds and cooperation
+- [Extraction shooter](references/genres/extraction-shooter.md) — Returning safely and handling loss
+- [Looter shooter](references/genres/looter-shooter.md) — Reward pools and equipment choices
+- [AOS/MOBA](references/genres/moba.md) — Lane pressure and team objectives
+- [Open-world action/adventure](references/genres/open-world.md) — Exploration and world state
+- [Roguelike and roguelite](references/genres/roguelike.md) — Run variation and reset boundaries
+- [Sports](references/genres/sports.md) — Rules and control assistance
+- [Racing](references/genres/racing.md) — Handling and timekeeping
+- [Horror](references/genres/horror.md) — Tension and release
+- [Survival](references/genres/survival.md) — Scarcity and risk
+- [Sandbox and crafting](references/genres/sandbox-crafting.md) — Creation and combinations
+- [Fighting](references/genres/fighting.md) — Frame timing and input resolution
+
+#### Simulation, growth and session structure
+
+- [Strategy simulation](references/genres/strategy-simulation.md) — Production and expansion
+- [Management simulation](references/genres/management-simulation.md) — Bottlenecks and profitability
+- [Casual](references/genres/casual.md) — Short sessions and retries
+- [Idle](references/genres/idle.md) — Automation and returning to play
+- [Incremental](references/genres/incremental.md) — Reinvestment and growth rates
+
+#### Reasoning, music and tabletop
+
+- [Puzzle](references/genres/puzzle.md) — Rule discovery and solvability
+- [Deduction](references/genres/deduction.md) — Clues and hypotheses
+- [Social deduction](references/genres/social-deduction.md) — Hidden roles and discussion
+- [Rhythm and music](references/genres/rhythm.md) — Synchronization and chart design
+- [Card games and TCGs](references/genres/card-tcg.md) — Zones and effect resolution
+- [Board games](references/genres/board.md) — Legal moves and turn order
+- [Casino games](references/genres/casino.md) — Probability and settlement
+
+#### Mixed and unlisted genres
+
+- Treat AOS as MOBA. For roguelites, add progression when unlocks persist. For deck-building runs, combine card-tcg and roguelike only when both rules matter.
+- For shooters, select extraction-shooter for return and loss, looter-shooter for reward pools. For survival horror, select horror for tension, survival for depletion.
+- For casual and idle games, use casual for session friction, idle for autonomous progress, incremental for reinvestment (even with no offline gains). For puzzles and mysteries, select puzzle for legal moves, deduction for clues, social-deduction for hidden roles.
+- For tabletop games, use board for turn legality and casino only for chance-based settlement. For unlisted genres, ask what the player repeatedly decides, what changes, and what ends play. Start with core-loop and add only matching behavior.
 
 ### systems
 
