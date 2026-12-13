@@ -28,6 +28,7 @@
 - [ ] Map each action to supported devices. Check focus, remapping, touch targets, screen sizes, safe areas, and accidental repeated input.
 - [ ] Make goals and consequences readable. Check contrast, text scaling, non-color cues, subtitles, motion reduction, audio controls, and timing assistance where relevant.
 - [ ] Allow for translated text, font coverage, number formats, and accessible instructions.
+- [ ] Verify [typography acceptance](../typography/testing.md) for supported languages, including approved roles, fallback, dynamic numbers and distribution rights.
 
 ### 5. Art, sound, and feel
 

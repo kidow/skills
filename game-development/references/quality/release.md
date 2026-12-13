@@ -16,6 +16,8 @@ Retest the original reproduction and a neighboring path. Add a regression case w
 
 ## Release candidate
 
+Check [shipped typography](../typography/testing.md) and [font rights](../typography/licensing.md) against the exact package. Remove unauthorized previews and verify the actual replacement on target devices.
+
 Use the [milestone checklist](../testing/release.md) and [target matrix](../testing/compatibility.md) to select the required runs. Carry open verification gaps into the report.
 
 Run the [debugging guide's shipping checks](../engineering/debugging.md) on the exported artifact. Include package inspection and runtime evidence in the release report. Block distribution if development controls or test data remain accessible.

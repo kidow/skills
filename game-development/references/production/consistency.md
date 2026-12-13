@@ -10,6 +10,8 @@ Record the selected image as the visual anchor. Use it to prepare the representa
 
 ## Establish the reference set
 
+Link the approved [typography roles](../typography/hierarchy.md) and their actual font files to the selected UI. Check fallback fonts, numeric widths and effects against the approved samples.
+
 For an existing game, inspect any approved references before choosing examples. If approval is missing or the shipped assets conflict, compare existing candidates at matched scale. Include stable IDs, usage frequency, a typical scene and close-ups of outliers. Show what differs, recommend a representative set and wait for the owner's decision before applying it to new work. Popularity alone does not confer approval. Preserve existing assets and list legacy discrepancies separately. Do not silently restyle the backlog.
 
 For an exploratory prototype use explicitly temporary shapes if no art direction exists. Keep them out of the approved set. Before finished art, assemble one representative gameplay frame at target scale with real UI, background, actor and interactive object where applicable. Add one example per actual family, such as portraits, map tiles, icons, controls or effects. Avoid manufacturing categories the project does not need.

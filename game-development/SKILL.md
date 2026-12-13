@@ -81,7 +81,8 @@ Use the same neutral dashboard layout and fixed light palette across projects. K
 
 - [Map and stage approval](references/levels/index.md) — Obtain individual approval for every hand-authored layout. For [procedural maps](references/levels/generation.md), obtain approval of the rules and four representative seed previews together, then validate subsequent outputs automatically.
 
-- [Game UI](references/production/screens.md) — Once the art direction is approved, show four UI designs over the same gameplay scene and wait for the owner's choice before extending the interface.
+- [Game UI](references/production/screens.md) — After art approval, compare four UI layouts on the same scene and wait for the owner's choice.
+- [Typography](references/typography/index.md) — For every new game, consult the [font catalog](references/typography/catalog/index.md) and run a fresh web search for free and paid alternatives. Compare both sources before proposing four combinations on the chosen UI layout. Wait for approval before extending the interface. Confirm purchases separately. Use AI font generation only on request.
 
 - [Graphics production](references/production/art-production.md) — For new art, prefer AI image generation or procedural generation. Use external assets only where needed after confirming usage rights and consistency with the approved style.
 - [Character design](references/characters/actors.md) — Present four visual options per lead or key NPC for individual selection. Use the approved style for supporting characters without a separate design vote.

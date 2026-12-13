@@ -4,9 +4,9 @@
 
 When the UI direction is open, start from the approved art style. Capture one representative scene without the interface and reuse that exact background for all four designs. Keep the camera, game state, viewport, text, values, available actions and input method identical. For a UI-only game use the same content and task in all four.
 
-Render four distinct UI mockups labeled A–D in a 2×2 comparison. Provide individual views at the intended display size. Vary information hierarchy, placement, density, typography, icon treatment and control shapes within the approved visual language. Include only relevant elements such as the HUD, buttons, health bars or inventory. Check legibility, focus visibility, safe areas and obstruction of play in every option.
+Render four distinct UI mockups labeled A–D in a 2×2 comparison. Provide individual views at the intended display size. Vary information hierarchy, placement, density, icon treatment and control shapes within the approved visual language. Hold the provisional font family constant. Include only relevant elements such as the HUD, buttons, health bars or inventory. Check legibility, focus visibility, safe areas and obstruction of play in every option.
 
-Ask the owner to select a design and wait before producing other screens. If rendering is unavailable, report the blocker and leave the choice open. Record the selected mockup, layout rules, spacing, typography, control states and responsive behavior in the [reference set](consistency.md). Reuse it across screens and sessions without repeating the comparison unless the direction changes.
+Ask the owner to select a layout and wait. Then run the separate [four-way font comparison](../typography/selection.md) on that layout before producing other screens. If rendering is unavailable, report the blocker and leave the choice open. Record both approvals, layout rules, spacing, typography, control states and responsive behavior in the [reference set](consistency.md). Reuse approved choices across sessions unless their direction changes.
 
 ## Map screen behavior
 
