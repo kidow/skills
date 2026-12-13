@@ -16,7 +16,7 @@ Record the chosen clip, instrumentation, mood, tempo, meter, motifs and producti
 
 | Task | Preferred starting point | When to change course |
 |---|---|---|
-| Instrumental background music | [Stable Audio 3 Small-Music](https://huggingface.co/stabilityai/stable-audio-3-small-music) for a short theme or loop candidate | Try [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) for a more structured arrangement or a vocal theme. If available, use music-production to draft the ACE-Step prompt. A prompt alone is not an audio asset. |
+| Instrumental background music | [Stable Audio 3 Small-Music](https://huggingface.co/stabilityai/stable-audio-3-small-music) for a short theme or loop candidate | For a structured theme or vocals, use music-production with [ACE Music v1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash). Keep the ABC score for variations. Consider ACE-Step 1.5 for repainting a section. A prompt alone is not an audio asset. |
 | Environmental beds and textured effects | [Stable Audio 3 Small-SFX](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) for material sounds, movement and ambience | Use the [sound generation guide](../audio/sound-generation.md) for alternative models, video synchronization and comparison tests. |
 | Short UI cues | Synthesize PCM with Python's math and wave modules. Shape a sine or triangle tone with a brief attack and decay, ending at zero. | Use recorded or generated material when the cue needs a recognizable physical texture. |
 | Editing and delivery | [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html) for trimming, fades, level analysis, resampling and encoding | Use an audio editor for manual loop points or repairs that require listening and waveform inspection. |

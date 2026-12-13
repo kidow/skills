@@ -21,7 +21,8 @@ For generation keep a common brief of hook, sections, duration, groove, instrume
 
 | Target | Translation | Iterate |
 |---|---|---|
-| ACE-Step | [Custom Mode](../ace-step.md), [local comparison procedure](../REFERENCE.md) | hold seed and lyrics fixed when supported, change one control |
+| ACE Music v1 Flash (default) | [Caption, lyrics, controls and local execution](flash.md) | audition the opening while streaming, inspect the plan, reuse an approved ABC score for arrangement variations |
+| ACE-Step 1.5 | [Custom Mode](../ace-step.md), [local comparison procedure](../REFERENCE.md) | use compatible checkpoints for section repainting or LoRA personalization, keep source audio and edit ranges |
 | Suno | separate style descriptors from section-tagged lyrics, state vocal delivery and hook placement | compare a stripped arrangement against full chorus, record exact model and settings |
 | Udio | describe the scene, genre, rhythm section and vocal texture, separate custom words when supported | audition section boundaries, check continuity before extending |
 

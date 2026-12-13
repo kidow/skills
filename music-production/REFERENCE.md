@@ -1,4 +1,6 @@
-# Songwriting Reference (ACE-Step 1.5)
+# ACE-Step 1.5 reference and shared sound glossary
+
+For new AI generation use [ACE Music v1 Flash](references/flash.md). Only the [sound glossary](#sound-glossary) is shared across models. The Custom Mode controls, comparison API and prompt limits below apply to ACE-Step 1.5.
 
 ## Custom Mode Fields
 

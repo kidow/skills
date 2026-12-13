@@ -82,7 +82,7 @@ A collection of agent skills for discovering and exploring open source packages 
   npx skills@latest add kidow/skills/image-style
   ```
 
-- **music-production** — Manage one artist’s releases from songwriting and ACE-Step prompts through recording, artwork, distribution preparation and review. Includes a local CLI.
+- **music-production** — Manage one artist’s releases with ACE Music v1 Flash as the default for AI songwriting demos, from lyrics and editable scores through recording, artwork, distribution preparation and review. Includes a local project CLI.
 
   ```
   npx skills@latest add kidow/skills/music-production

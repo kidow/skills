@@ -1,6 +1,6 @@
 ---
 name: music-production
-description: Plan, write, compose, record, generate, mix, master and prepare music for release. Use for songwriting, lyrics, beats, instrumentals, ACE-Step, Suno or Udio prompts, genre discovery, MIDI, artist identity, album sequencing, cover art, credits, distribution preparation, campaigns and release reviews. Skip unrelated audio transcription and general video editing.
+description: Plan, write, compose, record, generate, mix, master and prepare music for release. Use for songwriting, lyrics, beats, instrumentals, ACE Music v1 Flash (acemusic), ABC scores, ACE-Step 1.5, Suno or Udio prompts, genre discovery, MIDI, artist identity, album sequencing, cover art, credits, distribution preparation, campaigns and release reviews. Skip unrelated audio transcription and general video editing.
 ---
 
 # Music production
@@ -10,8 +10,9 @@ Respond in the user's language. Start at the requested task. A lyric edit, beat 
 ## Choose a route
 
 - For a new identity, standalone track, album concept or sequencing, use [Artist and repertoire](references/artist.md). A track can stay unreleased or appear on several releases.
-- For a sound search, use [Genre families](references/genres.md) and the [sound glossary](REFERENCE.md). Offer local listening examples and [audition variations](scripts/usage.md).
-- For lyrics, scores, arranging, DAW work, AI generation, mix and master, use [Studio](references/studio.md). For ACE-Step prompts apply [Custom Mode](ace-step.md) and its exact output format. Keep the prompt-only shortcut.
+- For a sound search, use [Genre families](references/genres.md) and the [shared sound glossary](REFERENCE.md#sound-glossary). Offer local listening examples and [audition variations](scripts/usage.md).
+- For lyrics, scores, arranging, DAW work, mix and master, use [Studio](references/studio.md).
+- Default to [ACE Music v1 Flash](references/flash.md) for new AI song prompts, vocal or instrumental demos, streaming previews and score-led variations. Respect a named tool and preserve existing sessions. Use [ACE-Step 1.5](ace-step.md) for its Custom Mode, section repainting or LoRA workflows. For Suno and Udio see [Studio](references/studio.md). For prompt-only requests return just the selected model’s fields without running generation.
 - For format-specific checks, rights, artwork, distribution, campaigns or retrospective use [Release](references/release.md).
 - For persistent work run [the CLI](scripts/usage.md) from the artist root. Keep documents in Git and media local. Never stage media, credentials, contracts or unrelated changes. No app required.
 
