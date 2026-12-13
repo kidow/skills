@@ -47,6 +47,8 @@
 
 ### 7. Conditional systems
 
+- [ ] **[Records and rankings](../systems/leaderboards.md)** — check scope, comparability, ties, persistence and player visibility. For online play verify submissions, account isolation and outage recovery. Prove that unverified results cannot affect rewards or promotion. Rehearse season close and corrections when applicable.
+
 - [ ] **[Achievements](../systems/achievements.md)** — verify the scope decision. If included, prove every condition is reachable, check secrecy and one-time rewards, and reconcile the catalog with [target builds](../platforms/achievements.md). Revisit omitted features when distribution requirements change.
 
 - [ ] **Multiplayer** — define authority, matchmaking, synchronization, latency handling, disconnects, rejoining, fairness, and session termination.

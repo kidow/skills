@@ -58,6 +58,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+During planning for every game, [compare record and ranking options](references/systems/leaderboards.md) before committing scope. Ask one consequential unresolved question at a time. For included features use the [catalog](references/templates/leaderboard-catalog.md) and [record UI](references/screens/leaderboards.md). Load [online delivery](references/platforms/leaderboards.md), [competitive ratings](references/systems/competitive-ranking.md) and [season operations](references/live-ops/ranking-seasons.md) only when relevant.
+
 During planning for every game, [evaluate achievements](references/systems/achievements.md) against comparable games and target platforms before fixing scope. Present the recommendation and evidence. Ask only consequential unresolved decisions, one at a time. If included, use the [catalog](references/templates/achievement-catalog.md), [player UI](references/screens/achievements.md) and [platform integration](references/platforms/achievements.md) as needed.
 
 For Escape, in-game menus, interruptions or resume behavior, use the [pause menu guide](references/screens/pause.md). Research comparable games first and reuse approved UI and typography.
