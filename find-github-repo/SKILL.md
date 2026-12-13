@@ -1,67 +1,58 @@
 ---
 name: find-github-repo
-description: Search GitHub repositories by functionality using gh CLI, iteratively refining the query until the user finds the right one. Use when user wants to find a GitHub repository, library, or tool for a specific purpose, or says things like "is there a repo that does X", "find me a library for Y", or "recommend a tool for Z".
+description: Find and compare GitHub repositories by functionality using gh CLI. Use when someone wants an existing project, library, CLI, framework, or self-hosted tool for a specific task, including Korean requests like "이런 기능 있는 깃허브 레포 찾아줘". Verify feature support and recommend the closest fit.
 ---
 
 # GitHub Repository Finder
 
-## Quick Start
+## 1. Define the target
 
-Extract 2–4 keywords from user's description, then search:
+Identify the intended outcome, project type, required features, runtime, deployment constraints, and preferences. Keep hard requirements separate from preferences. If a missing detail changes what qualifies and cannot be inferred, ask one focused question before searching. Otherwise proceed in the user's language.
 
-```bash
-gh search repos "<keywords>" --sort stars --limit 10 \
-  --json name,description,url,stargazerCount,updatedAt
-```
+## 2. Search and refine
 
-## Workflow
-
-1. **Extract keywords** — pick nouns/verbs most specific to the desired functionality
-2. **Search** with `gh search repos`
-3. **Present results** as list (see Output Format)
-4. **Ask** with choices:
-   > "Did any of these match?
-   > A) Wrong language or runtime
-   > B) Too generic — need something more specific
-   > C) Wrong category (library / CLI / framework)
-   > D) Let me describe what I need
-   > E) Show more results"
-5. **Refine** based on answer → repeat from step 2
-6. **No limit** on rounds — keep going until user confirms they found it
-
-## Refinement Strategy
-
-| Choice | Action |
-|--------|--------|
-| A | Add `--language <lang>` filter, ask which language |
-| B | Add more specific terms to query |
-| C | Append "library" / "cli" / "framework" to query |
-| D | Re-extract keywords from user's new description |
-| E | Re-run with `--limit 20`, show next 10 results |
-
-## gh Search Options
+For open-ended discovery, prepare 3–5 short queries using English synonyms, domain terms, and alternative names for the task. Keep distinctive product names intact. Start with best match, then try a popularity pass and search READMEs for specific capabilities. Stop early for a verified exact match.
 
 ```bash
-# Basic
-gh search repos "<query>" --sort stars --limit 10
-
-# With language filter
-gh search repos "<query>" --language typescript --sort stars --limit 10
-
-# More results
-gh search repos "<query>" --sort stars --limit 20
-
-# Full JSON output
-gh search repos "<query>" --sort stars --limit 10 \
-  --json name,description,url,stargazerCount,updatedAt
+query='markdown to slides'
+fields='fullName,url,description,stargazersCount,language,pushedAt,isArchived,isFork,license'
+gh search repos "$query" --archived=false --limit 20 --json "$fields"
+gh search repos "$query" --archived=false --sort stars --limit 20 --json "$fields"
+gh search repos "presentation export" --match readme --archived=false --limit 20 --json "$fields"
 ```
 
-## Output Format
+- Use `--language typescript` only for an implementation-language constraint. Verify runtime compatibility separately. Include archived repositories when looking for a historical project.
+- Merge by case-insensitive `fullName`. Prefer upstream unless a fork offers a relevant difference. Remove obvious mismatches and keep uncertain candidates for review.
+- If results are sparse, drop optional filters and try broader terms. If noisy, add a distinguishing feature or project type. Preserve hard requirements during evaluation.
+- For more results, increase the limit or change queries and skip previously shown repositories. Apply feedback without repeating a fixed questionnaire.
+- If gh is unavailable, authentication fails, or rate limits intervene, use public GitHub search and repository pages when accessible. Report incomplete coverage and distinguish a failed lookup from zero matches. Never request tokens in chat.
 
-Present results as:
+## 3. Prioritize reading when needed
 
-- **owner/name** — description (⭐ N,NNN · updated YYYY-MM)  
-  https://github.com/owner/name
+For many costly candidates, use the `typesafe-ai` skill and Jev when available and permitted. Skip this step for small or clear result sets. Follow current [API guidance](https://docs.typesafe.ai/api.md). Send only a sanitized goal, public candidate IDs, titles, and short relevant excerpts. Omit secrets and private material.
 
-Sort by star count descending. If description is empty, note "(no description)".
-Format `updatedAt` as `YYYY-MM` (year and month only).
+Batch independent questions per candidate, each referencing its own excerpt. Use [Noul](https://docs.typesafe.ai/primitives/noul.md) for whether the excerpt directly addresses the required capability and [Score](https://docs.typesafe.ai/primitives/score.md) for evidence sufficiency (none, partial, sufficient). Keep confidence separate. Use these judgments only to order reading. Check primary sources and conflicting evidence even for low scores. If Jev fails, disclose it and continue manually.
+
+## 4. Verify and rank
+
+Inspect promising repositories before recommending them. Replace the example identifier with each result's full name.
+
+```bash
+repo='owner/name'
+gh repo view "$repo"
+gh repo view "$repo" --json url,isArchived,pushedAt,latestRelease,licenseInfo
+```
+
+- Check README usage examples, documentation, or source for each must-have. Link to specific evidence. Distinguish built-in support, plugins, workarounds, and unknowns. Label documentation-only findings accurately. Do not run downloaded code as part of discovery.
+- Check the last push, latest release, archive status, and license. Verify the license file if metadata is unclear. A recent push alone does not establish active maintenance.
+- Rank by verified requirements first, then preference fit, maintenance, and ease of adoption. Use stars as a tie-breaker. Keep partial matches separate if no candidate meets all requirements.
+
+## 5. Present the decision
+
+Lead with one recommendation and its decisive advantage, or explain the missing requirement if no match is verified. For comparisons, show 3–5 strong candidates when available. Never pad the list. For a known repository lookup, give the direct link and identifying evidence.
+
+| Repository | Stars | Last push | License | Fit | Evidence and limitation |
+|---|---:|---|---|---|---|
+| [owner/name](https://github.com/owner/name) | N | YYYY-MM | SPDX ID or unknown | High / Partial / Unverified | Link to usage example and state the main trade-off |
+
+Use `pushedAt` for the last push. Mark unavailable facts as unknown. End once the request is answered. Ask a follow-up only if a remaining choice materially changes the recommendation.
