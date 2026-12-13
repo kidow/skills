@@ -22,6 +22,8 @@
 
 ### 4. Player journey and accessibility
 
+- [ ] Reconcile the [screen inventory](../screens/index.md) and [settings records](../settings/index.md) against the current build on each target. Flag missing routes, inert controls, unverified recovery, unintended resets and stale exclusions. Link failures to reproduction steps and keep blocked checks open.
+
 - [ ] Walk through launch, first meaningful action, instruction, play, pause, settings, results, restart, resume, and exit. Include loading, empty, and error states.
 - [ ] Map each action to supported devices. Check focus, remapping, touch targets, screen sizes, safe areas, and accidental repeated input.
 - [ ] Make goals and consequences readable. Check contrast, text scaling, non-color cues, subtitles, motion reduction, audio controls, and timing assistance where relevant.

@@ -66,6 +66,8 @@ Ask the owner to approve the specific action, amount or cap, billing period and 
 
 ## Release scope and backlog
 
+Keep the [comparison evidence](../screens/research.md), [screen inventory](../screens/index.md) and [settings records](../settings/index.md) together in existing planning records. Link stable IDs from implementation tasks and playtest evidence. Reconcile included, deferred and excluded items at each milestone. Surface unresolved decisions individually.
+
 Use the existing tracker or a section of the roadmap. For a small project a short list in progress.md is enough. Record the approved release goal, required features, acceptance tests, exclusions and cut order separately from uncommitted ideas. Keep the prototype scope distinct from the first public release.
 
 For each idea capture a stable ID, player problem, evidence, expected benefit, smallest useful version, dependencies, effort range and uncertainty. Include content, integration, testing and ongoing support in the estimate. State what slips or must be cut to fit it. If effort is unknown, identify a small experiment instead of promising a date.

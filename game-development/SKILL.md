@@ -56,6 +56,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+For new games, [research comparable games](references/screens/research.md) before proposing the [screen inventory](references/screens/index.md) and [settings](references/settings/index.md). Show the evidence and scope during planning. Handle routine choices directly and ask one unresolved owner decision at a time. Preserve existing approval gates. For targeted changes load only affected routes.
+
 - [Game versioning](references/workflow/versioning.md) — Maintain the game version and changelog automatically as accepted features and fixes land. Preserve existing project conventions.
 
 - [Development debugging](references/engineering/debugging.md) — Build a basic debug environment with the first playable version of every game. Add controls for active mechanics automatically. Keep the management dashboard, ordinary play and debug sessions distinct. Verify that development tools are absent from the shipping artifact.

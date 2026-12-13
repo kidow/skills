@@ -10,6 +10,8 @@ Ask the owner to select a design and wait before producing other screens. If ren
 
 ## Map screen behavior
 
+Use the [screen inventory](../screens/index.md) and [option records](../settings/index.md) to map the selected scope to the approved interface. Link transitions to the corresponding records instead of maintaining a second checklist.
+
 Walk through the intended session and list only screens it needs. For each, record entry trigger, visible objective, primary action, back behavior, focus target, simulation clock, sound policy, persistence and recovery. Draw edges for interruptions and cancellations as well as success.
 
 | Screen family | Design decision | Regression to try |
