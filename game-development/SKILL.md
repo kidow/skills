@@ -58,6 +58,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+For Escape, in-game menus, interruptions or resume behavior, use the [pause menu guide](references/screens/pause.md). Research comparable games first and reuse approved UI and typography.
+
 For new games, [research comparable games](references/screens/research.md) before proposing the [screen inventory](references/screens/index.md) and [settings](references/settings/index.md). Show the evidence and scope during planning. Handle routine choices directly and ask one unresolved owner decision at a time. Preserve existing approval gates. For targeted changes load only affected routes.
 
 - [Game versioning](references/workflow/versioning.md) — Maintain the game version and changelog automatically as accepted features and fixes land. Preserve existing project conventions.

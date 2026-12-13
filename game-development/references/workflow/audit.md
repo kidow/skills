@@ -25,6 +25,7 @@
 - [ ] Reconcile the [screen inventory](../screens/index.md) and [settings records](../settings/index.md) against the current build on each target. Flag missing routes, inert controls, unverified recovery, unintended resets and stale exclusions. Link failures to reproduction steps and keep blocked checks open.
 
 - [ ] Walk through launch, first meaningful action, instruction, play, pause, settings, results, restart, resume, and exit. Include loading, empty, and error states.
+- [ ] Where an in-game menu exists, [verify pause and return](../screens/pause/testing.md) per mode. Check the actual clock, nested back actions, focus restoration and exit consequences.
 - [ ] Map each action to supported devices. Check focus, remapping, touch targets, screen sizes, safe areas, and accidental repeated input.
 - [ ] Make goals and consequences readable. Check contrast, text scaling, non-color cues, subtitles, motion reduction, audio controls, and timing assistance where relevant.
 - [ ] Allow for translated text, font coverage, number formats, and accessible instructions.
