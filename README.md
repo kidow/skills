@@ -130,7 +130,7 @@ A collection of agent skills for discovering and exploring open source packages 
 
 ## Finance
 
-- **stock-analysis** — Analyze a Korean stock by name with the pykrx MCP server and DART, assembling valuation, financial statements, investor flow, and short-selling into a single investment-value report with a weighted score.
+- **stock-analysis** — Analyze Korean and US stocks across three horizons in Quick, Standard or Deep mode. Compare earnings expectations, investment bank targets, and independent valuations including reverse DCF.
 
   ```
   npx skills@latest add kidow/skills/stock-analysis
