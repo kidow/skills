@@ -6,16 +6,10 @@ A collection of agent skills for discovering and exploring open source packages 
 
 ## Discovery
 
-- **find-github-repo** — Search GitHub repositories by functionality using gh CLI, iteratively refining the query until you find the right one.
+- **find-github-repo** — Compare GitHub repositories by verified feature support and maintenance. Check npm package details for JavaScript and TypeScript recommendations.
 
   ```
   npx skills@latest add kidow/skills/find-github-repo
-  ```
-
-- **find-npm-package** — Search npm packages by functionality using the npm registry API, iteratively refining the query until you find the right one.
-
-  ```
-  npx skills@latest add kidow/skills/find-npm-package
   ```
 
 ## Framework Scaffolding

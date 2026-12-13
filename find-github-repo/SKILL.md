@@ -1,6 +1,6 @@
 ---
 name: find-github-repo
-description: Find and compare GitHub repositories by functionality using gh CLI. Use when someone wants an existing project, library, CLI, framework, or self-hosted tool for a specific task, including Korean requests like "이런 기능 있는 깃허브 레포 찾아줘". Verify feature support and recommend the closest fit.
+description: Find and compare GitHub repositories by functionality using gh CLI. Use when someone wants an existing project, library, npm package, CLI, framework, or self-hosted tool for a specific task, including Korean requests like "이런 기능 있는 깃허브 레포 찾아줘". Verify feature support and check npm metadata for JavaScript and TypeScript packages.
 ---
 
 # GitHub Repository Finder
@@ -46,6 +46,17 @@ gh repo view "$repo" --json url,isArchived,pushedAt,latestRelease,licenseInfo
 - Check README usage examples, documentation, or source for each must-have. Link to specific evidence. Distinguish built-in support, plugins, workarounds, and unknowns. Label documentation-only findings accurately. Do not run downloaded code as part of discovery.
 - Check the last push, latest release, archive status, and license. Verify the license file if metadata is unclear. A recent push alone does not establish active maintenance.
 - Rank by verified requirements first, then preference fit, maintenance, and ease of adoption. Use stars as a tie-breaker. Keep partial matches separate if no candidate meets all requirements.
+
+### npm checks for JavaScript and TypeScript
+
+For each JS/TS recommendation, check whether the project publishes an npm package. For source-only projects, report npm as inapplicable. For packages:
+
+1. Get the exact name (including scope) from official installation instructions or the relevant package's `package.json`. In a monorepo, use the requested package's manifest.
+2. Run `npm view "$pkg@latest" name version deprecated repository --json` with that name as `pkg`. Compare the repository URL and any subdirectory with the upstream project. Flag missing or conflicting evidence and withhold installation advice until identity is verified.
+3. Check the version tagged `latest` for deprecation. If deprecated, surface the warning and investigate the suggested replacement. If recommending another version, verify it separately.
+4. For public packages, request `https://api.npmjs.org/downloads/point/last-week/<encoded-package-name>` with the full name URL-encoded. Use the returned `downloads` as a popularity signal only. Report failed lookups as unknown.
+
+Include the linked package name, latest version, deprecation status, repository match, and weekly downloads alongside each applicable result.
 
 ## 5. Present the decision
 
