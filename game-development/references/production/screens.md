@@ -1,0 +1,25 @@
+# Game screens as a state graph
+
+## Choose the interface direction
+
+When the UI direction is open, start from the approved art style. Capture one representative scene without the interface and reuse that exact background for all four designs. Keep the camera, game state, viewport, text, values, available actions and input method identical. For a UI-only game use the same content and task in all four.
+
+Render four distinct UI mockups labeled A–D in a 2×2 comparison. Provide individual views at the intended display size. Vary information hierarchy, placement, density, typography, icon treatment and control shapes within the approved visual language. Include only relevant elements such as the HUD, buttons, health bars or inventory. Check legibility, focus visibility, safe areas and obstruction of play in every option.
+
+Ask the owner to select a design and wait before producing other screens. If rendering is unavailable, report the blocker and leave the choice open. Record the selected mockup, layout rules, spacing, typography, control states and responsive behavior in the [reference set](consistency.md). Reuse it across screens and sessions without repeating the comparison unless the direction changes.
+
+## Map screen behavior
+
+Walk through the intended session and list only screens it needs. For each, record entry trigger, visible objective, primary action, back behavior, focus target, simulation clock, sound policy, persistence and recovery. Draw edges for interruptions and cancellations as well as success.
+
+| Screen family | Design decision | Regression to try |
+|---|---|---|
+| Title, profile, continue | Explain available saves, progress and destructive choices | Missing or incompatible save, cancel overwrite |
+| HUD and minimap | Prioritize urgent signals, preserve playable space, show offscreen cues | Small viewport, high contrast and several simultaneous alerts |
+| Inventory, equipment and shop | Compare changes before commitment and distinguish preview from ownership | Full bag, stale price, insufficient funds, repeated confirm |
+| Skills, quests and maps | Explain locked prerequisites, current step and next destination | Alternate path, completed objective before acceptance, respec |
+| Dialogue and tutorials | Preserve speaker, intent, readable timing and replay access | Long lines, skip, interruption, focus restoration |
+| Results, pause and retry | Clarify what was saved, earned or reset | Held input crossing a transition, repeat reward, quick retry |
+| Settings, loading and errors | Preview, apply, undo and recover without losing state | Device disconnect, invalid resolution, lost connection |
+
+Reuse the same status names, icon meanings, typography, spacing, sound cues and action order across screens. Test controller, pointer, touch and keyboard only where supported. Walk a complete session without audio, with expanded text and with reduced motion. Compare each screen and its states to the approved scene and [UI reference](consistency.md).

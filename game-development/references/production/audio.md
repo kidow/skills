@@ -4,6 +4,14 @@
 
 Start from a playable sequence. List the sounds that explain a decision, confirm an action or establish a place. Leave room for silence. For each cue record its ID, trigger, start and stop conditions, intended feeling, duration, loop policy, priority, voice limit, source, license evidence, runtime path and review status. Reuse the project's existing audio tools and assets when suitable.
 
+## Choose the musical direction
+
+When the game needs music and the direction is open, choose one representative gameplay scene and its intended emotional arc. Produce four distinct original samples, each 15–30 seconds long. Keep the scene, cue purpose and target duration consistent. Vary instrumentation, rhythm, tempo, texture or harmony enough to offer meaningful alternatives.
+
+Present four playable clips labeled A–D at comparable perceived loudness. Include a brief description of each and a way to replay them individually. Ask which direction the owner prefers and wait for their listening feedback. If rendering is unavailable, report the blocker and keep the decision open. Prompts and descriptions alone cannot replace listening.
+
+Record the chosen clip, instrumentation, mood, tempo, meter, motifs and production characteristics in the project direction record. Distinguish shared musical traits from scene-specific variations. For example, preserve a recognizable motif and instrument palette while changing pace for a quieter location. Include the selected clip in the initial reference set and reuse it across sessions. Do not repeat the four-way comparison for every track unless the owner reopens the direction.
+
 ## Choose a production tool
 
 | Task | Preferred starting point | When to change course |

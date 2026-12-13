@@ -1,6 +1,6 @@
 # Content authoring and validation
 
-Keep stable IDs, display string keys, tags, availability, version, asset references and owner for every definition. Keep runtime instances separate. Author in the project's existing format, validate a small batch, import into a test scene and review the result before producing more.
+Keep stable IDs, display text, tags, availability, version, asset references and owner for every definition. Use translation keys only when localization is in scope. Keep runtime instances separate. Author in the project's existing format, validate a small batch, import into a test scene and review the result before producing more.
 
 | Family | Required decisions | Failure to reproduce |
 |---|---|---|
@@ -15,4 +15,4 @@ Keep stable IDs, display string keys, tags, availability, version, asset referen
 
 Example batch: define ore, tile and a recipe consuming two ore per tile. Check zero, one and two ore, full inventory, canceled craft and save after completion. Reconcile total ore and tiles after retries.
 
-Check unique IDs, valid references, range and unit consistency, translation coverage, reachable prerequisites and missing assets. Reject or explicitly handle cycles. Maintain an ID migration table for retired content. Route quest transitions to [quests](../narrative/quests.md) and level sequences to [encounters](../levels/encounters.md).
+Check unique IDs, valid references, range and unit consistency, reachable prerequisites and missing assets. Check translation coverage for multilingual projects. Reject or explicitly handle cycles. Maintain an ID migration table for retired content. Route quest transitions to [quests](../narrative/quests.md) and level sequences to [encounters](../levels/encounters.md).

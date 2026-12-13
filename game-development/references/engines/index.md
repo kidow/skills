@@ -14,3 +14,9 @@ Use a representative spike with actual input, one asset, one save and a target e
 - [Canvas](canvas.md) for a small dependency-light 2D experience.
 
 These are starting points. Check toolchain versions locally before choosing commands. Continue with [architecture](../engineering/architecture.md) and the relevant [channel](../publishing/index.md).
+
+## Reproducible start
+
+Inspect engine markers, lockfiles, scripts, editor settings, export presets and CI before selecting tools. For each needed capability record the detected path or project command, actual version, supported target and one passing probe. Distinguish missing, installed, runnable and verified on target. Do not print credentials or machine-specific information in shared guides.
+
+For a blank project, confirm the chosen engine and target. Use that version's official starter in an empty directory. Pin dependencies, record the startup scene and configure the first input. Verify an input changes visible state, export to a clean directory and reopen the artifact outside the editor. Record commands, logs and deployment prerequisites. If the editor is unavailable, prepare portable data or rules and keep device verification explicitly open. Do not replace an agreed engine without asking.

@@ -53,6 +53,21 @@ def init(write):
             print("Would create", path)
 
 
+def progress(body):
+    print(body)
+    fields = {}
+    for line in body.splitlines():
+        if line.startswith("- ") and ":" in line:
+            label, value = line[2:].split(":", 1)
+            fields[label.strip()] = value.strip()
+    missing = [name for name in ("Goal", "Stage", "Evidence", "Last test", "Next")
+               if not any(c.isalnum() for c in fields.get(name, ""))
+               or fields[name].upper() in {"PENDING", "TODO", "TBD", "N/A"}]
+    if missing:
+        raise ValueError("Incomplete handoff: " + ", ".join(missing))
+    print("Resume with:", fields["Next"])
+
+
 def check(body, expected, release=False):
     seen = set()
     pending = set(expected)
@@ -64,7 +79,12 @@ def check(body, expected, release=False):
             raise ValueError(f"Duplicate or unknown check: {item}")
         seen.add(item)
         allowed = {"Verified"} if release else {"Verified", "N/A"}
-        if status in allowed and evidence.upper() not in {"", "PENDING", "TODO", "TBD"}:
+        if (status in allowed and any(c.isalnum() for c in evidence)
+                and evidence.upper() not in {"PENDING", "TODO", "TBD", "N/A", "NONE"}):
+            if evidence.startswith("file:"):
+                proof = Path(evidence[5:].strip())
+                if not proof.is_file() or not proof.stat().st_size:
+                    raise ValueError(f"Missing or empty evidence: {proof}")
             pending.remove(item)
     for item in sorted(pending):
         print("Unresolved:", item)
@@ -73,19 +93,132 @@ def check(body, expected, release=False):
     print("Record complete. Evidence still requires human review.")
 
 
-def release(path):
-    if not path.is_file() or path.stat().st_size == 0:
-        raise ValueError("Expected a nonempty candidate file.")
+def file_digest(path):
     digest = hashlib.sha256()
     with path.open("rb") as artifact:
         for block in iter(lambda: artifact.read(65536), b""):
             digest.update(block)
-    line = "SHA256 " + digest.hexdigest()
+    return digest.hexdigest()
+
+
+def candidate_digest(path):
+    if path.is_symlink():
+        raise ValueError("Use a real artifact, not a symlink.")
+    if path.is_file() and path.stat().st_size:
+        return file_digest(path)
+    if not path.is_dir():
+        raise ValueError("Expected a nonempty file or build directory.")
+    entries = []
+    for child in sorted(path.rglob("*")):
+        if child.is_symlink() or not (child.is_file() or child.is_dir()):
+            raise ValueError(f"Unsupported build entry: {child}")
+        if child.is_file():
+            entries.append((child.relative_to(path).as_posix(), file_digest(child)))
+    if not entries:
+        raise ValueError("Empty build directory.")
+    data = json.dumps(sorted(entries), separators=(",", ":")).encode("utf8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def release(path):
+    line = "SHA256 " + candidate_digest(path)
     print(line)
     body = (ROOT / "release-checklist.md").read_text(encoding="utf8")
     if [s for s in body.splitlines() if s.startswith("SHA256 ")] != [line]:
         raise ValueError("Missing or changed candidate digest. Recheck this build.")
+    check((ROOT / "audit.md").read_text(encoding="utf8"), prompts())
+    review_sync(False)
     check(body, RELEASE, release=True)
+
+
+def local_path(name):
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Expected a project-relative path.")
+    path = Path(name)
+    if (path.is_absolute() or ".." in path.parts or path == Path(".")
+            or any(p.is_symlink() for p in (path, *path.parents))):
+        raise ValueError(f"Invalid review path: {name}")
+    return path
+
+
+def review_snapshot(groups):
+    if not isinstance(groups, dict) or not groups:
+        raise ValueError("Specify at least one review family.")
+    snapshot = {}
+    for family, group in groups.items():
+        if not isinstance(group, dict) or not family.strip():
+            raise ValueError("Invalid review family.")
+        for key in ("references", "sources"):
+            if not isinstance(group.get(key), list) or not group[key]:
+                raise ValueError(f"Missing {key} for {family}")
+        refs = {name: candidate_digest(local_path(name)) for name in group["references"]}
+        for name in group["sources"]:
+            root = local_path(name)
+            if root == ROOT or root in ROOT.parents:
+                raise ValueError("Keep the review record outside scanned directories.")
+            for path in sorted(root.rglob("*")) if root.is_dir() else [root]:
+                if path.is_symlink():
+                    raise ValueError(f"Symlink in review source: {path}")
+                if not path.is_file():
+                    continue
+                if path == ROOT / "review.json":
+                    raise ValueError("Cannot track the review record itself.")
+                key = path.as_posix()
+                if key in snapshot:
+                    raise ValueError(f"Overlapping review sources: {key}")
+                snapshot[key] = dict(family=family, references=refs, sha256=file_digest(path))
+    return snapshot
+
+
+def reconcile(snapshot, previous):
+    result = {}
+    for key in sorted(set(snapshot) | set(previous)):
+        old = previous.get(key, {})
+        if not isinstance(old, dict) or (old and "status" not in old):
+            raise ValueError(f"Invalid review row: {key}")
+        if key not in snapshot:
+            result[key] = {**old, "status": "Removed"}
+        elif old.get("snapshot") != snapshot[key] or old.get("status") == "Removed":
+            result[key] = {"snapshot": snapshot[key], "status": "Pending", "checks": []}
+        else:
+            result[key] = dict(old)
+    return result
+
+
+def review_sync(write):
+    path = local_path((ROOT / "review.json").as_posix())
+    data = json.loads(path.read_text(encoding="utf8"))
+    if not isinstance(data, dict) or not isinstance(data.get("items", {}), dict):
+        raise ValueError("Invalid review record.")
+    items = reconcile(review_snapshot(data.get("families")), data.get("items", {}))
+    if not items:
+        raise ValueError("No review files found. Check source paths.")
+    pending = []
+    for key, row in items.items():
+        if row["status"] == "Verified":
+            proof = row.get("proof", {})
+            checks = row.get("checks")
+            if (not isinstance(proof, dict) or not proof
+                    or not isinstance(checks, list) or not checks
+                    or not all(isinstance(c, dict) and c.get("rule") and c.get("observed")
+                               and c.get("passed") is True for c in checks)
+                    or not all(local_path(p).is_file() and local_path(p).stat().st_size
+                               and file_digest(local_path(p)) == digest
+                               for p, digest in proof.items())):
+                row["status"] = "Pending"
+        if row["status"] != "Verified":
+            pending.append(key)
+            print(row["status"], key)
+    if write and data.get("items") != items:
+        data["items"] = items
+        temp = path.with_suffix(".json.tmp")
+        with temp.open("x", encoding="utf8") as stream:
+            json.dump(data, stream, indent=2, ensure_ascii=False)
+            stream.write("\n")
+        temp.replace(path)
+    if pending:
+        raise ValueError(f"{len(pending)} items need review.")
+    print("Recorded checks and file hashes match. Content requires separate review.")
 
 
 def assets(path):
@@ -136,7 +269,10 @@ def main():
     sub = cli.add_subparsers(dest="task", required=True)
     sub.add_parser("init-project").add_argument("--write", action="store_true")
     sub.add_parser("check-progress")
+    sub.add_parser("dashboard")
     sub.add_parser("audit-project")
+    sub.add_parser("review-sync").add_argument("--write", action="store_true")
+    sub.add_parser("digest").add_argument("path", type=Path)
     sub.add_parser("release-check").add_argument("artifact", type=Path)
     sub.add_parser("validate-assets").add_argument("manifest", type=Path)
     sim = sub.add_parser("simulate-economy")
@@ -146,10 +282,17 @@ def main():
     args = cli.parse_args()
     if args.task == "init-project":
         init(args.write)
+    elif args.task == "dashboard":
+        from dashboard import generate
+        generate(ROOT)
     elif args.task == "check-progress":
-        print((ROOT / "progress.md").read_text(encoding="utf8"))
+        progress((ROOT / "progress.md").read_text(encoding="utf8"))
     elif args.task == "audit-project":
         check((ROOT / "audit.md").read_text(encoding="utf8"), prompts())
+    elif args.task == "review-sync":
+        review_sync(args.write)
+    elif args.task == "digest":
+        print(candidate_digest(args.path))
     elif args.task == "release-check":
         release(args.artifact)
     elif args.task == "validate-assets":

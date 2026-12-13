@@ -11,28 +11,90 @@ Keep track of what the player experiences, what the team has built, and what sti
 
 Inspect the target directory, including hidden project markers and nested projects. Preserve existing work. Ask which project to use if ambiguous. Reuse decisions from the user's request, notes, scenes, configuration, and tests.
 
-- Empty folder or notes only: if the premise is missing, read brainstorming first. If an idea exists, summarize the action, obstacle, feedback, stopping point, and one open question. Ask only for blocking choices, including device or engine when needed. Wait unless the user delegated those choices.
+- Empty folder or notes only: use the [adaptive interview](references/workflow/brainstorming.md). Ask one relevant question per turn with concrete choices, a reasoned recommendation and room for a custom answer. Wait for the response, then adapt the next question. Skip resolved, delegated and irrelevant decisions. Stop once the core brief and next experiment are clear.
 - For planning, use game-design-document and stop at a brief and experiment plan. For a requested first build, use prototyping and the relevant platform. If the engine is delegated, explain the choice briefly.
+- For a new game, confirm the core brief before implementation. Reuse decisions already supplied or delegated. Run automated checks first, then give the owner a playable prototype and wait for their firsthand [playtest feedback](references/workflow/playtesting.md). Apply feedback and retest before expanding detailed design under the [lifecycle](references/workflow/lifecycle.md).
 - Existing game: identify the milestone and affected behavior. Trace the change through rules, presentation, persistence, and tests. Preserve unrelated behavior. Run relevant checks and exercise the changed path when possible.
 
 ## Manage the work
+
+For decisions not covered by an existing agreement or a specific approval rule, use the following boundary throughout development:
+
+- If the choice changes the game's direction or what players see, hear, control or experience, explain the trade-off, recommend an option and ask one question. Wait for the owner's answer before changing the affected behavior.
+- Make routine technical decisions independently within the agreed design. Examples include organizing modules, adding regression tests and optimizing a scene without changing its appearance or timing. Verify that player-facing behavior is preserved. If a technical constraint requires a visible compromise, bring that decision back to the owner.
+- Keep all explicit review and approval steps in force, including feature acceptance. Reuse recorded decisions and avoid asking again unless the scope or relevant constraints change.
+
+When a game needs persistent progress, ask the owner to choose the [save strategy](references/engineering/saves.md) for that game before implementing it. Reuse an explicit project decision. Do not assume local, cloud or hybrid storage by default.
+
+Start new games in one language. Use the agreed language or ask if unclear. Defer translation keys, locale catalogs, language selectors and multilingual testing until another language is requested or required. Preserve existing localization in ongoing projects. For single-language audits, check readability, fonts and formatting in the supported language only. Treat storefront language requirements separately.
+
+Triage [bugs](references/quality/release.md) as soon as they surface. Interrupt feature work for critical defects, fix and verify them first. Record other issues and prioritize by impact, frequency and available workarounds. Disclose outstanding issues at feature review.
+
+After implementing each feature, run basic checks, show the owner the working result and wait for [feature feedback](references/workflow/lifecycle.md) before starting the next feature. Apply the feedback and retest. Treat a feature as one independently reviewable behavior, not each file, asset or implementation step.
+
+In a Git-managed game project, automatically commit each accepted feature locally after the relevant tests pass on the accepted version. Include only that feature's changes. Push only on explicit request.
+
+Confirm the initial release scope and exclusions with the owner. Record additional ideas in the [backlog](references/templates/records.md) without expanding the release. Assess player need, effort and schedule impact before proposing changes. Only move an idea into committed work once the owner explicitly includes it. Reuse decisions already made.
+
+Automatically run [focused reference research](references/discovery/market.md) when planning a game and before designing or substantially revising a major system. Use comparable games, developer articles and relevant GitHub projects to inform the decision. Preserve the approved direction. Report sources, what changed and how to test it. Reuse current findings for routine implementation.
+
+Before changing an existing game, compare the request with approved worldbuilding, character knowledge, gameplay rules and presentation standards. If they conflict, cite the specific decision, explain the player-facing consequence and recommend an alternative that preserves the requested function. Ask one question about whether to use the alternative, revise the rule or keep the current design. Wait before changing affected work. Do not silently reinterpret the request or rewrite the baseline. If the owner has already explicitly resolved this conflict, apply that decision and [record its scope](references/templates/records.md).
 
 For a new game, milestone change, resumed development or launch, use [lifecycle](references/workflow/lifecycle.md). Determine scope from the requested outcome. Keep one-off fixes focused. Stop at the requested deliverable, including when it is a plan or prototype.
 
 For ongoing implementation, inspect existing design, issue tracker and progress records first. Use [project records](references/templates/records.md) in docs/game/ when no equivalent exists. Update evidence and the next step at handoff. Avoid generating a document suite for an experiment.
 
+Create the local [HTML dashboard](scripts/usage.md) at docs/game/dashboard.html when development starts. Refresh it after each work unit, including review decisions, fixes and handoffs. Update source records first, verify the rendered status and link the dashboard in progress reports. Keep it outside the shipped game. Do not write during a read-only review.
+
+For any visual creation, import, change or review, including one small icon, use [visual consistency](references/production/consistency.md) before making production assets. When choosing a new game's art direction, show four actual style samples of the same scene in a 2×2 comparison and ask the owner to choose. Obtain the owner's approval of a representative scene and one reference per asset family before expanding production. Reuse the approved baseline across sessions. Ask again only for a change to that baseline or an ambiguous judgment. Check every asset against its own reference and its surroundings.
+
 Ask before proceeding when a missing choice affects the premise, target, engine, art direction, monetization, large scope change, expense or public release. Reuse explicit decisions and delegated choices. Keep accounts, credentials, legal attestations and external publication under the owner's control. Never publish merely because a local check passed.
+
+Prefer suitable free and open-source tools. Before incurring any cost, present a [cost comparison](references/templates/records.md) with a free alternative when available. Separate one-time, recurring and usage-based charges. Wait for explicit approval of the proposed expense. A project budget alone does not authorize spending.
 
 If agency depends on knowledge or story order, route to narrative. If position, traversal or sightlines matter, route to levels. Surface these dependencies even when unnamed. Cross-check story and map changes together when they affect progression.
 
 ## Task routes
 
+- [Game versioning](references/workflow/versioning.md) — Maintain the game version and changelog automatically as accepted features and fixes land. Preserve existing project conventions.
+
+- [Development debugging](references/engineering/debugging.md) — Build a basic debug environment with the first playable version of every game. Add controls for active mechanics automatically. Keep the management dashboard, ordinary play and debug sessions distinct. Verify that development tools are absent from the shipping artifact.
+
+For a new game, outline the [whole roadmap](references/templates/records.md) through the requested endpoint first. Break only the current stage into actionable tasks. Show the roadmap and active tasks separately on the dashboard. At each transition, record the outcome, revisit dependencies and scope, then detail the next stage.
+
+Use the same neutral dashboard layout and fixed light palette across projects. Keep game-specific art in previews. Do not add theme controls or switch styles with system appearance.
+
+- Keep the dashboard asset gallery current with reference comparisons, image and animation previews, playable music and effects, and per-item review status. Include rendered proof for engine-only assets.
+
+- Maintain the dashboard's local document library alongside progress. Organize all game development Markdown under docs/game/ by topic. For existing documents elsewhere, register their project-relative paths in docs/game/library.json as described in the [dashboard guide](scripts/usage.md). Keep the original documents authoritative.
+
+- [Naming and branding](references/marketing/store.md) — Propose ten game titles, wait for the owner's selection, then present four original logo mockups for that title. Reuse approved decisions.
+- [Launch materials](references/marketing/store.md) — Create promotional assets from actual gameplay and approved designs. Obtain owner approval for each item. Request separate authorization before external upload or publication.
+
+- Before release, run the [full candidate test plan](references/quality/release.md), present the build-specific report and wait for explicit owner approval. Keep approval of test results separate from permission to upload or publish.
+
+- [Story direction and chapters](references/narrative/index.md) — For story-driven games, offer four world and main plot directions when the premise is open. Let the owner select one, then obtain approval for each chapter individually before implementing it.
+
+- [Map and stage approval](references/levels/index.md) — Obtain individual approval for every hand-authored layout. For [procedural maps](references/levels/generation.md), obtain approval of the rules and four representative seed previews together, then validate subsequent outputs automatically.
+
+- [Game UI](references/production/screens.md) — Once the art direction is approved, show four UI designs over the same gameplay scene and wait for the owner's choice before extending the interface.
+
+- [Graphics production](references/production/art-production.md) — For new art, prefer AI image generation or procedural generation. Use external assets only where needed after confirming usage rights and consistency with the approved style.
+- [Character design](references/characters/actors.md) — Present four visual options per lead or key NPC for individual selection. Use the approved style for supporting characters without a separate design vote.
+
+- [Library selection](references/engineering/architecture.md) — Check existing capabilities and evaluate proven open-source libraries before writing a custom solution. Implement directly when no candidate fits.
+
+For every game, including a small prototype, manage the [consistency record](references/production/consistency.md) across sessions. Present one initial approval set covering only relevant visual, audio, character voice and interface writing samples. Track files, rule changes and review evidence with [review tools](scripts/usage.md). Do not require the user to maintain the inventory.
+
 - [Discovery](references/discovery/market.md) and [experience design](references/design/experience.md) for positioning, motivation, pacing, onboarding and learning.
 - [Narrative](references/narrative/index.md), [levels](references/levels/index.md), [characters](references/characters/actors.md) and [content](references/content/catalog.md) for authored experiences. Follow only the relevant topic links.
 - [Engine selection](references/engines/index.md), [architecture](references/engineering/architecture.md), [saving](references/engineering/saves.md), [math](references/mathematics/models.md), [AI](references/ai/behavior.md) and [services](references/backend/services.md) for implementation.
-- [Asset pipeline](references/production/pipeline.md) for source-to-runtime workflows and presentation. [Business model](references/monetization/model.md) for pricing and entitlements.
+- [Asset pipeline](references/production/pipeline.md) for source-to-runtime workflows and presentation.
+- [Business model](references/monetization/model.md) — During planning, compare options for the genre, audience and target platforms. Ask the owner to choose before designing monetization or changing gameplay around it.
 - [Quality](references/quality/release.md), [rights and disclosures](references/compliance/review.md), [marketing](references/marketing/store.md) and [publishing](references/publishing/index.md) for distribution. Consult the selected channel early for external lead times and again before submission.
-- [Measurement](references/analytics/events.md) and [operations](references/live-ops/operations.md) for improvements and incidents.
+- [Measurement](references/analytics/events.md) — Propose metrics and tools for each game. Wait for owner approval before integrating analytics or enabling collection.
+- [Live operations](references/live-ops/operations.md) — Review player feedback, errors and gameplay data together. Obtain approval for the update plan before routine implementation. Keep versioned patch notes and verify outcomes after release.
+- [Error tracking](references/live-ops/operations.md) — Recommend a crash reporter for the engine and target platforms. Obtain owner approval before integration or external reporting, independently of gameplay analytics.
 - [Optional local tools](scripts/usage.md) for scaffolding, status, audits, economy experiments, asset checks and release evidence. All workflows also work manually. Use installed specialist skills when helpful and authorized, for example visualstorming for concepts or image-style for art direction. Do not require them.
 ## Select references
 
@@ -118,7 +180,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [core-loop](references/systems/core-loop.md) — Moment-to-moment choices and outcomes
 - [progression](references/systems/progression.md) — Unlocks and learning curve
 - [economy](references/systems/economy.md) — Resource sources, sinks, and rewards
-- [balancing](references/systems/balancing.md) — Tuning difficulty or comparing strategies
+- [Balancing](references/systems/balancing.md) — Model and simulate initial values, show the owner charts and predicted play outcomes, and obtain approval before adopting the baseline.
 - [multiplayer](references/systems/multiplayer.md) — Shared state and network sessions
 - [monetization](references/systems/monetization.md) — Purchases and ads
 
@@ -126,7 +188,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback
 - [art](references/production/art.md) — Visual direction, sprites, and models
-- [Audio production](references/production/audio.md) — Plan cues, choose local music and effects tools, prepare loops and verify the in-game mix
+- [Audio production](references/production/audio.md) — When choosing a new score, present four playable 15–30 second samples for the owner to hear and select before producing the soundtrack. Reuse the selected direction for later cues.
 - [Sound generation](references/audio/sound-generation.md) — Choose a local audio language model, diffusion model or video-to-Foley workflow for game effects and ambience
 - [ui-ux](references/production/ui-ux.md) — Navigation, controls, and accessibility
 - [optimization](references/production/optimization.md) — Frame time, memory, and runtime behavior

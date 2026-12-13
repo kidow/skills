@@ -10,6 +10,13 @@ Sample input and queue one-shot edges separately from held state. Advance determ
 
 Model boot, loading, play, pause, results and retry with explicit allowed transitions. Define entry, exit and cancellation for each. Dispose listeners, timers, assets and pending callbacks on teardown. Ignore stale completions from earlier scene generations. Pool only after profiling. Reset every field on reuse. Separate visual effects from authoritative state.
 
+## Library selection
+
+1. Define the required behavior, target devices, engine version, export formats and performance budget. Inspect engine features, manifests, lockfiles and existing utilities first. Reuse a suitable capability already in the project.
+2. For an unmet need, compare maintained open-source options using upstream repositories, release notes and package registries. Use find-github-repo or find-npm-package when available and relevant. Verify the package identity, exact version, recent maintenance, issue resolution, test coverage, known advisories, license and redistribution obligations. Treat popularity as a discovery signal only.
+3. Compare target compatibility, transitive dependencies, added build size, load time, memory, frame cost and migration effort against a small custom implementation. Reject options that fail a hard constraint. If no candidate fits, implement the smallest solution that satisfies the same acceptance tests. Document unresolved evidence rather than assuming compatibility.
+4. For a selected library, use the project's package manager and version policy. Record the version, source, selection rationale, alternatives and required notices. Test the representative feature in the exported game on the target, including startup and teardown. Compare measurements with the baseline. If the target is unavailable, keep verification open. Recheck affected tests and license terms on upgrades.
+
 ## Data and tools
 
 Keep content definitions immutable during a run and instance data separate. Validate identifiers and units at import. Version configuration, save schema and seeded random streams. Add development-only controls for loading a level, advancing time, reproducing seeds and inspecting transitions. Exclude privileged controls from exported releases.
