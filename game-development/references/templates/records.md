@@ -78,6 +78,8 @@ Example: a leaderboard might encourage repeat runs but adds identity, score vali
 
 ## playtest-results.md and known-issues.md
 
+Keep a short [test result](../testing/strategy.md) for each game change in existing records. Link failure and milestone evidence by build and scenario. Track substitute checks separately from outstanding runtime or device verification.
+
 Record anonymous session ID, build, task, observation, interpretation, follow-up test and status. Give each issue reproduction steps, expected and actual results, affected versions, severity, owner and regression evidence.
 
 ## release-checklist.md

@@ -18,6 +18,8 @@ Inspect the target directory, including hidden project markers and nested projec
 
 ## Manage the work
 
+After each game change, run relevant automated checks and a short playthrough in the running game. At major milestones run the full in-scope journey and regression tests. Use the [testing routes](references/testing/index.md) to select checks and [test strategy](references/testing/strategy.md) for evidence and missing environments. Keep required unverified checks open while continuing independent work.
+
 For decisions not covered by an existing agreement or a specific approval rule, use the following boundary throughout development:
 
 - If the choice changes the game's direction or what players see, hear, control or experience, explain the trade-off, recommend an option and ask one question. Wait for the owner's answer before changing the affected behavior.

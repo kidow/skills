@@ -16,6 +16,8 @@ Retest the original reproduction and a neighboring path. Add a regression case w
 
 ## Release candidate
 
+Use the [milestone checklist](../testing/release.md) and [target matrix](../testing/compatibility.md) to select the required runs. Carry open verification gaps into the report.
+
 Run the [debugging guide's shipping checks](../engineering/debugging.md) on the exported artifact. Include package inspection and runtime evidence in the release report. Block distribution if development controls or test data remain accessible.
 
 Freeze a candidate ID, source revision, dependency lock, engine and export versions, build steps, artifact hash and target. Rebuild from a fresh checkout or temporary copy. Note any nondeterminism. Exclude debug shortcuts, credentials, private test fixtures and unused assets. Store symbols privately where needed.

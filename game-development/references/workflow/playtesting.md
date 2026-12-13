@@ -2,6 +2,8 @@
 
 ## Prototype handoff
 
+Use the [testing routes](../testing/index.md) for internal checks and the [observation guide](../testing/playtesting.md) to prepare the owner's task. Record real play separately from simulation.
+
 1. Run automated rule and boundary tests first. Exercise the playable build through two rounds. Check input response, retry, progression and representative difficulty or economy cases. Fix blockers and rerun failures. Report simulations, observed runtime behavior and untested devices separately.
 2. Give the owner a working local link, build or exact launch command. Include the build ID, controls, reset instructions and a short task without revealing the solution. Verify the handoff path. Do not publish externally for a playtest.
 3. Ask the owner to play and answer one focused question about the main uncertainty. For example, “When did you first want to take another turn, if at all?” Wait for firsthand feedback. Other testers and automated runs can supplement it. Do not substitute them for the owner's experience.

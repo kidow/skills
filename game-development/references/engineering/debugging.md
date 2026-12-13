@@ -10,6 +10,8 @@ Implement these capabilities in the game project. A guide or a dashboard link al
 
 ## Minimum development controls
 
+From the first playable build, let the debug entry point and automated checks share a [temporary state builder](../testing/targeted.md). Expose only parameters needed by current mechanics. Verify setup, reset and isolation before adding more controls.
+
 - Add an input that toggles a debug panel without consuming game actions. Support an accessible alternative on touch or controller targets. Restore focus and pause state when closing.
 - Display scene, gameplay state, frame time and recent errors. Show position, entity count, draw calls, memory or seed only when applicable and measurable. For turn-based games show action number and turn owner. Mark unavailable data explicitly.
 - Provide a repeatable restart, inspectable state and direct access to the current feature. Where applicable, allow pausing, stepping one simulation tick and changing simulation speed without changing the device clock. Route test changes through normal validation. Make reset affect only test storage.

@@ -53,6 +53,8 @@
 
 ### 8. Testing, launch, and maintenance
 
+- [ ] Reconcile [test coverage](../testing/index.md) with change records and milestone evidence. Check actual play, full routes, regression results and outstanding device gaps separately from simulations.
+
 - [ ] Automate deterministic rules and regressions. Exercise boundaries, unusual action order, repeated restarts, and long sessions.
 - [ ] Observe a new player without coaching. Record their first action, hesitation, understanding of outcomes, and voluntary retries. Separate observations from interpretations.
 - [ ] Test the packaged build on target devices, including clean install, update, save continuity, interruptions, and poor connectivity when applicable.
