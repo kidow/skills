@@ -22,6 +22,8 @@ Map HUD, inventory, shops, objectives, help, collections and achievements only a
 
 ## During and after play
 
+- [Achievements](achievements.md) — Choose native or custom presentation, protect secrets and coordinate unlock notifications.
+
 - [Pause, interruption and return](pause.md) — Escape, menu layout, contextual actions, clock policy and recovery
 - [Loading and service interruptions](loading.md)
 - [Failure, results and ending](results.md)

@@ -58,6 +58,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+During planning for every game, [evaluate achievements](references/systems/achievements.md) against comparable games and target platforms before fixing scope. Present the recommendation and evidence. Ask only consequential unresolved decisions, one at a time. If included, use the [catalog](references/templates/achievement-catalog.md), [player UI](references/screens/achievements.md) and [platform integration](references/platforms/achievements.md) as needed.
+
 For Escape, in-game menus, interruptions or resume behavior, use the [pause menu guide](references/screens/pause.md). Research comparable games first and reuse approved UI and typography.
 
 For new games, [research comparable games](references/screens/research.md) before proposing the [screen inventory](references/screens/index.md) and [settings](references/settings/index.md). Show the evidence and scope during planning. Handle routine choices directly and ask one unresolved owner decision at a time. Preserve existing approval gates. For targeted changes load only affected routes.

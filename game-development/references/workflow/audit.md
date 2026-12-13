@@ -47,6 +47,8 @@
 
 ### 7. Conditional systems
 
+- [ ] **[Achievements](../systems/achievements.md)** — verify the scope decision. If included, prove every condition is reachable, check secrecy and one-time rewards, and reconcile the catalog with [target builds](../platforms/achievements.md). Revisit omitted features when distribution requirements change.
+
 - [ ] **Multiplayer** — define authority, matchmaking, synchronization, latency handling, disconnects, rejoining, fairness, and session termination.
 - [ ] **Accounts and community** — review identity, privacy, deletion, parental controls, moderation, reporting, and blocking.
 - [ ] **Commerce and ads** — trace consent, price display, cancellation, pending transactions, duplicate callbacks, restoration, and reward delivery.
