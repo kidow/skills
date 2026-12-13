@@ -12,6 +12,12 @@ A collection of agent skills for discovering and exploring open source packages 
   npx skills@latest add kidow/skills/find-github-repo
   ```
 
+- **find-huggingface-model** — Find Hugging Face models for local inference. Compare hardware fit, quantized files, runtime support, benchmarks, and licenses.
+
+  ```
+  npx skills@latest add kidow/skills/find-huggingface-model
+  ```
+
 ## Framework Scaffolding
 
 - **nextjs-route-scaffold** — Scaffolds Next.js App Router route files and route-level SEO metadata for a given path.
