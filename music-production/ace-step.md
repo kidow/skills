@@ -1,9 +1,4 @@
----
-name: songwriting
-description: Builds ACE-Step 1.5 music generation prompts through an interview-driven songwriting workflow, producing Custom Mode-ready Title, Style (caption), Lyrics, and Params blocks. Use when the user asks to make, write, compose, prompt, structure, or refine a song, track, beat, instrumental, lyrics, or AI music prompt.
----
-
-# Songwriting
+# ACE-Step 1.5 songwriting
 
 Create a complete ACE-Step 1.5 prompt from any song request. Output maps directly onto the ACE-Step UI Custom Mode fields: Title, Style, Lyrics, and the music parameter controls (BPM, Key, Time Signature, Vocal Language, Duration, Instrumental).
 

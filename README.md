@@ -82,10 +82,10 @@ A collection of agent skills for discovering and exploring open source packages 
   npx skills@latest add kidow/skills/image-style
   ```
 
-- **songwriting** — Builds ACE-Step 1.5 music generation prompts through an interview-driven songwriting workflow, producing Custom Mode-ready Title, Style, Lyrics, and Params blocks.
+- **music-production** — Manage one artist’s releases from songwriting and ACE-Step prompts through recording, artwork, distribution preparation and review. Includes a local CLI.
 
   ```
-  npx skills@latest add kidow/skills/songwriting
+  npx skills@latest add kidow/skills/music-production
   ```
 
 ## Visual Collaboration
