@@ -4,6 +4,8 @@ Inventory required assets by walking the first playable scene and each distinct 
 
 ## Choose the authoring workflow
 
+For [pixel art](../pixel-art/index.md), prefer reproducible code or CLI production with editable sources. Use GUI tools for precise refinements. Check third-party artwork separately from tool licenses before adoption.
+
 Reuse approved source files and kits when they already cover the need. For missing art, choose between two preferred methods based on the constraints:
 
 - Use AI image generation for illustrated characters, props and backgrounds. Supply approved references when authorized. Specify fixed attributes and permitted variations. Record the prompt, model version and available settings alongside the selected source.

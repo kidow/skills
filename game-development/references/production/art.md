@@ -1,5 +1,7 @@
 # Visual direction, sprites, and models
 
+For pixel-based work, use the [pixel art directory](../pixel-art/index.md) to select only the relevant production and verification steps.
+
 Test a representative scene at actual display size. Document asset provenance, license, attribution, and any placeholder to replace.
 
 - **Pixel art direction** — [Pixel Atlas](https://pixelatlas.org/en/) offers 16×16 sprite references and interactive examples of outlines, palette changes, and scaling. Compare two treatments of an original pickup against the busiest background at gameplay size. Check whether the player can distinguish it from scenery without relying on hue.

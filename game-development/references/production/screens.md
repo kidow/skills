@@ -8,7 +8,11 @@ Render four distinct UI mockups labeled A–D in a 2×2 comparison. Provide indi
 
 Ask the owner to select a layout and wait. Then run the separate [four-way font comparison](../typography/selection.md) on that layout before producing other screens. If rendering is unavailable, report the blocker and leave the choice open. Record both approvals, layout rules, spacing, typography, control states and responsive behavior in the [reference set](consistency.md). Reuse approved choices across sessions unless their direction changes.
 
+Run the four-layout comparison once on a representative screen. After layout and font approval, produce the remaining screens and responsive variants using the approved system. Adapt the composition to each task. Verify every screen and state without requesting a new design vote. If a material change or unresolved conflict would alter the approved direction, show the affected view beside the baseline, explain the impact and ask one decision before changing it.
+
 ## Map screen behavior
+
+For gameplay surfaces, use the [UI task directory](../ui/index.md). Derive shared styles from approved samples and link to the same project record.
 
 Use the [screen inventory](../screens/index.md) and [option records](../settings/index.md) to map the selected scope to the approved interface. Link transitions to the corresponding records instead of maintaining a second checklist.
 

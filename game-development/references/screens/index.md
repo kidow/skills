@@ -22,6 +22,8 @@ Map HUD, inventory, shops, objectives, help, collections and achievements only a
 
 ## During and after play
 
+- [Gameplay UI](../ui/index.md) — Route HUD, maps, combat feedback, inventory, shops, skills, quests, tooltips and notifications by player task.
+
 - [Records and leaderboards](leaderboards.md) — Personal bests, player position, rankings, filters and submission feedback.
 
 - [Achievements](achievements.md) — Choose native or custom presentation, protect secrets and coordinate unlock notifications.

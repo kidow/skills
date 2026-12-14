@@ -8,6 +8,8 @@ For a new game or a material change to its audience, platform or loop, research 
 4. Present the comparison first, then propose included, deferred and excluded items by target with reasons, defaults, risks and evidence links. Connect each important proposal to examples and project constraints. Avoid importing another game's entire menu or treating popularity as a requirement.
 5. Proceed with routine choices without waiting for blanket approval. Ask one concrete question at a time only for unresolved owner decisions. Explain the trade-off and recommended choice. Pause dependent work only. Preserve explicit save, art, UI and other existing approval gates.
 
+For gameplay UI, [combine specialist collections, screenshots, gameplay footage and developer accounts](../ui/references.md#combine-visual-and-interaction-evidence) in the same comparison.
+
 ## Starting points
 
 Search again for the actual project. These examples are leads, not a fixed shortlist. Open only relevant entries.

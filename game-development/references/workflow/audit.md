@@ -29,6 +29,7 @@
 - [ ] Map each action to supported devices. Check focus, remapping, touch targets, screen sizes, safe areas, and accidental repeated input.
 - [ ] Make goals and consequences readable. Check contrast, text scaling, non-color cues, subtitles, motion reduction, audio controls, and timing assistance where relevant.
 - [ ] Allow for translated text, font coverage, number formats, and accessible instructions.
+- [ ] For multilingual builds, check [changed meaning](../localization/change-tracking.md) and [language QA evidence](../localization/linguistic-qa.md) by locale. Flag untested branches and missing human review.
 - [ ] Verify [typography acceptance](../typography/testing.md) for supported languages, including approved roles, fallback, dynamic numbers and distribution rights.
 
 ### 5. Art, sound, and feel
@@ -43,7 +44,7 @@
 - [ ] Establish build and run steps, target hardware, engine constraints, version control, and reproducible test builds.
 - [ ] Define who owns game state, transitions, input, simulation time, rendering, and content data. Check pause, focus loss, suspension, and repeated scene loads.
 - [ ] Specify save boundaries, version migration, interrupted writes, corruption recovery, and offline behavior. Test reopening after termination.
-- [ ] Set device-specific frame time, memory, loading, download, and battery goals where relevant. Profile demanding scenes on representative devices.
+- [ ] Confirm owner-approved minimum specifications and [device budgets](../optimization/performance-budget.md) for frame time, memory, loading, download and battery where relevant. Verify [regressions](../optimization/regression.md) on representative devices and name untested targets.
 
 ### 7. Conditional systems
 

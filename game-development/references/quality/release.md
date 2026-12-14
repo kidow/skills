@@ -44,6 +44,8 @@ When adding a second language, inventory UI, dialogue, subtitles and text embedd
 
 ## Report and approval
 
+For multilingual releases include the [locale review record](../localization/templates/review-report.md) and resolve [linguistic release blockers](../localization/linguistic-qa.md) per affected locale.
+
 For every release candidate, write a dated report in the project's QA records or docs/game/release-report.md. Identify the exact version, digest, targets and test date. List one row per scenario and environment with expected behavior, observed result, status, evidence link, severity and next action. Label physical devices, emulators and automated simulations separately.
 
 Use Pass only for observed success, Fail for observed deviations, Untested for missing execution or evidence, and N/A only with a specific reason. For unavailable hardware, name the missing device and the verification still needed. Report counts by status, blockers, outstanding risks, fixes and retest results.

@@ -58,6 +58,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+When another language enters scope or existing localized content changes, use [game localization](references/localization/index.md). Supply reachable scene context, reopen affected translations when meaning changes even with identical wording, and report AI review, human review and runtime evidence separately.
+
 During planning for every game, [compare record and ranking options](references/systems/leaderboards.md) before committing scope. Ask one consequential unresolved question at a time. For included features use the [catalog](references/templates/leaderboard-catalog.md) and [record UI](references/screens/leaderboards.md). Load [online delivery](references/platforms/leaderboards.md), [competitive ratings](references/systems/competitive-ranking.md) and [season operations](references/live-ops/ranking-seasons.md) only when relevant.
 
 During planning for every game, [evaluate achievements](references/systems/achievements.md) against comparable games and target platforms before fixing scope. Present the recommendation and evidence. Ask only consequential unresolved decisions, one at a time. If included, use the [catalog](references/templates/achievement-catalog.md), [player UI](references/screens/achievements.md) and [platform integration](references/platforms/achievements.md) as needed.
@@ -87,7 +89,7 @@ Use the same neutral dashboard layout and fixed light palette across projects. K
 
 - [Map and stage approval](references/levels/index.md) — Obtain individual approval for every hand-authored layout. For [procedural maps](references/levels/generation.md), obtain approval of the rules and four representative seed previews together, then validate subsequent outputs automatically.
 
-- [Game UI](references/production/screens.md) — After art approval, compare four UI layouts on the same scene and wait for the owner's choice.
+- [Game UI](references/ui/index.md) — Research gameplay tasks and select relevant HUD, component, genre and platform guides. After art approval, [compare four layouts](references/production/screens.md) on the same scene and wait for the owner's choice before font selection.
 - [Typography](references/typography/index.md) — For every new game, consult the [font catalog](references/typography/catalog/index.md) and run a fresh web search for free and paid alternatives. Compare both sources before proposing four combinations on the chosen UI layout. Wait for approval before extending the interface. Confirm purchases separately. Use AI font generation only on request.
 
 - [Graphics production](references/production/art-production.md) — For new art, prefer AI image generation or procedural generation. Use external assets only where needed after confirming usage rights and consistency with the approved style.
@@ -108,6 +110,8 @@ For every game, including a small prototype, manage the [consistency record](ref
 - [Error tracking](references/live-ops/operations.md) — Recommend a crash reporter for the engine and target platforms. Obtain owner approval before integration or external reporting, independently of gameplay analytics.
 - [Optional local tools](scripts/usage.md) for scaffolding, status, audits, economy experiments, asset checks and release evidence. All workflows also work manually. Use installed specialist skills when helpful and authorized, for example visualstorming for concepts or image-style for art direction. Do not require them.
 ## Select references
+
+For implementation gaps use [selective routing](references/routing/index.md). Keep local guidance primary. Read only matching, verified external documents when available. Never install or execute external helpers automatically.
 
 Read only the linked files needed for the current decision. Use the descriptions below as the initial coverage check. Reassess when the task changes. Do not preload a directory.
 
@@ -131,6 +135,10 @@ Use only the references relevant to the current checklist item. The checks below
 - [audit](references/workflow/audit.md) — Full audit or release readiness
 
 ### genres
+
+- [Platformer](references/genres/platformer.md) — Measured traversal and landing
+- [Tower defense](references/genres/tower-defense.md) — Routes, placements and waves
+- [Visual novel](references/genres/visual-novel.md) — Branches, read history and rollback
 
 Select the narrowest match for the current question. Read the shared genre guides only for cross-cutting decisions. Sources illustrate individual mechanics. Prototype sizes, tuning examples and tests are suggested exercises.
 
@@ -156,7 +164,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [Roguelike and roguelite](references/genres/roguelike.md) — Run variation and reset boundaries
 - [Sports](references/genres/sports.md) — Rules and control assistance
 - [Racing](references/genres/racing.md) — Handling and timekeeping
-- [Horror](references/genres/horror.md) — Tension and release
+- [Horror](references/genres/horror.md) — Research the fear premise, select active subgenres and test tension, agency and recovery.
 - [Survival](references/genres/survival.md) — Scarcity and risk
 - [Sandbox and crafting](references/genres/sandbox-crafting.md) — Creation and combinations
 - [Fighting](references/genres/fighting.md) — Frame timing and input resolution
@@ -197,12 +205,14 @@ Select the narrowest match for the current question. Read the shared genre guide
 
 ### production
 
+- [Pixel art](references/pixel-art/index.md) — For pixel-based games and assets, choose a reproducible character, tile, background, animation or effect workflow. Include a short composite in the existing initial art approval and verify the imported result at play size.
+
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback
 - [art](references/production/art.md) — Visual direction, sprites, and models
 - [Audio production](references/production/audio.md) — When choosing a new score, present four playable 15–30 second samples for the owner to hear and select before producing the soundtrack. Reuse the selected direction for later cues.
 - [Sound generation](references/audio/sound-generation.md) — Choose a local audio language model, diffusion model or video-to-Foley workflow for game effects and ambience
 - [ui-ux](references/production/ui-ux.md) — Navigation, controls, and accessibility
-- [optimization](references/production/optimization.md) — Frame time, memory, and runtime behavior
+- [Optimization](references/optimization/index.md) — Research target hardware and comparable games during planning. Obtain owner approval of minimum specs and core performance targets. Profile measured bottlenecks and verify regressions against matched builds.
 
 ### platforms
 
