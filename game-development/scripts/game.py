@@ -22,7 +22,7 @@ RELEASE = [
 def prompts():
     rows = [s[6:] for s in AUDIT.read_text(encoding="utf8").splitlines()
             if s.startswith("- [ ] ")]
-    if len(rows) != 32:
+    if len(rows) != 39:
         raise ValueError("Audit version changed. Review the template before reuse.")
     return rows
 

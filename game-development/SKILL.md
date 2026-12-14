@@ -112,6 +112,7 @@ For every game, including a small prototype, manage the [consistency record](ref
 ## Select references
 
 For implementation gaps use [selective routing](references/routing/index.md). Keep local guidance primary. Read only matching, verified external documents when available. Never install or execute external helpers automatically.
+For sprite animation, readability, balance, browser playtests or specialized engine work, select the matching [production and testing task](references/routing/specialists.md) before expanding context.
 
 Read only the linked files needed for the current decision. Use the descriptions below as the initial coverage check. Reassess when the task changes. Do not preload a directory.
 

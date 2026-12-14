@@ -8,4 +8,6 @@ From the skill directory, run Python 3 with Git available for external verificat
 - `python3 scripts/resolve-skills.py /path/to/game --task movement platformer`
 - `python3 scripts/check-external-skills.py --external /path/to/checkout`
 
+The base checkout uses --external or GAMEDEV_SKILLS_ROOT. Configure [specialist roots](specialists.md) independently. The checker reports all 89 documents including absent providers. Missing optional documents never block local work.
+
 Use an explicit checkout path or GAMEDEV_SKILLS_ROOT. Outputs distinguish candidates from verified files. Read only verified entries needed for the next change. If Git, Python or a matching checkout is unavailable, route manually using local documents and current official documentation. Follow [external review](external-skills.md) for optional setup and updates.

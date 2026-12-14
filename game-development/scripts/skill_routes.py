@@ -118,6 +118,32 @@ steam-publish steam
 """)
 
 
+PROVIDERS = {
+    "base": (PIN, "GAMEDEV_SKILLS_ROOT"),
+    "studio": ("31d70cc1dabdeb08f4e12e9b2209de4d262e7f96", "GAMEDEV_STUDIO_ROOT"),
+    "unity": ("47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3", "GAMEDEV_UNITY_ROOT"),
+    "aba": ("23cc9763a2538f66eb0af1b727dcf877b44f07c6", "GAMEDEV_ABA_ROOT"),
+    "phaser": ("f23171b8caf432b53c2600fe4bfdb40a608ea08e", "GAMEDEV_PHASER_ROOT"),
+}
+SOURCE = dict.fromkeys(CATALOG, "base")
+for provider, scope, topic, path in (
+    ("studio", "workflow", "web-playtest", "plugins/game-studio/skills/game-playtest/SKILL.md"),
+    ("studio", "shared", "sprites", "plugins/game-studio/skills/sprite-pipeline/SKILL.md"),
+    ("studio", "shared", "web-3d", "plugins/game-studio/skills/web-3d-asset-pipeline/SKILL.md"),
+    ("unity", "unity", "atlas", "skills/manage-sprite-atlas/SKILL.md"),
+    ("aba", "genre", "alternating-turns", "plugins/gameplay-debugging-toolkit/skills/verifying-turn-based-games/SKILL.md"),
+    ("aba", "godot", "synth", "plugins/godot-mini-game-builder/skills/creating-godot-procedural-audio/SKILL.md"),
+    ("aba", "shared", "readability", "plugins/one-button-game-builder/skills/auditing-game-screen-readability/SKILL.md"),
+    ("aba", "shared", "balance", "plugins/one-button-game-builder/skills/evaluating-gameplay-balance/SKILL.md"),
+    ("phaser", "phaser", "matter", "skills/physics-matter/SKILL.md"),
+    ("phaser", "phaser", "migration-v4", "skills/v3-to-v4-migration/SKILL.md"),
+):
+    name = Path(path).parent.name
+    SOURCE[name] = provider
+    CATALOG[name] = path
+    GROUPS[scope].update({topic: name, name: name})
+
+
 def detect(root):
     found = {}
     def mark(engine, evidence):
@@ -150,17 +176,20 @@ def detect(root):
     return found
 
 
-def verified(root, names):
-    if not root or not root.is_dir():
+def verified(root, names, provider="base"):
+    pin = PROVIDERS[provider][0]
+    names = [n for n in names if SOURCE[n] == provider]
+    if not names or not root or not root.is_dir():
         return {}
     root = root.resolve()
     def git(*args):
         return subprocess.check_output(['git','-C',str(root),*args], stderr=subprocess.DEVNULL, timeout=8).decode().strip()
     try:
-        if Path(git('rev-parse','--show-toplevel')).resolve() != root or git('rev-parse','HEAD') != PIN:
+        if Path(git('rev-parse','--show-toplevel')).resolve() != root or git('rev-parse','HEAD') != pin:
             return {}
         entries = {p: meta.split()[-1] for meta,p in
-                   (line.split('\t',1) for line in git('--no-replace-objects','ls-tree','-r',PIN,'--','skills').splitlines())}
+                   (line.split('\t',1) for line in git('--no-replace-objects','ls-tree','-r',pin,'--',
+                                                    *(CATALOG[n] for n in names)).splitlines())}
     except (OSError, subprocess.SubprocessError, ValueError):
         return {}
     out = {}
@@ -187,6 +216,15 @@ def candidates(engine, topics):
     return list(dict.fromkeys(hits))[:3]
 
 
+def resolve_docs(base, names):
+    docs = {}
+    for provider, (_, key) in PROVIDERS.items():
+        value = base if provider == "base" else os.getenv(key)
+        if value:
+            docs.update(verified(Path(value), names, provider))
+    return docs
+
+
 def main(mode):
     ap = argparse.ArgumentParser()
     ap.add_argument('project', type=Path, nargs='?', default=Path.cwd())
@@ -195,8 +233,9 @@ def main(mode):
     ap.add_argument('--task', nargs='+', choices=sorted(set().union(*GROUPS.values())))
     args = ap.parse_args()
     if mode == 'check':
-        docs = verified(args.external, CATALOG)
-        print(json.dumps(dict(pin=PIN, verified=len(docs), total=len(CATALOG),
+        docs = resolve_docs(args.external, CATALOG)
+        print(json.dumps(dict(pin=PIN, pins={k:v[0] for k,v in PROVIDERS.items()},
+                              verified=len(docs), total=len(CATALOG),
                               unavailable=sorted(set(CATALOG)-set(docs)))))
         return
     if not args.project.is_dir():
@@ -208,7 +247,7 @@ def main(mode):
         if not args.task:
             ap.error('Supply --task with one or more topic IDs.')
         names = candidates(engine,args.task)
-        docs = verified(args.external,names)
+        docs = resolve_docs(args.external,names)
         result.update(local=str(ROOT/'references/routing/task-routing.md'), candidates=names,
                       verified=docs, unavailable=[n for n in names if n not in docs])
     print(json.dumps(result,indent=2))

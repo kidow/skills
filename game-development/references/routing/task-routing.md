@@ -1,5 +1,7 @@
 # Map intent to implementation
 
+Use the [specialist task table](specialists.md) for sprites, readability, balance, browser QA, web 3D, alternating turns, Unity atlases, Godot synthesis and Phaser Matter or migration work. Generic art, audio and physics requests keep their existing routes.
+
 Translate the request in any language into explicit task IDs. The CLI accepts normalized IDs, not arbitrary prose. Use --help for accepted aliases or the exact upstream name. Include only relevant topics in priority order. The resolver considers engine, shared discipline, genre and workflow in that order, removes duplicates and caps external results at three. Split unrelated work and reroute when the task changes.
 
 | Request | Local authority | Example topics after --task |

@@ -4,7 +4,7 @@
 
 ## Coverage
 
-The [manifest](../../scripts/skill_routes.py) lists all 79 document IDs and task aliases. Static review and routing tests do not certify third-party examples or scripts.
+The [manifest](../../scripts/skill_routes.py) covers the 79 base documents below and [10 optional specialists](specialists.md) from four independently pinned repositories. Static review and routing tests do not certify third-party examples or scripts.
 
 - 50 engine references: Godot 16, Unity 9, Unreal 6, web 6, Ebitengine 1 and other engines 12 including Roblox 8. Prefer these for implementation specifics. Verify engine major versions, renderer, input backend and export target.
 - 15 disciplines: complement local guidance with concrete camera, shader, physics, AI and input patterns. Treat art, UI, audio, saves, levels and performance as overlapping guidance subject to project rules.
