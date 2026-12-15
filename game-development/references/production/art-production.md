@@ -4,6 +4,8 @@ Inventory required assets by walking the first playable scene and each distinct 
 
 ## Choose the authoring workflow
 
+For [3D assets](../3d-art/index.md), choose the path by shape and gameplay role before applying the general defaults below. Include matched base and finish views, a turntable and in-game evidence in the existing initial production review. Keep comparison-only samples separate.
+
 For [pixel art](../pixel-art/index.md), prefer reproducible code or CLI production with editable sources. Use GUI tools for precise refinements. Check third-party artwork separately from tool licenses before adoption.
 
 Reuse approved source files and kits when they already cover the need. For missing art, choose between two preferred methods based on the constraints:
