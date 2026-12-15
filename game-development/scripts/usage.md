@@ -1,5 +1,7 @@
 # Optional local helpers
 
+The [pixel export checker](../references/pixel-art/validation.md) additionally requires Pillow. It reads static PNGs and a family profile without editing assets. The project helpers below use only the standard library.
+
 Use Python 3.9+ with the standard library. Run from the game root with the actual absolute path to this skill in place of SKILL_DIR. Inspect existing records first. The dashboard command writes HTML. Initialization and review-sync write only with --write. Avoid writes during read-only review. Initialization preserves existing files and refuses symlinked record directories.
 
     python3 SKILL_DIR/scripts/game.py init-project

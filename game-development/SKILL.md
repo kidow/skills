@@ -206,7 +206,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 
 ### production
 
-- [Pixel art](references/pixel-art/index.md) — For pixel-based games and assets, choose a reproducible character, tile, background, animation or effect workflow. Include a short composite in the existing initial art approval and verify the imported result at play size.
+- [Pixel art](references/pixel-art/index.md) — Set measurable grid and palette rules, recover generated art when needed and check exports. Include a short composite in the existing initial art approval and verify the imported result at play size.
 
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback
 - [art](references/production/art.md) — Visual direction, sprites, and models
