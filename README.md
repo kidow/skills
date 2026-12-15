@@ -82,6 +82,12 @@ A collection of agent skills for discovering and exploring open source packages 
   npx skills@latest add kidow/skills/image-style
   ```
 
+- **gpt-image** — Generate or edit images through your ChatGPT subscription (host `image_gen` or Codex CLI with ChatGPT sign-in), saving PNGs to the workspace. Never uses the Images API or an API key.
+
+  ```
+  npx skills@latest add kidow/skills/gpt-image
+  ```
+
 - **music-production** — Manage one artist’s releases with ACE Music v1 Flash as the default for AI songwriting demos, from lyrics and editable scores through recording, artwork, distribution preparation and review. Includes a local project CLI.
 
   ```

@@ -1,0 +1,8 @@
+interface:
+  display_name: "GPT Image Skill"
+  short_description: "Generate or edit images with ChatGPT subscription"
+  brand_color: "#0B57D0"
+  default_prompt: "Use $gpt-image to refine my brief unless I request verbatim wording. Preserve my text and references, develop distinct prompts for different concepts, save and review each result, and show it inline."
+
+policy:
+  allow_implicit_invocation: true
