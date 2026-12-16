@@ -9,6 +9,7 @@ import os
 from tempfile import NamedTemporaryFile
 
 MARKER = "<!doctype html>\n<!-- game-development dashboard v1 -->"
+SHORTCUT = "<!doctype html>\n<!-- game-development shortcut v1 -->"
 UNKNOWN = "Not recorded"
 STYLE = """
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172b34;font:16px/1.55 system-ui}
@@ -160,12 +161,17 @@ def launch_card(label, values):
     return escape(value)
 
 
-def render(body, items, documents="", media=""):
+def progress_fields(body):
     fields = defaultdict(list)
     for line in body.splitlines():
         key, sep, value = line[2:].partition(":")
         if line.startswith("- ") and sep and value.strip():
             fields[key.strip()].append(value.strip())
+    return fields
+
+
+def render(body, items, documents="", media=""):
+    fields = progress_fields(body)
 
     def field(key, default=UNKNOWN):
         return escape(" · ".join(fields[key]) or default)
@@ -268,7 +274,33 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 </main></body></html>"""
 
 
-def generate(root):
+def publish(target, text, marker):
+    if target.is_symlink() or (target.exists() and not target.read_text(encoding="utf8").startswith(marker)):
+        raise ValueError(f"Preserved existing {target}.")
+    with NamedTemporaryFile(dir=target.parent, mode="w", encoding="utf8", delete=False) as out:
+        temp = Path(out.name)
+        try:
+            out.write(text)
+            out.close()
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def shortcut(root, fields):
+    target = root.parent.parent / "dashboard.html"
+    title = escape(" · ".join(fields["Project"]) or target.parent.resolve().name)
+    link = "docs/game/dashboard.html"
+    publish(target, f"""{SHORTCUT}
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url={link}">
+<title>{title}</title></head><body>
+<a href="{link}">Open {title}</a>
+<small>{datetime.now().astimezone().isoformat(timespec="microseconds")}</small></body></html>""", SHORTCUT)
+    print(target.resolve())
+
+
+def generate(root, stale=False):
     target = root / "dashboard.html"
     source = root / "progress.md"
     reviews = root / "review.json"
@@ -280,8 +312,10 @@ def generate(root):
     if not isinstance(data, dict) or not isinstance(data.get("items", {}), dict):
         raise ValueError("Invalid review.json")
     items = data.get("items", {})
-    html = render(source.read_text(encoding="utf8"), items, library(root), gallery(root, items))
-    with NamedTemporaryFile(dir=root, mode="w", encoding="utf8", delete=False) as out:
-        out.write(html)
-    Path(out.name).replace(target)
+    body = source.read_text(encoding="utf8")
+    html = render(body, items, library(root), gallery(root, items))
+    if stale:
+        html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)
+    publish(target, html, MARKER)
     print(target)
+    return progress_fields(body)

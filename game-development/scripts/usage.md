@@ -8,6 +8,8 @@ Use Python 3.9+ with the standard library. Run from the game root with the actua
     python3 SKILL_DIR/scripts/game.py init-project --write
     python3 SKILL_DIR/scripts/game.py check-progress
     python3 SKILL_DIR/scripts/game.py dashboard
+    python3 SKILL_DIR/scripts/game.py dashboard --open
+    python3 SKILL_DIR/scripts/game.py projects --open
     python3 SKILL_DIR/scripts/game.py audit-project
     python3 SKILL_DIR/scripts/game.py simulate-economy --base 10 --factor 2 --rate 1 --balance 70 --count 3
     python3 SKILL_DIR/scripts/game.py validate-assets assets.json
@@ -23,7 +25,16 @@ The dashboard embeds UTF-8 Markdown documents under docs/game/ recursively. Use 
 
 Expand a category and document to read it offline or open the original. Basic headings and preformatted text are supported. Raw HTML and embedded scripts stay inert. Regenerate after additions, edits, moves or deletions. Fix missing explicit paths before regenerating.
 
-After each development task update [progress.md](../references/templates/records.md), run review-sync --write when configured and render dashboard even if review items remain pending. Open docs/game/dashboard.html directly in a browser. Refresh the browser after regeneration. This offline snapshot reads progress.md and the latest review.json in docs/game. It never contacts a service or runs verification. Use the timestamp to identify old snapshots. Edit the records rather than the generated HTML. A preexisting unrelated dashboard is preserved.
+After each development task update [progress.md](../references/templates/records.md), including the change, current Stage, Last test and Evidence. Run dashboard once. It synchronizes configured review.json entries before rendering, including pending and removed assets. Both init-project --write and review-sync --write also refresh the dashboard. Unresolved reviews still fail the standalone review command. Rendering never certifies the game. Check the affected section and timestamp. Correct the source records if stale.
+
+## Finding and opening games
+
+- Bookmark ~/.game-development/index.html once. Use projects to create or rebuild this searchable offline list from projects.json. Append --open to launch the default browser. From a game folder, double-click dashboard.html or open docs/game/dashboard.html directly if the shortcut conflicts with another file. The index points directly to the generated page.
+- For an explicit request to open this game, run dashboard --open. Refresh an already open tab after regeneration. The skill runs the command at the end of each work unit. External edits appear on the next refresh. Code changes need corresponding progress entries. No HTTP server, CDN, background service or full-disk search is required.
+- Registration uses the absolute project directory. The shared local registry stores that path, Project (folder name by default), optional Genre, Stage, UTC snapshot time and refresh status. It does not copy documents or media. Set GAME_DEVELOPMENT_HOME to an absolute private directory outside projects to change the shared location. Use the same value in both agents.
+- Pass --local-only to init-project --write or dashboard to remove the entry and persist exclusion in docs/game/.dashboard-private. Use dashboard --register to opt back in. Use projects --forget "/old/game/path" to remove a stale entry after moving a project. Refresh from the new location to register it. A missing location is marked unavailable on index rebuild.
+- In Git projects the helper appends scoped generated paths to the repository's local info/exclude. Check git status for previously tracked files or conflicting ignore rules. Exclude both HTML paths and the private marker from distribution independently. Never publish the global registry.
+- Snapshots are replaced atomically. If generation fails, check the command error and the last successful timestamp. A failed project refresh is flagged in the index when writable. If only the index fails, open the project snapshot directly and retry after resolving permissions, an interrupted lock or an unrelated file. Preserve unrelated files.
 
 ## Asset gallery
 

@@ -46,7 +46,7 @@ For a new game, milestone change, resumed development or launch, use [lifecycle]
 
 For ongoing implementation, inspect existing design, issue tracker and progress records first. Use [project records](references/templates/records.md) in docs/game/ when no equivalent exists. Update evidence and the next step at handoff. Avoid generating a document suite for an experiment.
 
-Create the local [HTML dashboard](scripts/usage.md) at docs/game/dashboard.html when development starts. Refresh it after each work unit, including review decisions, fixes and handoffs. Update source records first, verify the rendered status and link the dashboard in progress reports. Keep it outside the shipped game. Do not write during a read-only review.
+At development start run [init-project --write](scripts/usage.md) from the game root. Maintain the offline dashboard, root dashboard.html shortcut and shared ~/.game-development/index.html. Register only games worked on with this skill. Respect --local-only and existing exclusions. For “open this game's dashboard” refresh with dashboard --open. For “show my games” use projects --open. In read-only reviews link existing files without writing.
 
 For any visual creation, import, change or review, including one small icon, use [visual consistency](references/production/consistency.md) before making production assets. When choosing a new game's art direction, show four actual style samples of the same scene in a 2×2 comparison and ask the owner to choose. Obtain the owner's approval of a representative scene and one reference per asset family before expanding production. Reuse the approved baseline across sessions. Ask again only for a change to that baseline or an ambiguous judgment. Check every asset against its own reference and its surroundings.
 
@@ -223,5 +223,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [desktop](references/platforms/desktop.md) — Desktop windows and peripherals
 
 ## Finish
+
+After each development work unit, including changes to code, assets, design, balance, reviews, tests or handoff, update progress.md and relevant source records. Run the [dashboard command](scripts/usage.md) from the game root even if tests or reviews are pending. It syncs configured asset reviews, refreshes the snapshot and updates the project list. Verify the changed item and stage, then link the local dashboard. Report refresh failures separately, keep independent work moving and retry after fixing the cause. Exclude generated dashboards from commits and shipping builds. Skip this step for ordinary questions and read-only tasks.
 
 Report the milestone reached, build identity where applicable, evidence, untested risks, and next decision. Separate playable, packaged, submitted, approved and publicly available. Never infer fun from a passing build or claim an unobserved playtest.

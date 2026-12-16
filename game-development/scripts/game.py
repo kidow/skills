@@ -36,7 +36,7 @@ def init(write):
     if ROOT.is_symlink() or ROOT.parent.is_symlink():
         raise ValueError("Use a real local docs/game directory.")
     records = {
-        "progress.md": "# Progress\n\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
+        "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
         "audit.md": checklist("# Project audit", prompts()),
         "release-checklist.md": checklist("# Release evidence\n\nSHA256 PENDING", RELEASE),
     }
@@ -185,6 +185,10 @@ def reconcile(snapshot, previous):
     return result
 
 
+class PendingReview(ValueError):
+    pass
+
+
 def review_sync(write):
     path = local_path((ROOT / "review.json").as_posix())
     data = json.loads(path.read_text(encoding="utf8"))
@@ -217,7 +221,7 @@ def review_sync(write):
             stream.write("\n")
         temp.replace(path)
     if pending:
-        raise ValueError(f"{len(pending)} items need review.")
+        raise PendingReview(f"{len(pending)} items need review.")
     print("Recorded checks and file hashes match. Content requires separate review.")
 
 
@@ -264,12 +268,34 @@ def economy(args):
         price *= factor
 
 
+def refresh_dashboard(args, sync=False):
+    from project_hub import refresh
+    if sync and ((ROOT / "review.json").exists() or (ROOT / "review.json").is_symlink()):
+        try:
+            review_sync(True)
+        except PendingReview as exc:
+            print(exc)
+        except (OSError, ValueError, RuntimeError) as exc:
+            refresh(ROOT, args.visibility, error=True)
+            raise ValueError(f"Review sync failed. Snapshot may be stale. {exc}") from exc
+    refresh(ROOT, args.visibility, args.open)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="task", required=True)
-    sub.add_parser("init-project").add_argument("--write", action="store_true")
+    init_cli = sub.add_parser("init-project")
+    init_cli.add_argument("--write", action="store_true")
     sub.add_parser("check-progress")
-    sub.add_parser("dashboard")
+    dashboard = sub.add_parser("dashboard")
+    for command in (init_cli, dashboard):
+        command.add_argument("--open", action="store_true")
+        visibility = command.add_mutually_exclusive_group()
+        visibility.add_argument("--local-only", dest="visibility", action="store_const", const="private")
+        visibility.add_argument("--register", dest="visibility", action="store_const", const="public")
+    projects = sub.add_parser("projects")
+    projects.add_argument("--open", action="store_true")
+    projects.add_argument("--forget", type=Path)
     sub.add_parser("audit-project")
     sub.add_parser("review-sync").add_argument("--write", action="store_true")
     sub.add_parser("digest").add_argument("path", type=Path)
@@ -282,15 +308,30 @@ def main():
     args = cli.parse_args()
     if args.task == "init-project":
         init(args.write)
+        if args.write:
+            refresh_dashboard(args, sync=True)
     elif args.task == "dashboard":
-        from dashboard import generate
-        generate(ROOT)
+        refresh_dashboard(args, sync=True)
+    elif args.task == "projects":
+        from project_hub import update, launch
+        index = update(args.forget, forget=True)
+        if args.open:
+            launch(index)
     elif args.task == "check-progress":
         progress((ROOT / "progress.md").read_text(encoding="utf8"))
     elif args.task == "audit-project":
         check((ROOT / "audit.md").read_text(encoding="utf8"), prompts())
     elif args.task == "review-sync":
-        review_sync(args.write)
+        try:
+            review_sync(args.write)
+        except PendingReview:
+            if args.write:
+                from project_hub import refresh
+                refresh(ROOT)
+            raise
+        if args.write:
+            from project_hub import refresh
+            refresh(ROOT)
     elif args.task == "digest":
         print(candidate_digest(args.path))
     elif args.task == "release-check":

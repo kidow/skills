@@ -31,6 +31,7 @@ Adapt the stages to project size. Avoid vertical bars within field values. Prese
 Keep a compact dashboard summary in progress.md, even when a separate tracker owns the full history. Use one line per current feature, open bug or pending decision. Replace these illustrative values with actual records. Use the project's language for values and retain the field labels.
 
 - Project: Ferry crossing
+- Genre: Puzzle
 - Feature: Boarding | 2/3 | Testing | Reload case pending
 - Feature: Lantern | ? | Awaiting approval | Owner playtest needed
 - Bug: Critical | B-12 | Gate stays locked after reload
