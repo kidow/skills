@@ -77,6 +77,7 @@ For a new game, outline the [whole roadmap](references/templates/records.md) thr
 Use the same neutral dashboard layout and fixed light palette across projects. Keep game-specific art in previews. Do not add theme controls or switch styles with system appearance.
 
 - Keep the dashboard asset gallery current with reference comparisons, image and animation previews, playable music and effects, and per-item review status. Include rendered proof for engine-only assets.
+- For every new game include [input research](references/input/research.md) in comparable-game analysis. Maintain [dashboard support panels](scripts/usage.md#player-support) from actual defaults, [PC coverage](references/quality/pc-compatibility.md) where relevant, data locations, [player instructions](references/publishing/player-guide.md) and [known issues](references/live-ops/troubleshooting.md). Never read personal bindings for the dashboard. Recheck [device behavior](references/input/testing.md) when controls change.
 
 - Maintain the dashboard's local document library alongside progress. Organize all game development Markdown under docs/game/ by topic. For existing documents elsewhere, register their project-relative paths in docs/game/library.json as described in the [dashboard guide](scripts/usage.md). Keep the original documents authoritative.
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 import os
 from tempfile import NamedTemporaryFile
+import player_support
 
 MARKER = "<!doctype html>\n<!-- game-development dashboard v1 -->"
 SHORTCUT = "<!doctype html>\n<!-- game-development shortcut v1 -->"
@@ -170,7 +171,7 @@ def progress_fields(body):
     return fields
 
 
-def render(body, items, documents="", media=""):
+def render(body, items, documents="", media="", support=("", "")):
     fields = progress_fields(body)
 
     def field(key, default=UNKNOWN):
@@ -249,6 +250,7 @@ def render(body, items, documents="", media=""):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Progress</title><style>{STYLE}
+{player_support.STYLE if support[1] else ""}
 .doc{{padding:8px 0 0 14px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}}
 pre b{{color:#075b50}}a{{color:#075b50}}
 #gallery{{margin:16px 0}}.compare{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}}
@@ -261,7 +263,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>Game version · {field("Version")}</p>
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections"><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
-<a href="#gallery">Asset gallery</a><a href="#library">Documents</a></nav>
+<a href="#gallery">Asset gallery</a>{support[0]}<a href="#library">Documents</a></nav>
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
 <div id="roadmap" class="grid">{panel("Project roadmap", "".join(roadmap))}{panel("Current stage tasks", "".join(tasks))}</div>
@@ -270,6 +272,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 {panel("Last test and evidence", field("Last test") + "<br>" + field("Evidence"))}
 <small>Recorded status only. Check counts do not imply approval.</small>
 <section id="gallery"><h2>Asset gallery</h2>{media or "No media recorded"}<a href="#top">Back to top</a></section>
+{support[1]}
 <section id="library"><h2>Development documents</h2>{documents or UNKNOWN}<a href="#top">Back to top</a></section>
 </main></body></html>"""
 
@@ -313,7 +316,8 @@ def generate(root, stale=False):
         raise ValueError("Invalid review.json")
     items = data.get("items", {})
     body = source.read_text(encoding="utf8")
-    html = render(body, items, library(root), gallery(root, items))
+    support = player_support.panels(root, progress_fields(body))
+    html = render(body, items, library(root), gallery(root, items), support)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)
     publish(target, html, MARKER)

@@ -1,5 +1,7 @@
 # Live operations
 
+Keep [known issues and recovery steps](troubleshooting.md) synchronized with build evidence and player support.
+
 ## Select an error reporter
 
 Confirm engine version, runtime, operating systems and build architecture. Compare local logs with a suitable reporter. Explain coverage, costs, data sent, retention, consent and symbol handling. Ask the owner to approve the tool and scope before adding an SDK, enabling remote collection or uploading symbols. Check existing defaults first.

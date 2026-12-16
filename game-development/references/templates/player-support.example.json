@@ -1,0 +1,58 @@
+{
+  "build": "demo-1",
+  "controls": [
+    {
+      "context": "Play",
+      "action": "Jump",
+      "device": "Keyboard QWERTY",
+      "default": "Space",
+      "trigger": "Press"
+    },
+    {
+      "context": "Play",
+      "action": "Jump",
+      "device": "Xbox",
+      "default": "A",
+      "trigger": "Press"
+    },
+    {
+      "context": "Play",
+      "action": "Jump",
+      "device": "PlayStation",
+      "default": "Cross",
+      "trigger": "Press"
+    }
+  ],
+  "compatibility": [
+    {
+      "target": "Windows · Steam",
+      "feature": "Controller only",
+      "status": "Unknown",
+      "notes": "Awaiting physical device test"
+    }
+  ],
+  "game-data": [
+    {
+      "target": "Windows",
+      "kind": "Save",
+      "location": "%LOCALAPPDATA%/Ferry/Saves",
+      "sync": "Unknown",
+      "recovery": "Keep both copies when resolving conflicts."
+    }
+  ],
+  "player-guide": [
+    {
+      "topic": "First crossing",
+      "steps": "Choose Play and follow the marked route. Open Settings → Controls to change a binding."
+    }
+  ],
+  "known-issues": [
+    {
+      "id": "UI-2",
+      "target": "demo-1 · Windows",
+      "symptom": "Prompts lag after reconnect",
+      "status": "Open",
+      "workaround": "No verified workaround"
+    }
+  ]
+}

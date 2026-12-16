@@ -1,5 +1,7 @@
 # Desktop storefronts
 
+Check store claims against the [PC matrix](../quality/pc-compatibility.md) and [player guide](player-guide.md) for the exact build.
+
 ## Steam
 
 Use [onboarding](https://partner.steamgames.com/doc/gettingstarted/onboarding) to schedule account verification, fees, applicable waiting periods and public Coming Soon lead time. Recheck these before announcing a date. Track [store presence and build reviews](https://partner.steamgames.com/doc/store/review_process) separately.

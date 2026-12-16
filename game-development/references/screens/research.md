@@ -12,6 +12,8 @@ For gameplay UI, [combine specialist collections, screenshots, gameplay footage 
 
 ## Starting points
 
+For every game, include [input and support research](../input/research.md) in this comparison. Check the applicable controls, platform limitations and recovery paths before proposing defaults.
+
 Search again for the actual project. These examples are leads, not a fixed shortlist. Open only relevant entries.
 
 - [Monster Hunter Rise](https://game.capcom.com/manual/MHRISE/en/switch/page/2/1) — New Game leads to character creation. Check whether setup belongs before the first playable moment.
