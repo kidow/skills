@@ -3,6 +3,7 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 import hashlib
+import asset_library
 import re
 
 REF = Path(__file__).resolve().parents[1] / "references"
@@ -82,7 +83,7 @@ def evaluate(root, answer):
     return status if status in COLORS else "Missing", note if note != "PENDING" else ""
 
 
-def inventory(root):
+def inventory(root, stale=False):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -99,6 +100,11 @@ def inventory(root):
         if parent[0] == "N/A" and key not in extra:
             answer = "N/A", "Story — " + parent[1]
         yield "Story", key, task, *answer
+
+    if (root / "asset-library.json").exists():
+        for entry, _, status in asset_library.load(root, stale=stale):
+            if entry.get("planned"):
+                yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 
     guides = {p.stem: p for p in (REF / "genres").glob("*.md")}
     names = re.findall(r"^- Genre:[ \t]*(.*)$", read(root / "progress.md"), re.M)
@@ -129,11 +135,11 @@ def badge(status, count=""):
     return f'<b style="color:{COLORS[status]}">● {status} {count}</b>'
 
 
-def panel(root):
+def panel(root, stale=False):
     groups = {}
     counts = Counter()
     try:
-        rows = list(inventory(root))
+        rows = list(inventory(root, stale))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>')

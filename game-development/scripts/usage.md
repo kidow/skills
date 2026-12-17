@@ -53,6 +53,35 @@ Group music, effects, animation and graphics by review family. Include approved 
 
 Media links are local and relative to the dashboard. Keep the project tree together. Run review-sync before regeneration, since status reflects the last recorded review. Missing or unsupported sources cannot establish visual or audio approval.
 
+## Asset Library
+
+Open Asset Library in the dashboard gallery or open docs/game/asset-library.html directly. The dashboard command rebuilds both pages. Keep the generated page, like the dashboard, out of review source folders and shipping builds. It embeds geometry and internal notes. Keep media at their project-relative paths. No server, CDN or package install is required.
+
+The agent maintains optional docs/game/asset-library.json. Start with an empty list. Existing files in review.json appear automatically, including unclassified families under Other. Enrich existing files using their exact source path. Match the review family to a category where practical. For finer grouping use category overrides and searchable notes. Supported categories are Characters, Monsters, Animations, VFX, Environments, Items, UI, Audio, 3D Models and Other.
+
+Only set planned to true for an individually owner-designated deliverable, including a named variant with its own expected path. Never expand a brief, count, genre convention or deleted file into planned work. Confirm ambiguous targets one at a time. Keep the flag after production so the same checklist row moves from Missing to Needs verification to Verified. Register the real source in review.json and complete its checks. Record owner-approved retirement with a reason in the project decisions before dropping a planned flag. Never silently remove a missing commitment.
+
+Example with an existing monster, one explicitly requested effect and an existing model:
+
+    [
+      {
+        "name": "Moss guard", "category": "Monsters", "source": "art/guard.png",
+        "notes": "Forest variant. Shield bash after two steps.",
+        "clips": [
+          {"name":"Idle", "start":0, "count":4, "width":32, "height":32, "fps":6},
+          {"name":"Attack", "start":4, "count":6, "width":32, "height":32, "fps":12}
+        ],
+        "related": ["audio/bash.ogg", "proof/bash.webm"]
+      },
+      {"name":"Shield sparks", "category":"VFX", "source":"fx/sparks.png", "planned":true},
+      {"name":"Gate", "category":"3D Models", "source":"art/gate.glb",
+       "obj":"proof/gate-low.obj", "related":["proof/gate-turntable.mp4"]}
+    ]
+
+- Use actual game timings and names. Clips use zero-based row-major frames on a uniform, unpadded image grid. The viewer supports motion selection, looping, speed and single-frame steps. For packed atlases, variable durations, particles and skeletal animation provide rendered proof instead. Related audio plays independently. Use a recorded clip to judge synchronization.
+- Use an OBJ source or a separate static OBJ preview (up to 1 MB, 8,000 vertices and 5,000 faces). Rotation, zoom and wireframe show approximate geometry only. Include a rendered turntable for lighting, materials, rigging and motion. Review the original in-engine. Add related media to the review record as proof when used for verification.
+- After updates open the local page, check search, category and status filters, confirm missing counts against designated targets, inspect representative previews and confirm the dashboard link back. A stale review cannot show green in the library. Resolve review-sync errors before sign-off.
+
 ## Agent-managed consistency checks
 
 For every game the agent creates docs/game/review.json from the actual project layout, keeps it in version control and updates it after each relevant change. Do not ask the owner to maintain the file. For example:

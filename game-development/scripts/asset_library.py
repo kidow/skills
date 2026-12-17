@@ -1,0 +1,168 @@
+"""Offline library of reviewed files and owner-designated deliverables."""
+import json
+import math
+from html import escape
+from pathlib import Path
+from urllib.parse import quote
+
+MARKER = "<!doctype html>\n<!-- game-development asset library v1 -->"
+CATEGORIES = ("Characters", "Monsters", "Animations", "VFX", "Environments",
+              "Items", "UI", "Audio", "3D Models", "Other")
+
+
+def local(root, name):
+    if not isinstance(name, str) or not name or "\0" in name:
+        raise ValueError("Expected a project-relative asset path")
+    rel = Path(name)
+    path = root.parent.parent.resolve() / rel
+    if rel.is_absolute() or ".." in rel.parts or path.resolve() != path:
+        raise ValueError(f"Unsafe asset path: {name}")
+    return path if path.is_file() and path.stat().st_size else None
+
+
+def load(root, items=None, stale=False):
+    path = root / "asset-library.json"
+    if path.is_symlink():
+        raise ValueError("Use a local asset-library.json")
+    entries = json.loads(path.read_text(encoding="utf8")) if path.exists() else []
+    if not isinstance(entries, list):
+        raise ValueError("Expected an asset library list")
+    if items is None:
+        review = root / "review.json"
+        if review.is_symlink():
+            raise ValueError("Use a local review.json")
+        items = json.loads(review.read_text(encoding="utf8")).get("items", {}) if review.exists() else {}
+    indexed = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str) or not entry["name"].strip():
+            raise ValueError("Each library entry needs a name")
+        source = entry.get("source")
+        exists = local(root, source)
+        if type(entry.get("planned", False)) is not bool:
+            raise ValueError("Expected boolean planned flag")
+        if source in indexed or entry.get("category") not in CATEGORIES:
+            raise ValueError(f"Duplicate source or unknown category: {source}")
+        if exists or entry.get("planned"):
+            indexed[source] = entry
+    for source, row in sorted(items.items()):
+        if source not in indexed and row.get("status") != "Removed" and local(root, source):
+            family = row.get("snapshot", {}).get("family", "")
+            category = next((c for c in CATEGORIES if c.lower() == family.lower()), "Other")
+            indexed[source] = dict(name=Path(source).stem, source=source, category=category)
+    for source, entry in indexed.items():
+        row = items.get(source, {})
+        status = "Missing" if not local(root, source) else (
+            "Verified" if not stale and row.get("status") == "Verified" else "Needs verification")
+        yield entry, row, status
+
+
+def mesh(path):
+    if not path or path.suffix.lower() != ".obj" or path.stat().st_size > 1000000:
+        return None
+    vertices, faces = [], []
+    try:
+        for line in path.read_text(encoding="utf8").splitlines():
+            parts = line.partition("#")[0].split()
+            if not parts:
+                continue
+            if parts[0] == "v":
+                xyz = list(map(float, parts[1:4]))
+                if len(xyz) != 3 or not all(math.isfinite(v) for v in xyz):
+                    return None
+                vertices.append(xyz)
+            if parts[0] == "f":
+                face = [int(token.split("/")[0]) for token in parts[1:]]
+                if len(face) < 3 or any(not i or abs(i) > len(vertices) for i in face):
+                    return None
+                faces.append([i-1 if i > 0 else len(vertices)+i for i in face])
+            if len(vertices) > 8000 or len(faces) > 5000:
+                return None
+    except ValueError:
+        return None
+    return [vertices, faces] if faces else None
+
+
+def player(entry):
+    clips = entry.get("clips", [])
+    if not clips:
+        return ""
+    for clip in clips:
+        if (not isinstance(clip, dict) or not isinstance(clip.get("name"), str)
+                or any(type(clip.get(k)) is not int or not 1 <= clip[k] <= 8192
+                       for k in ("width", "height", "count", "fps"))
+                or type(clip.get("start")) is not int or clip["start"] < 0):
+            raise ValueError(f"Invalid sprite clip for {entry['name']}")
+    return f"""<div class="sprite" data-clips="{escape(json.dumps(clips))}">
+    <canvas aria-label="Sprite animation"></canvas><div class="tools">
+    <select aria-label="Motion"></select><button>Play</button><button>Previous frame</button>
+    <button>Next frame</button><select aria-label="Playback speed">
+    <option value=".25">¼×</option><option value=".5">½×</option>
+    <option value="1" selected>1×</option><option value="2">2×</option></select>
+    <output></output></div></div>"""
+
+
+def card(root, entry, row, status, preview):
+    source = entry["source"]
+    snap = row.get("snapshot", {})
+    category = escape(entry["category"])
+    family = escape(snap.get("family", ""))
+    name = escape(entry["name"])
+    note = escape(entry.get("notes", ""))
+    candidate = preview(root, source) if status != "Missing" else ""
+    controls = player(entry) if candidate and "<img " in candidate else ""
+    if controls:
+        candidate = controls + "<details open><summary>Sprite sheet</summary>" + candidate + "</details>"
+    obj = entry.get("obj", source if source.lower().endswith(".obj") else None)
+    if obj:
+        geometry = mesh(local(root, obj))
+        candidate += (f'<div class="model" data-mesh="{json.dumps(geometry)}">'
+                      '<canvas width="560" height="360" aria-label="Geometry preview"></canvas>'
+                      '<div class="tools"><label>Rotate <input type="range" min="-180" max="180"></label>'
+                      '<label>Zoom <input type="range" min="25" max="250" value="100"></label>'
+                      '<label><input type="checkbox"> Wireframe</label></div></div>'
+                      if geometry else '<p class="flag">OBJ preview unavailable. Check export limits.</p>')
+    related = entry.get("related", [])
+    if not isinstance(related, list):
+        raise ValueError("Expected a list of related media")
+    for path in related:
+        local(root, path)
+        candidate += preview(root, path)
+    proof = "".join(preview(root, p) for p in row.get("proof", {}) if p not in related)
+    refs = "".join(preview(root, p) for p in snap.get("references", {}))
+    if proof or refs:
+        candidate += f"<details><summary>Review evidence and references</summary>{proof}{refs}</details>"
+    label = escape(source)
+    if status != "Missing":
+        label = f'<a href="../../{quote(source)}">{label}</a>'
+    return f"""<section data-category="{category}" data-status="{status}">
+    <small>{category} · {family}</small><h2>{name}</h2><b>● {status}</b>
+    <p>{note}</p>{candidate}<small>{label}</small></section>"""
+
+
+def render(root, items, stale, style, preview):
+    rows = list(load(root, items, stale))
+    cards = "".join(card(root, *r, preview) for r in rows)
+    options = "".join(f'<option>{c}</option>' for c in CATEGORIES
+                      if any(e["category"] == c for e, _, _ in rows))
+    script = Path(__file__).with_name("asset_library.js").read_text(encoding="utf8")
+    missing = sum(s == "Missing" for _, _, s in rows)
+    link = f'<a href="asset-library.html">Asset Library · {len(rows)} assets · {missing} missing</a>'
+    return link, f"""{MARKER}
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset Library</title><style>{style}
+.tools{{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}}
+button,select,input{{max-width:100%;font:inherit;padding:5px;border:1px solid #acbdc5;border-radius:5px;background:white;color:inherit}}
+button,select{{cursor:pointer}}button:hover{{background:#e4eeef}}
+section[data-status=Missing] b{{color:#ad1824}}section[data-status=Verified] b{{color:#07614e}}
+b,a{{color:#145aab}}figure{{margin:8px 0}}figcaption{{font-size:12px}}
+video,img,canvas,audio{{width:100%;max-height:310px;object-fit:contain}}
+canvas,img,video{{background:#eef2f4;border-radius:6px}}.sprite canvas{{height:240px;image-rendering:pixelated}}
+.grid{{align-items:start}}summary{{font-weight:600}}
+</style><main><header><a href="dashboard.html#gallery">← Dashboard</a><h1>Asset Library</h1>
+{'<p class="flag">Review sync failed. Refresh before relying on status.</p>' if stale else ''}
+<div class="tools"><input type="search" aria-label="Search assets" placeholder="Search assets">
+<select aria-label="Category"><option value="">All categories</option>{options}</select>
+<select aria-label="Status"><option value="">All statuses</option><option>Missing</option>
+<option>Needs verification</option><option>Verified</option></select>
+<output aria-live="polite"></output></div></header>
+<div class="grid">{cards}</div><p id="empty">No matching assets.</p></main><script>{script}</script></html>"""

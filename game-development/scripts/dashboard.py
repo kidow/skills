@@ -9,6 +9,7 @@ import os
 from tempfile import NamedTemporaryFile
 import player_support
 import game_checks
+import asset_library
 
 MARKER = "<!doctype html>\n<!-- game-development dashboard v1 -->"
 SHORTCUT = "<!doctype html>\n<!-- game-development shortcut v1 -->"
@@ -264,7 +265,8 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>Game version · {field("Version")}</p>
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections"><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
-{'<a href="#checklist">Checklist</a>' if checks else ''}<a href="#gallery">Asset gallery</a>{support[0]}<a href="#library">Documents</a></nav>
+{'<a href="#checklist">Checklist</a>' if checks else ''}<a href="#gallery">Asset gallery</a>
+<a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a></nav>
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
 <div id="roadmap" class="grid">{panel("Project roadmap", "".join(roadmap))}{panel("Current stage tasks", "".join(tasks))}</div>
@@ -319,7 +321,10 @@ def generate(root, stale=False):
     items = data.get("items", {})
     body = source.read_text(encoding="utf8")
     support = player_support.panels(root, progress_fields(body))
-    html = render(body, items, library(root), gallery(root, items), support, game_checks.panel(root))
+    link, page = asset_library.render(root, items, stale, STYLE, preview)
+    html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
+                  support, game_checks.panel(root, stale))
+    publish(root / "asset-library.html", page, asset_library.MARKER)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)
     publish(target, html, MARKER)
