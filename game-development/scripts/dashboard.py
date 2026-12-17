@@ -8,6 +8,7 @@ from urllib.parse import quote, urlsplit
 import os
 from tempfile import NamedTemporaryFile
 import player_support
+import game_checks
 
 MARKER = "<!doctype html>\n<!-- game-development dashboard v1 -->"
 SHORTCUT = "<!doctype html>\n<!-- game-development shortcut v1 -->"
@@ -171,7 +172,7 @@ def progress_fields(body):
     return fields
 
 
-def render(body, items, documents="", media="", support=("", "")):
+def render(body, items, documents="", media="", support=("", ""), checks=""):
     fields = progress_fields(body)
 
     def field(key, default=UNKNOWN):
@@ -263,10 +264,11 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>Game version · {field("Version")}</p>
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections"><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
-<a href="#gallery">Asset gallery</a>{support[0]}<a href="#library">Documents</a></nav>
+{'<a href="#checklist">Checklist</a>' if checks else ''}<a href="#gallery">Asset gallery</a>{support[0]}<a href="#library">Documents</a></nav>
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
 <div id="roadmap" class="grid">{panel("Project roadmap", "".join(roadmap))}{panel("Current stage tasks", "".join(tasks))}</div>
+{checks}
 <div id="progress" class="grid">{panel("Feature checks", "".join(features))}{panel("Asset reviews", assets)}</div>
 <div id="issues" class="grid">{panel("Open bugs", entries("Bug"))}{panel("Risks", entries("Risks"))}</div>
 {panel("Last test and evidence", field("Last test") + "<br>" + field("Evidence"))}
@@ -317,7 +319,7 @@ def generate(root, stale=False):
     items = data.get("items", {})
     body = source.read_text(encoding="utf8")
     support = player_support.panels(root, progress_fields(body))
-    html = render(body, items, library(root), gallery(root, items), support)
+    html = render(body, items, library(root), gallery(root, items), support, game_checks.panel(root))
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)
     publish(target, html, MARKER)

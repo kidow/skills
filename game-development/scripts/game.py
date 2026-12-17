@@ -1,5 +1,6 @@
 """Optional local helpers for game-development. No dependencies or network."""
 import argparse
+import game_checks
 import hashlib
 import json
 from decimal import Decimal, InvalidOperation
@@ -38,6 +39,7 @@ def init(write):
     records = {
         "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
         "audit.md": checklist("# Project audit", prompts()),
+        "checklist.md": "# Story and genre checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
         "release-checklist.md": checklist("# Release evidence\n\nSHA256 PENDING", RELEASE),
     }
     for name, body in records.items():
@@ -321,6 +323,7 @@ def main():
         progress((ROOT / "progress.md").read_text(encoding="utf8"))
     elif args.task == "audit-project":
         check((ROOT / "audit.md").read_text(encoding="utf8"), prompts())
+        game_checks.require(ROOT)
     elif args.task == "review-sync":
         try:
             review_sync(args.write)
@@ -335,6 +338,7 @@ def main():
     elif args.task == "digest":
         print(candidate_digest(args.path))
     elif args.task == "release-check":
+        game_checks.require(ROOT)
         release(args.artifact)
     elif args.task == "validate-assets":
         assets(args.manifest)

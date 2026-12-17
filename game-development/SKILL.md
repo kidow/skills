@@ -121,7 +121,7 @@ Read only the linked files needed for the current decision. Use the descriptions
 - Combine genres by active mechanics. Use systems for shared rules. A genre alone never implies a shop, network play, or progression.
 - Example: for offline gains in a browser idle RPG, start with idle and economy. Add web for tab suspension, RPG only if character builds affect production.
 - If no genre fits, start with core-loop and select by behavior. Use multiple platforms only for actual targets.
-- For a full audit or release review, open audit and account for all 32 items across eight sections. For a focused review, inspect only affected topics. For read-only audits report findings in chat.
+- At setup and on each update maintain the [development checklist](references/workflow/checklist.md). Combine the shared audit, story and active genre guides. Keep omissions red until addressed or excluded with reasons. Reopen affected checks after changes. For a full audit or release review account for every applicable item. For a focused review inspect only affected topics. For read-only audits report findings in chat.
 
 Track each applicable item with its status, evidence or acceptance test, and next action. Use **Open**, **Designed**, **Built**, **Verified**, **Deferred** (name the milestone), or **N/A** (give the reason). Identify unknowns explicitly. A design can be verified against a brief while gameplay remains untested.
 

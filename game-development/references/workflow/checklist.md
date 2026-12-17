@@ -1,0 +1,27 @@
+# Development checklist
+
+At setup, after scope changes and before handoff, refresh the project dashboard. Use the checklist to find omissions even in an empty project. Work can continue while checks are open. Resolve the current milestone's checks before declaring it complete. Run audit-project for a full review and release-check for the candidate.
+
+## Select the inventory
+
+1. Keep every prompt from [the shared audit](audit.md) in docs/game/audit.md. Preserve its wording and update the status and evidence fields in place. A missing row stays red. Restore missing rows from the current template without overwriting prior decisions.
+2. Review [story](../narrative/index.md) separately, including for games without dialogue. Keep six decisions visible. A whole-story exclusion covers children without their own records. Reconcile any existing child decisions first.
+3. Set a single `- Genre: puzzle, horror` line in docs/game/progress.md using the applicable [guide filenames](../genres/) without extensions. Map the owner's terminology to those IDs. Ask one question if the loop is unclear. Include only mechanics actually used. Do not infer a parent genre from a filename. For an uncovered loop, agree on the closest guides and extend the guide set if needed.
+4. Review each selected guide's prototype, design and verification tasks, or design and verification for short guides. Identical prompts appear once. For overlapping tests, run once and cite the same evidence against each distinct requirement. When changing genres revisit prior results and exclusions before reusing them.
+
+## Record decisions
+
+For story and genre rows use docs/game/checklist.md. Create it on first update in older projects. Copy the ID shown in the dashboard. Use one bullet per ID and no pipes inside fields.
+
+    - story | N/A | The approved brief specifies abstract tile puzzles with no fictional setting or cast.
+    - puzzle.design | In progress | Two valid solutions accepted. Random boards still need a solver.
+    - puzzle.verification | Verified | file:tests/results/puzzle.txt
+
+Use the parent ID story only for exclusion. For individual decisions use story.world, story.characters, story.plot, story.dialogue, story.choices and story.endings.
+
+- Red Missing includes absent, Open, unknown and unsupported completion or exclusion claims.
+- Orange Planned requires a next step. Yellow In progress describes partial work. Blue Needs verification covers untested or changed work.
+- Green Verified requires an observed result with a test or review reference. For planning decisions cite the reviewed brief and decision. A file's presence alone never proves quality.
+- Gray N/A requires a concrete reason tied to the approved scope. Record clear cases directly. Ask the owner one question at a time for uncertainty or changes to core scope. Never exclude unfinished work to improve totals. Exclusions remain visible outside the denominator.
+
+On each change reopen affected checks, including dependent tests and invalid exclusions. For automatic stale detection append ` @sha256:HEX:relative/path` to a Verified note per relevant source or proof, using the digest command on each file. Use small stable inputs, never the generated dashboard or checklist itself. Missing or changed tracked sources turn blue on refresh. Review untracked changes manually. Keep the evidence and reason meaningful even without automation. Run dashboard after updating the records.
