@@ -214,7 +214,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback
 - [art](references/production/art.md) — Visual direction, sprites, and models
 - [Audio production](references/production/audio.md) — When choosing a new score, present four playable 15–30 second samples for the owner to hear and select before producing the soundtrack. Reuse the selected direction for later cues.
-- [Sound generation](references/audio/sound-generation.md) — Choose a local audio language model, diffusion model or video-to-Foley workflow for game effects and ambience
+- [Game sound design](references/audio/game-sfx.md) — Default to local Mirli Soundbox for game effects, UI cues and ambience. Plan triggers, layers, variants and spatial behavior. Keep playable comparisons in the Asset Library and verify in the game. Keep score and dialogue workflows separate.
 - [ui-ux](references/production/ui-ux.md) — Navigation, controls, and accessibility
 - [Optimization](references/optimization/index.md) — Research target hardware and comparable games during planning. Obtain owner approval of minimum specs and core performance targets. Profile measured bottlenecks and verify regressions against matched builds.
 

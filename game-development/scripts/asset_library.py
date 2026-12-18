@@ -101,6 +101,33 @@ def player(entry):
     <output></output></div></div>"""
 
 
+def sound_panel(root, cue, preview):
+    if not isinstance(cue, dict):
+        raise ValueError("Expected an SFX record")
+    parts = ['<div class="sfx">']
+    for key, title in (("trigger", "Trigger"), ("behavior", "Playback")):
+        value = cue.get(key, "")
+        if not isinstance(value, str) or (key == "trigger" and not value.strip()):
+            raise ValueError(f"Invalid SFX {key}")
+        if value:
+            parts.append(f"<p><strong>{title}</strong> · {escape(value)}</p>")
+    for key, title in (("variants", "Compare variations"), ("layers", "Listen to individual layers")):
+        tracks = cue.get(key, {})
+        if not isinstance(tracks, dict):
+            raise ValueError(f"Expected named SFX {key}")
+        if tracks:
+            parts.append(f"<details><summary>{title} ({len(tracks)})</summary>")
+            for label, path in tracks.items():
+                if not label.strip():
+                    raise ValueError("Expected a track name")
+                media = preview(root, path) if local(root, path) else ""
+                if "<audio " not in media:
+                    media = '<p class="flag">Audio unavailable</p>'
+                parts.append(f"<div>{escape(label)}{media}</div>")
+            parts.append("</details>")
+    return "".join(parts) + "</div>"
+
+
 def card(root, entry, row, status, preview):
     source = entry["source"]
     snap = row.get("snapshot", {})
@@ -121,6 +148,8 @@ def card(root, entry, row, status, preview):
                       '<label>Zoom <input type="range" min="25" max="250" value="100"></label>'
                       '<label><input type="checkbox"> Wireframe</label></div></div>'
                       if geometry else '<p class="flag">OBJ preview unavailable. Check export limits.</p>')
+    if "sfx" in entry:
+        candidate += sound_panel(root, entry["sfx"], preview)
     related = entry.get("related", [])
     if not isinstance(related, list):
         raise ValueError("Expected a list of related media")

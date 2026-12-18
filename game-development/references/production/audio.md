@@ -17,11 +17,10 @@ Record the chosen clip, instrumentation, mood, tempo, meter, motifs and producti
 | Task | Preferred starting point | When to change course |
 |---|---|---|
 | Instrumental background music | [Stable Audio 3 Small-Music](https://huggingface.co/stabilityai/stable-audio-3-small-music) for a short theme or loop candidate | For a structured theme or vocals, use music-production with [ACE Music v1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash). Keep the ABC score for variations. Consider ACE-Step 1.5 for repainting a section. A prompt alone is not an audio asset. |
-| Environmental beds and textured effects | [Stable Audio 3 Small-SFX](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) for material sounds, movement and ambience | Use the [sound generation guide](../audio/sound-generation.md) for alternative models, video synchronization and comparison tests. |
-| Short UI cues | Synthesize PCM with Python's math and wave modules. Shape a sine or triangle tone with a brief attack and decay, ending at zero. | Use recorded or generated material when the cue needs a recognizable physical texture. |
+| Game effects, environmental beds and UI cues | [Mirli Soundbox](../audio/game-sfx.md) with Stable Audio 3 Small SFX via audio.cpp | Follow the sound design guide for exceptions, Foley timing and fallback decisions. |
 | Editing and delivery | [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html) for trimming, fades, level analysis, resampling and encoding | Use an audio editor for manual loop points or repairs that require listening and waveform inspection. |
 
-The two small models share the [Stable Audio 3 library](https://github.com/Stability-AI/stable-audio-3). Select the matching small-music or small-sfx preset. Check available tools, checkpoint access and [current license terms](https://stability.ai/license) for the intended use. Render one representative cue locally before batching. Record the model revision, prompt, seed when supported and processing steps.
+Check available tools, checkpoint access and [current license terms](https://stability.ai/license) for the intended use. Render one representative cue locally before batching. Record the model revision, prompt, seed when supported and processing steps.
 
 If a model is unavailable, use original procedural cues, cleared assets or clearly labeled placeholders. Do not silently switch to a paid API, transmit private material or accept model agreements. Keep generators and model weights out of the shipped game unless runtime generation is an explicit requirement.
 

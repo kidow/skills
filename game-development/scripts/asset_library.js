@@ -2,6 +2,15 @@
 const $ = (selector, root=document) => root.querySelector(selector);
 const all = (selector, root=document) => [...root.querySelectorAll(selector)];
 const cards = all("section");
+// Keep A/B auditions separate. Use the rendered master to hear layers together.
+for (const card of cards) {
+    if (!$(".sfx", card)) continue;
+    card.addEventListener("play", event => {
+        for (const track of all("audio", card)) {
+            if (track !== event.target) track.pause();
+        }
+    }, true);
+}
 const [query, category, statusFilter] = all("header input,header select");
 function filter() {
     let count = 0;

@@ -70,6 +70,24 @@ class AssetTests(unittest.TestCase):
             dashboard.generate(self.root)
         self.assertEqual(path.read_text(), "existing page")
 
+    def test_sound_comparisons(self):
+        for name in ("door.wav", "heavy.wav", "latch.wav"):
+            (self.project / name).write_bytes(b"fixture")
+        cue = dict(trigger="Close <gate>", behavior="Only on contact",
+                   variants={"Heavy": "heavy.wav"}, layers={"Latch": "latch.wav"})
+        record = dict(name="Door", source="door.wav", category="Audio", sfx=cue)
+        html = asset_library.card(self.root, record, {}, "Needs verification", dashboard.preview)
+        self.assertIn("Close &lt;gate&gt;", html)
+        self.assertIn("Only on contact", html)
+        self.assertEqual(html.count("<audio "), 3)
+        self.assertIn("Compare variations (1)", html)
+        self.assertIn("Listen to individual layers (1)", html)
+        cue["layers"]["Latch"] = "missing.wav"
+        self.assertIn("Audio unavailable", asset_library.sound_panel(self.root, cue, dashboard.preview))
+        cue["layers"]["Latch"] = "../outside.wav"
+        with self.assertRaises(ValueError):
+            asset_library.sound_panel(self.root, cue, dashboard.preview)
+
     def test_bad_geometry(self):
         obj = self.project / "coin.obj"
         obj.write_text("v nan 0 1\nf 1 2 3\n")

@@ -82,6 +82,22 @@ Example with an existing monster, one explicitly requested effect and an existin
 - Use an OBJ source or a separate static OBJ preview (up to 1 MB, 8,000 vertices and 5,000 faces). Rotation, zoom and wireframe show approximate geometry only. Include a rendered turntable for lighting, materials, rigging and motion. Review the original in-engine. Add related media to the review record as proof when used for verification.
 - After updates open the local page, check search, category and status filters, confirm missing counts against designated targets, inspect representative previews and confirm the dashboard link back. A stale review cannot show green in the library. Resolve review-sync errors before sign-off.
 
+### Sound effect comparisons
+
+Follow [game sound design](../references/audio/game-sfx.md). Use the playable final mix as source. Add an optional sfx object to the same library entry. Use project-relative audio exports and descriptive labels. Keep one master per source. Example:
+
+    {
+      "name": "Oak door", "category": "Audio", "source": "audio/door.wav",
+      "sfx": {
+        "trigger": "Door.Close on frame of contact, once per completed swing",
+        "behavior": "World emitter at latch. Skip previous variation. Stop on unload.",
+        "variants": {"Heavy": "audio/door-heavy.wav", "Light": "audio/door-light.wav"},
+        "layers": {"Wood": "proof/wood.wav", "Latch": "proof/latch.wav"}
+      }
+    }
+
+Within one card starting a track pauses the previous audio. Listen to isolated layers for defects and use the rendered mix to judge synchronization. Omit unused groups. Include all shipped variants in review sources and supporting stems in proof where applicable. Library metadata alone never verifies playback or adds a planned item.
+
 ## Agent-managed consistency checks
 
 For every game the agent creates docs/game/review.json from the actual project layout, keeps it in version control and updates it after each relevant change. Do not ask the owner to maintain the file. For example:

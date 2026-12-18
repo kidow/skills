@@ -4,7 +4,7 @@ Use this guide for original non-speech assets during production. Keep generation
 
 ## Choose by input and constraints
 
-Start with Stable Audio 3 Small-SFX for local text-to-effect or ambience work when its terms and runtime fit. Use the alternatives below for specific requirements. For instrumental music, synthesized UI sounds and FFmpeg delivery, follow [audio production](../production/audio.md).
+Use [Mirli Soundbox and the game SFX workflow](game-sfx.md) first. Consult the alternatives below only for a specific unmet need or an approved change of tool. For instrumental music and FFmpeg delivery, follow [audio production](../production/audio.md).
 
 | Need | Model and inference code | Decision |
 |---|---|---|
@@ -18,7 +18,7 @@ Review the exact checkpoint, code, tokenizer, dependencies, inputs and applicabl
 
 ## Prepare a repeatable comparison
 
-1. Start with one cue ID, trigger, intended emotion, onset, tail, loop policy, target platform and mix priority. For pitched menu clicks or tightly timed reward sequences, try deterministic synthesis first. Use a music workflow for a scored track.
+1. Start with one cue ID, trigger, intended emotion, onset, tail, loop policy, target platform and mix priority. Follow the game SFX policy for deterministic synthesis. Use a music workflow for a scored track.
 2. Confirm available compute and storage. Follow the linked model's current installation instructions in an isolated environment. Pin working versions. Test a single short render before preparing a batch. Do not assume CUDA examples run on Apple Silicon.
 3. Describe the source, action, material, perspective, acoustic space and time course. Compare several seeds where supported. Keep the prompt, revision, seed, duration, runtime and raw file for each take. Use identical briefs across models and match listening levels before comparing.
 4. Keep a lossless master. Remove excess lead-in without clipping the transient. For loops, choose compatible boundaries, audition a crossfade and listen across several repetitions after encoding. Export in the project's supported format and sample rate.
