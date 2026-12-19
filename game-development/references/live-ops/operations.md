@@ -1,5 +1,7 @@
 # Live operations
 
+For an approved Discord community use [community operations](../community/operations.md) for moderation, support, feedback and localized drafts. Check [separate approvals](../community/index.md) before outreach or integration.
+
 Keep [known issues and recovery steps](troubleshooting.md) synchronized with build evidence and player support.
 
 ## Select an error reporter

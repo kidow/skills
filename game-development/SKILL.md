@@ -71,6 +71,7 @@ For new games, [research comparable games](references/screens/research.md) befor
 - [Game versioning](references/workflow/versioning.md) — Maintain the game version and changelog automatically as accepted features and fixes land. Preserve existing project conventions.
 
 - [Development debugging](references/engineering/debugging.md) — Build a basic debug environment with the first playable version of every game. Add controls for active mechanics automatically. Keep the management dashboard, ordinary play and debug sessions distinct. Verify that development tools are absent from the shipping artifact.
+- [Optional Discord community](references/community/index.md) — Keep Discord separate from release. No setup until all applicable dashboard items are implemented, verified and reviewed, followed by explicit owner approval of the private plan. Check [individual permissions](scripts/usage.md#discord-community) again for invites, public launch, posting and integrations. Use offline status and aggregate counts by default.
 
 For a new game, outline the [whole roadmap](references/templates/records.md) through the requested endpoint first. Break only the current stage into actionable tasks. Show the roadmap and active tasks separately on the dashboard. At each transition, record the outcome, revisit dependencies and scope, then detail the next stage.
 

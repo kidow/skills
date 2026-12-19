@@ -36,6 +36,46 @@ After each development task update [progress.md](../references/templates/records
 - In Git projects the helper appends scoped generated paths to the repository's local info/exclude. Check git status for previously tracked files or conflicting ignore rules. Exclude both HTML paths and the private marker from distribution independently. Never publish the global registry.
 - Snapshots are replaced atomically. If generation fails, check the command error and the last successful timestamp. A failed project refresh is flagged in the index when writable. If only the index fails, open the project snapshot directly and retry after resolving permissions, an interrupted lock or an unrelated file. Preserve unrelated files.
 
+## Discord community
+
+Follow the [community guide](../references/community/index.md). The optional Discord panel reads docs/game/discord.json. A missing file is an undecided project. Omit it until needed. Discord records never count toward the game checklist, audit-project or release-check. A locked panel means no new setup or outward actions. It does not revoke existing access.
+
+Maintain a local snapshot using non-sensitive labels only. Example planning record without approval:
+
+    {
+      "phase": "planning",
+      "plan": "community-v1",
+      "checks": {
+        "plan": {"plan":"community-v1","status":"Verified","evidence":"design-review-01"},
+        "access": {"plan":"community-v1","status":"Planned"}
+      },
+      "approvals": {}
+    }
+
+Use undecided, deferred, excluded, planning, private, testing, public or archived. For deferral, exclusion or archival include a reason label pointing to the local decision. Keep scope and evidence aliases to 64 ASCII letters, numbers, hyphens, dots or underscores starting with a letter or digit. Store actual authorization privately. Change the plan label when the channel, role or permission design changes. Recheck affected permissions. Do not copy the sample as proof.
+
+Use the normal checklist statuses. Record plan, access, safety, support, onboarding, updates, links and operations in checks. Each Verified row requires the current plan label and an evidence alias. Only updates and links can be N/A with a reason for private use. Public launch requires all eight Verified. Verify the planned link destination privately before posting any live invitation.
+
+For an operating server optionally add as_of (YYYY-MM-DD) and metrics with nonnegative counts for bugs, feedback, drafts and published. Omit unavailable values. Never store private Discord content. Refresh the dashboard after local changes. No live API sync is enabled.
+
+### Read-only action check
+
+After actual owner authorization record only the approved action in approvals. Its key is private, invite, public, post or integration. Its object contains plan, scope (unique operation alias), decision (local owner decision alias) and used (false until performed). Never infer an approval from local status. Keep a separate owner decision for each action. Do not reuse aliases.
+
+    python3 SKILL_DIR/scripts/game.py discord-check private setup-01
+
+Replace the action and scope with the exact authorized pair. The command rechecks the audit, current asset evidence and game checklist before inspecting the optional record. It does not communicate with Discord or authorize an action. Confirm the real owner instruction matches the current target, audience, content and scope. If any dependency is missing, resolve it and check again.
+
+| Action | Additional prerequisites |
+| --- | --- |
+| private | Planning phase and reviewed design. Only create the private setup and configure approved channels, roles and permissions. |
+| invite | Private setup, permissions, safety, support and onboarding verified. |
+| public | All eight checks verified and public visibility explicitly approved. |
+| post | Access and draft review verified. Distribution must fit the approved audience and destination. |
+| integration | Access and safety verified. Check separate authorization for credentials, permissions, destinations and data. |
+
+After the operation confirm actual results, mark the approval used, record evidence and update phase. Never infer completion from an approval. On an ambiguous result reconcile the target before retrying. A failed check blocks only the requested Discord action.
+
 ## Player support
 
 The agent maintains docs/game/player-support.json from actual game data. See the [fictional example](../references/templates/player-support.example.json) for the exact English keys. Replace every example with project evidence. Localize display values for the project. Every project dashboard has a private Player Guide preview with available instructions, defaults or an empty state. No standalone guide is generated or published. Other sections appear only when included. Use an empty list for a planned section with no records.

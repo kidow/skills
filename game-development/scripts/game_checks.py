@@ -140,7 +140,7 @@ def badge(status, count=""):
     return f'<b style="color:{COLORS[status]}">● {status} {count}</b>'
 
 
-def panel(root, stale=False, preview=None):
+def panel(root, stale=False, preview=None, community=None, items=None):
     groups = {}
     counts = Counter()
     try:
@@ -148,7 +148,8 @@ def panel(root, stale=False, preview=None):
         rows = list(inventory(root, stale, quality))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
-                f'Fix checklist records: {escape(str(error))}</section>')
+                f'Fix checklist records: {escape(str(error))}</section>'
+                + (community(root, True, items, 1) if community else ""))
     for group, key, task, status, note in rows:
         counts[status] += 1
         groups.setdefault(group, []).append((status,
@@ -167,4 +168,6 @@ def panel(root, stale=False, preview=None):
     if preview:
         result += title_screen.panel(root, records(root / "checklist.md"), evaluate, badge, preview)
         result += quality_review.panel(root, quality, preview)
+    if community:
+        result += community(root, stale, items, required - counts["Verified"])
     return result

@@ -2,6 +2,7 @@
 import argparse
 import asset_library
 import game_checks
+import discord_community
 import hashlib
 import json
 from decimal import Decimal, InvalidOperation
@@ -310,6 +311,9 @@ def main():
     projects.add_argument("--open", action="store_true")
     projects.add_argument("--forget", type=Path)
     sub.add_parser("audit-project")
+    discord = sub.add_parser("discord-check")
+    discord.add_argument("action", choices=discord_community.ACTIONS)
+    discord.add_argument("scope")
     sub.add_parser("review-sync").add_argument("--write", action="store_true")
     sub.add_parser("digest").add_argument("path", type=Path)
     sub.add_parser("release-check").add_argument("artifact", type=Path)
@@ -332,6 +336,10 @@ def main():
             launch(index)
     elif args.task == "check-progress":
         progress((ROOT / "progress.md").read_text(encoding="utf8"))
+    elif args.task == "discord-check":
+        check(game_checks.read(ROOT / "audit.md"), prompts())
+        review_sync(False)
+        discord_community.require(ROOT, args.action, args.scope)
     elif args.task == "audit-project":
         check((ROOT / "audit.md").read_text(encoding="utf8"), prompts())
         game_checks.require(ROOT)

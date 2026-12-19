@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+The [Discord checklist](../../scripts/usage.md#discord-community) is separate from the game denominator and release checks. Only after the game and asset checks pass can the owner authorize private setup. Never exclude an unfinished game feature to unlock Discord. Existing in-game social features still require their own audit.
+
 Include [playable quality](../../scripts/usage.md#playable-builds-and-quality) across genres. On ordinary changes record the short result and reopen affected items. Preserve video or sequential captures at milestones and for failures. The full audit expects the current build's evidence. Do not require every narrow change to repeat the entire milestone review.
 
 Also review the independent [title screen checks](../screens/title/validation.md) for every genre. Use the [dashboard record format](../../scripts/usage.md#title-screen). Direct play excludes presentation only with an owner decision and a reason. Keep research, first launch and return mandatory.
