@@ -268,7 +268,8 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections"><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
-<a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a></nav>
+<a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a>
+{'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}</nav>
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
 <div id="roadmap" class="grid">{panel("Project roadmap", "".join(roadmap))}{panel("Current stage tasks", "".join(tasks))}</div>

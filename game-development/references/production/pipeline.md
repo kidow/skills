@@ -1,5 +1,7 @@
 # Art, sound and runtime delivery
 
+Before commissioning generated assets check [cost and retry rules](generation-costs.md). When replacing working proxies use [behavior-preserving replacement](asset-replacement.md).
+
 Use [visual consistency](consistency.md) before production. For specific deliverables see [art production](art-production.md), [game screens](screens.md) and [animation and effects](motion.md). For soundtrack and cue production use [audio](audio.md).
 
 Agree on a reference frame and sound sample before batch production. Record palette, value range, proportion, perspective, light direction, line weight, material treatment and prohibited motifs. Compare silhouettes at actual display size and inspect a crowded scene. For generated variations retain approved references, generation settings where available, provenance and review status. For procedural assets keep parameters and seeds. For purchased assets keep licenses.

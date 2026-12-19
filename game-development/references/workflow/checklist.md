@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+Include [playable quality](../../scripts/usage.md#playable-builds-and-quality) across genres. On ordinary changes record the short result and reopen affected items. Preserve video or sequential captures at milestones and for failures. The full audit expects the current build's evidence. Do not require every narrow change to repeat the entire milestone review.
+
 Also review the independent [title screen checks](../screens/title/validation.md) for every genre. Use the [dashboard record format](../../scripts/usage.md#title-screen). Direct play excludes presentation only with an owner decision and a reason. Keep research, first launch and return mandatory.
 
 1. Keep every prompt from [the shared audit](audit.md) in docs/game/audit.md. Preserve its wording and update the status and evidence fields in place. A missing row stays red. Restore missing rows from the current template without overwriting prior decisions.

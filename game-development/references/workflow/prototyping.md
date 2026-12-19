@@ -1,5 +1,7 @@
 # First playable build or risky mechanic
 
+Use the [first playable exercise](first-playable.md) to frame the decision and demonstrate an alternate action and a recoverable miss. Preserve the previous working version.
+
 **Pick the smallest runnable setup.** Match target hardware, controls, available tools, and user constraints. When the choice is delegated, explain the selected stack in one sentence. For advice or planning, stop at the brief and experiment plan. For implementation, create a minimal project in the requested folder, start it, and verify that input visibly changes the scene.
 
 **Close the loop.** Use temporary shapes and immediate feedback. Add one challenge, a readable outcome, and a way to play again. For open-ended play, demonstrate a meaningful change and a safe reset. Prioritize any special input, sound, or networking essential to testing the idea.

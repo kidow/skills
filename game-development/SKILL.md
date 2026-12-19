@@ -136,6 +136,9 @@ Use only the references relevant to the current checklist item. The checks below
 - [brainstorming](references/workflow/brainstorming.md) — No premise or uncertain player fantasy
 - [game-design-document](references/workflow/game-design-document.md) — Scope, rules, or a design document
 - [prototyping](references/workflow/prototyping.md) — First playable build or risky mechanic
+- [First playable](references/workflow/first-playable.md) — Define the fantasy, decision, signal, recovery and proof. Exercise [alternate actions](references/testing/alternative-actions.md) before expanding the loop.
+- [Playable quality](scripts/usage.md#playable-builds-and-quality) — Maintain current and [previous verified builds](references/workflow/recovery.md), scoped diagnosis, route evidence and generation summaries. Refresh affected records with the dashboard. Label [capture provenance](references/marketing/capture-provenance.md).
+- [Diagnosis](references/quality/diagnosis.md) — Start from the [observed symptom](references/quality/troubleshooting.md). Test [response and weight](references/quality/game-feel.md) or [matched views](references/quality/camera-review.md) as relevant. Preserve behavior through [asset replacement](references/production/asset-replacement.md) and track [generation costs](references/production/generation-costs.md).
 - [playtesting](references/workflow/playtesting.md) — Player observation and iteration
 - [audit](references/workflow/audit.md) — Full audit or release readiness
 

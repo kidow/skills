@@ -12,6 +12,8 @@ Ask the owner to select a logo. Record the approved artwork, typography, colors,
 
 ## Prepare and review launch materials
 
+Use [capture provenance](capture-provenance.md) to distinguish concepts, offline renders, generated cinematics, scripted play and human play. Verify the final export.
+
 List the deliverables for the chosen channels. Include the game logo, app icon, store screenshots, listing copy, trailer and social images where applicable. Check current channel specifications, promotional rights and the [approved visual references](../production/consistency.md). Reuse approved originals when available.
 
 Use the actual build for gameplay captures. Record the build ID and scene for each capture. Keep illustrative artwork distinct from gameplay. If footage is unavailable, mark the missing capture as pending. Never present a mockup as a screenshot.

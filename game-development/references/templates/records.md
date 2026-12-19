@@ -17,6 +17,8 @@ On resume, compare the recorded revision, actual files and observed tests. Reope
 
 ## Dashboard inputs
 
+Maintain [quality.json](../../scripts/usage.md#playable-builds-and-quality) as a compact evidence summary. Link existing records and avoid duplicate logs. Keep private payment and provider details outside dashboard inputs.
+
 Plan the full route to the agreed endpoint in milestone order. Give each milestone a stable ID, goal and observable exit condition. Detail only the active milestone. Keep Stage as the human-readable summary and use Active for the exact milestone ID. In progress.md use these fields, with one row per milestone or task:
 
 - Milestone: M1 | Prototype | Test route choice | Owner playtest supports the loop

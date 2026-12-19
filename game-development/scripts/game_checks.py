@@ -5,6 +5,7 @@ from pathlib import Path
 import hashlib
 import asset_library
 import title_screen
+import quality_review
 import re
 
 REF = Path(__file__).resolve().parents[1] / "references"
@@ -84,7 +85,7 @@ def evaluate(root, answer):
     return status if status in COLORS else "Missing", note if note != "PENDING" else ""
 
 
-def inventory(root, stale=False):
+def inventory(root, stale=False, quality=None):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -95,6 +96,8 @@ def inventory(root, stale=False):
             yield group, "", plain(line[6:]), *evaluate(root, audit.get(line[6:], empty))
 
     yield from title_screen.rows(root, extra, evaluate)
+    yield from quality_review.rows(root, quality if quality is not None else quality_review.load(root),
+                                   extra, evaluate)
     parent = evaluate(root, extra.get("story", empty))
     for key, task in STORY.items():
         key = "story." + key
@@ -141,7 +144,8 @@ def panel(root, stale=False, preview=None):
     groups = {}
     counts = Counter()
     try:
-        rows = list(inventory(root, stale))
+        quality = quality_review.load(root)
+        rows = list(inventory(root, stale, quality))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>')
@@ -162,4 +166,5 @@ def panel(root, stale=False, preview=None):
     result = "".join(html) + "</section>"
     if preview:
         result += title_screen.panel(root, records(root / "checklist.md"), evaluate, badge, preview)
+        result += quality_review.panel(root, quality, preview)
     return result

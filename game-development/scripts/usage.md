@@ -47,6 +47,47 @@ The agent maintains docs/game/player-support.json from actual game data. See the
 - Game Data uses target, kind and location with optional sync and recovery text. Use portable templates, never real home directories. Player Guide uses topic and steps plus automatically listed defaults. Known Issues requires id, target, symptom and status. Supply a tested workaround when available. Use the existing bug ID.
 - Run dashboard as usual. Check the changed action or support entry in the generated page. Invalid records fail before replacing the previous snapshot. No browser request, external database, user-data scan or engine-specific parser is involved.
 
+## Playable builds and quality
+
+Maintain docs/game/quality.json with the existing progress and review records. This is a local dashboard input. Never publish it or include secrets. The dashboard displays commands as text. It does not run them, create backups, record videos, contact providers or authorize spending. The agent performs those steps only within the agreed scope.
+
+Use the following shape, replacing all example values with observations. Omit unknown fields and leave the corresponding checks open. Use a unique build identity per candidate. See [recovery](../references/workflow/recovery.md) for retaining just one verified predecessor. For the first build omit previous and supply first_relaunch with the observed clean relaunch result. For large builds use revision and restore with reproducible commands and keep the tested launch command.
+
+    {
+      "current": {"build":"b12","launch":"open build/play.html","controls":"Move with arrows, interact with E","result":"Cold launch and reset passed","passed":true},
+      "previous": {"build":"b11","revision":"rev11","restore":"make restore-b11","launch":"make play-b11","result":"Replayed in a clean copy","passed":true},
+      "start":"Hallway, seed 4, closed door, controller disconnected",
+      "divergence":"Tick 30. Only the interact route starts rotation.",
+      "intended":{"build":"b12","input":"E, forward","expected":"Cross","observed":"Crossed once","passed":true,"origin":"Live gameplay","timestamp":"00:01","media":["proof/run.mp4"]},
+      "alternate":{"build":"b12","input":"Walk past","expected":"No rotation","observed":"Door stayed shut","passed":true,"origin":"Live gameplay","timestamp":"00:08","media":["proof/run.mp4"]},
+      "recovery":{"build":"b12","input":"Push, back up, E","expected":"Block then open","observed":"Passed after retry","passed":true,"origin":"Live gameplay","timestamp":"00:15","media":["proof/run.mp4"]},
+      "issues":[{"build":"b12","symptom":"Door blocks after opening","cause":"Collider used old pivot","change":"Shared hinge","result":"Crossed from both sides","passed":true,"origin":"Scripted gameplay","media":["proof/before.png","proof/after.png"]}],
+      "jobs":[
+        {"kind":"local","model":"Mirli SFX","count":4,"accepted":2,"rejected":2},
+        {"kind":"paid","id":"art-01","model":"Example","count":1,"accepted":0,"rejected":0,"currency":"USD","amount":"0.25","state":"reserved"}
+      ]
+    }
+
+For ordinary edits keep the input, build and result in progress.md. At a milestone refresh all three [routes](../references/testing/alternative-actions.md) and label each clip as Live gameplay or Scripted gameplay. Include one local MP4, MOV or WebM or at least two distinct ordered images per route. A shared recording can use separate timestamps. Keep before and after in order for [diagnosis](../references/quality/diagnosis.md). Preserve failure evidence and record actual retests. A passed flag describes a run only. The checklist also requires supporting records.
+
+Track [generation costs](../references/production/generation-costs.md) with a local alias per paid request. Count outputs or pending requested outputs. Unselected outputs remain undecided. Use nonnegative decimal strings and uppercase three-letter currency codes. Replace reserved with confirmed on the same ID after settlement, including confirmed zero for no charge. Keep free local runs to model and counts. Open reservations and undecided outputs keep cost verification pending. Update summaries from real work manually or through the agent, then refresh the dashboard.
+
+Use these IDs in checklist.md with the normal status and evidence fields. A structured record alone never marks a check Verified.
+
+| ID | Required evidence |
+| --- | --- |
+| quality.loop | Current tested launch, controls and outcome for the [first playable](../references/workflow/first-playable.md) |
+| quality.recovery | Rehearsed previous build or first clean relaunch |
+| quality.routes | Shared start, first divergence, three passing observations for this build |
+| quality.feel | Timing and legibility result for a frequent action |
+| quality.capture | [Capture source](../references/marketing/capture-provenance.md), playable evidence and observed export quality |
+| quality.diagnosis | Symptom, cause, change, comparison and successful retest |
+| quality.views | Matched camera or layout comparison where applicable |
+| quality.swap | Proxy and final behavior comparison when replacing assets |
+| quality.costs | Reviewed generation outcomes and settled amounts |
+
+The first five rows remain required at full audit. Give specific reasons for other exclusions. Recorded issues and generation jobs make their respective checks required. Use source digests for changes to referenced evidence. Review timing, actual media contents, restore viability and claim accuracy separately.
+
 ## Title screen
 
 Use [title production](../references/screens/title/index.md). The dashboard renders a Title screen panel and the same checks feed audit-project and release-check. Store local previews in docs/game/title-screen.json using paths relative to the game root. Add only existing files and label every take. Example after selection:

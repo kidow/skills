@@ -1,4 +1,6 @@
 import tempfile
+import json
+import test_quality_review
 import unittest
 from pathlib import Path
 
@@ -18,14 +20,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 17)
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 26)
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn("Missing 61", html)
+        self.assertIn("Missing 70", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -48,9 +50,15 @@ class ChecklistTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checks.require(self.root)
         self.extra.write_text(records + "- story | N/A | Abstract target practice")
+        with self.assertRaisesRegex(ValueError, "9 unresolved"):
+            checks.require(self.root)
+        for name in ("a.png", "b.png"):
+            (self.base / name).write_bytes(b"fixture")
+        (self.root / "quality.json").write_text(json.dumps(test_quality_review.sample()))
+        self.extra.write_text(records + "- story | N/A | Abstract target practice\n" + test_quality_review.answers())
         checks.require(self.root)
         html = checks.panel(self.root)
-        self.assertIn("44 / 44", html)
+        self.assertIn("49 / 49", html)
         self.assertEqual(html.count("Abstract target practice"), 6)
 
     def test_scoped_recheck(self):
