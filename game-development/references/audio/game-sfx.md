@@ -1,6 +1,6 @@
 # Game sound design with Mirli Soundbox
 
-Use Mirli for original effects, Foley, interface feedback and ambience. Keep the generator outside the shipped game. For music follow [audio production](../production/audio.md). For voice acting follow the project's approved voice and consent process.
+Use Mirli for original effects, Foley, interface feedback and ambience. Keep the generator outside the shipped game. For music follow [audio production](../production/audio.md). For spoken lines and character reactions use [character voices](character-voices.md).
 
 ## Set up once
 

@@ -1,5 +1,7 @@
 # Dialogue, branches and endings
 
+Decide [voice coverage and casting](../audio/character-voices.md) before recording. Keep the dialogue node and line IDs stable across takes. Recheck delivery when the listener, branch or emotional intent changes.
+
 When localizing, provide [branch-specific context](../localization/context.md) and [voice constraints](../localization/character-voice.md). Recheck changed relationships even when the line stays identical.
 
 Give each speaker a goal, vocabulary, rhythm and forbidden knowledge. Write a neutral, trusting and suspicious response to the same event. Read aloud for voice. Label choices by discernible intent and preserve the promised meaning after localization.

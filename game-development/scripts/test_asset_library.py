@@ -1,4 +1,6 @@
 import json
+import os
+import game
 import struct
 import tempfile
 import unittest
@@ -87,6 +89,47 @@ class AssetTests(unittest.TestCase):
         cue["layers"]["Latch"] = "../outside.wav"
         with self.assertRaises(ValueError):
             asset_library.sound_panel(self.root, cue, dashboard.preview)
+
+    def test_voice_library(self):
+        voice = dict(speaker="Inn <keeper>", line="inn.welcome", locale="ko",
+                     text="어서 오세요", original="Welcome", emotion="Warm",
+                     takes={"A": "proof/missing.wav"})
+        entry = dict(name="Arrival", category="Voices", source="arrival.wav",
+                     planned=True, voice=voice)
+        path = self.root / "asset-library.json"
+        path.write_text(json.dumps([entry]))
+        dashboard.generate(self.root)
+        html = (self.root / "asset-library.html").read_text()
+        for text in ("어서 오세요", "Welcome", "Inn &lt;keeper&gt;", "Audio unavailable",
+                     'data-field="locale"', 'data-speaker="Inn &lt;keeper&gt;"'):
+            self.assertIn(text, html)
+        self.assertIn("Missing", html)
+        path.write_text(json.dumps([entry, dict(entry, source="second.wav")]))
+        with self.assertRaisesRegex(ValueError, "Duplicate dialogue"):
+            list(asset_library.load(self.root))
+
+    def test_voice_change_reopens_only_affected_line(self):
+        before = Path.cwd()
+        self.addCleanup(os.chdir, before)
+        os.chdir(self.project)
+        Path("audio").mkdir()
+        for path in ("audio/a.wav", "audio/b.wav", "ref.wav", "rules.md"):
+            Path(path).write_bytes(b"fixture")
+        groups = {"Voices": dict(sources=["audio"], references=["rules.md"])}
+        voice = dict(speaker="Host", line="a", locale="en", text="Hi", emotion="Calm",
+                     reference="ref.wav")
+        entry = dict(name="Arrival", source="audio/a.wav", category="Voices", voice=voice)
+        path = self.root / "asset-library.json"
+        path.write_text(json.dumps([entry]))
+        first = game.review_snapshot(groups)
+        voice["text"] = "Hello"
+        path.write_text(json.dumps([entry]))
+        second = game.review_snapshot(groups)
+        self.assertNotEqual(first["audio/a.wav"], second["audio/a.wav"])
+        Path("ref.wav").write_bytes(b"updated")
+        last = game.review_snapshot(groups)
+        self.assertNotEqual(last["audio/a.wav"], second["audio/a.wav"])
+        self.assertEqual(first["audio/b.wav"], last["audio/b.wav"])
 
     def test_bad_geometry(self):
         obj = self.project / "coin.obj"

@@ -1,5 +1,6 @@
 """Optional local helpers for game-development. No dependencies or network."""
 import argparse
+import asset_library
 import game_checks
 import hashlib
 import json
@@ -169,6 +170,16 @@ def review_snapshot(groups):
                 if key in snapshot:
                     raise ValueError(f"Overlapping review sources: {key}")
                 snapshot[key] = dict(family=family, references=refs, sha256=file_digest(path))
+    for entry, _, _ in asset_library.load(ROOT, {}):
+        key = entry["source"]
+        if key not in snapshot or "voice" not in entry:
+            continue
+        voice = entry["voice"]
+        snapshot[key]["voice"] = {k: v for k, v in voice.items() if k != "takes"}
+        if voice.get("reference"):
+            ref = voice["reference"]
+            snapshot[key]["references"] = {**snapshot[key]["references"],
+                                           ref: candidate_digest(local_path(ref))}
     return snapshot
 
 

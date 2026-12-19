@@ -2,6 +2,13 @@
 const $ = (selector, root=document) => root.querySelector(selector);
 const all = (selector, root=document) => [...root.querySelectorAll(selector)];
 const cards = all("section");
+const voiceFilters = all("header select[data-field]");
+const dialogueAudio = all("section[data-speaker]:not([data-speaker='']) audio");
+for (const track of dialogueAudio) {
+    track.addEventListener("play", () => {
+        for (const other of dialogueAudio) if (track !== other && !other.paused) other.pause();
+    });
+}
 // Keep A/B auditions separate. Use the rendered master to hear layers together.
 for (const card of cards) {
     if (!$(".sfx", card)) continue;
@@ -17,6 +24,7 @@ function filter() {
     for (const card of cards) {
         card.hidden = Boolean((category.value && category.value !== card.dataset.category)
             || (statusFilter.value && statusFilter.value !== card.dataset.status)
+            || voiceFilters.some(f => f.value && f.value !== card.dataset[f.dataset.field])
             || !card.textContent.toLowerCase().includes(query.value.trim().toLowerCase()));
         if (card.hidden) {
             all("audio,video", card).forEach(media => media.pause());

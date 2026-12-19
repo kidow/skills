@@ -7,7 +7,20 @@ from urllib.parse import quote
 
 MARKER = "<!doctype html>\n<!-- game-development asset library v1 -->"
 CATEGORIES = ("Characters", "Monsters", "Animations", "VFX", "Environments",
-              "Items", "UI", "Audio", "3D Models", "Other")
+              "Items", "UI", "Audio", "Voices", "3D Models", "Other")
+
+
+def validate_voice(entry):
+    voice = entry["voice"]
+    if entry["category"] != "Voices" or not isinstance(voice, dict):
+        raise ValueError("Voice metadata requires the Voices category and a voice object")
+    for key in ("line", "speaker", "locale", "text", "emotion"):
+        if not isinstance(voice.get(key), str) or not voice[key].strip():
+            raise ValueError(f"Missing voice field: {key}")
+    for key in ("original", "context", "profile", "reference"):
+        if key in voice and not isinstance(voice[key], str):
+            raise ValueError(f"Expected voice text: {key}")
+    return voice["line"], voice["locale"]
 
 
 def local(root, name):
@@ -33,6 +46,7 @@ def load(root, items=None, stale=False):
             raise ValueError("Use a local review.json")
         items = json.loads(review.read_text(encoding="utf8")).get("items", {}) if review.exists() else {}
     indexed = {}
+    lines = set()
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("name"), str) or not entry["name"].strip():
             raise ValueError("Each library entry needs a name")
@@ -43,6 +57,11 @@ def load(root, items=None, stale=False):
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
         if exists or entry.get("planned"):
+            if "voice" in entry:
+                key = validate_voice(entry)
+                if key in lines:
+                    raise ValueError(f"Duplicate dialogue line and locale: {key}")
+                lines.add(key)
             indexed[source] = entry
     for source, row in sorted(items.items()):
         if source not in indexed and row.get("status") != "Removed" and local(root, source):
@@ -128,6 +147,30 @@ def sound_panel(root, cue, preview):
     return "".join(parts) + "</div>"
 
 
+def voice_panel(root, voice, preview):
+    parts = ['<div class="voice">']
+    for key, label in (("speaker", "Speaker"), ("locale", "Language"), ("line", "Line"),
+                       ("profile", "Voice profile"), ("emotion", "Direction"),
+                       ("context", "Scene"), ("original", "Original"), ("text", "Script")):
+        if voice.get(key):
+            parts.append(f"<p><strong>{label}</strong> · {escape(voice[key])}</p>")
+    tracks = voice.get("takes", {})
+    if not isinstance(tracks, dict):
+        raise ValueError("Expected named voice takes")
+    samples = list(tracks.items())
+    if voice.get("reference"):
+        samples.insert(0, ("Approved reference", voice["reference"]))
+    if samples:
+        parts.append("<details><summary>Compare voices</summary>")
+        for label, path in samples:
+            media = preview(root, path) if local(root, path) else ""
+            if "<audio " not in media:
+                media = '<p class="flag">Audio unavailable</p>'
+            parts.append(f"<div>{escape(label)}{media}</div>")
+        parts.append("</details>")
+    return "".join(parts) + "</div>"
+
+
 def card(root, entry, row, status, preview):
     source = entry["source"]
     snap = row.get("snapshot", {})
@@ -150,6 +193,9 @@ def card(root, entry, row, status, preview):
                       if geometry else '<p class="flag">OBJ preview unavailable. Check export limits.</p>')
     if "sfx" in entry:
         candidate += sound_panel(root, entry["sfx"], preview)
+    voice = entry.get("voice", {})
+    if voice:
+        candidate += voice_panel(root, voice, preview)
     related = entry.get("related", [])
     if not isinstance(related, list):
         raise ValueError("Expected a list of related media")
@@ -163,7 +209,8 @@ def card(root, entry, row, status, preview):
     label = escape(source)
     if status != "Missing":
         label = f'<a href="../../{quote(source)}">{label}</a>'
-    return f"""<section data-category="{category}" data-status="{status}">
+    return f"""<section data-category="{category}" data-status="{status}"
+    data-speaker="{escape(voice.get('speaker', ''))}" data-locale="{escape(voice.get('locale', ''))}">
     <small>{category} · {family}</small><h2>{name}</h2><b>● {status}</b>
     <p>{note}</p>{candidate}<small>{label}</small></section>"""
 
@@ -173,6 +220,14 @@ def render(root, items, stale, style, preview):
     cards = "".join(card(root, *r, preview) for r in rows)
     options = "".join(f'<option>{c}</option>' for c in CATEGORIES
                       if any(e["category"] == c for e, _, _ in rows))
+    filters = ""
+    for key, label in (("speaker", "speakers"), ("locale", "languages")):
+        values = sorted({e["voice"][key] for e, _, _ in rows if "voice" in e})
+        if values:
+            filters += (f'<select data-field="{key}" aria-label="Voice {key}">'
+                        f'<option value="">All {label}</option>'
+                        + "".join(f'<option value="{escape(v)}">{escape(v)}</option>' for v in values)
+                        + "</select>")
     script = Path(__file__).with_name("asset_library.js").read_text(encoding="utf8")
     missing = sum(s == "Missing" for _, _, s in rows)
     link = f'<a href="asset-library.html">Asset Library · {len(rows)} assets · {missing} missing</a>'
@@ -193,5 +248,5 @@ canvas,img,video{{background:#eef2f4;border-radius:6px}}.sprite canvas{{height:2
 <select aria-label="Category"><option value="">All categories</option>{options}</select>
 <select aria-label="Status"><option value="">All statuses</option><option>Missing</option>
 <option>Needs verification</option><option>Verified</option></select>
-<output aria-live="polite"></output></div></header>
+{filters}<output aria-live="polite"></output></div></header>
 <div class="grid">{cards}</div><p id="empty">No matching assets.</p></main><script>{script}</script></html>"""

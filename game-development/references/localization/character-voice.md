@@ -1,5 +1,7 @@
 # Character voice across locales
 
+Use subtitles for additional languages by default. Confirm each added dubbing language separately before [recording character voices](../audio/character-voices.md). Keep translated text independent of recording availability.
+
 Use the [canon ledger](../narrative/world.md) and [style guide](templates/style-guide.md). For each recurring speaker record vocabulary, rhythm, honorifics, preferred forms of address and prohibited knowledge. Model relationships by speaker, listener and story state. A public audience may change the register.
 
 Compare the same request addressed to a friend, a stranger and a superior. Read lines aloud in sequence. Keep intentional shifts after a betrayal or reconciliation. Do not infer gender or kinship from a title alone.
