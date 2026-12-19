@@ -42,12 +42,15 @@ class ReleaseChecks(unittest.TestCase):
         audit = game.checklist("audit", rows)
         records = {"release-checklist.md": release, "audit.md": audit}
         with patch.object(game, "review_sync") as review, patch.object(game, "prompts", return_value=rows), patch.object(
-                Path, "read_text", lambda p, **kw: records[p.name]):
+                game.game_checks, "read", lambda p: records[p.name]), patch.object(
+                game.game_checks, "require") as checks, patch.object(game.candidate, "require") as proof:
             with self.assertRaisesRegex(ValueError, "checks require attention"):
                 game.release(game.AUDIT)
             records["audit.md"] = audit.replace("Open | PENDING", "Verified | observed")
             game.release(game.AUDIT)
             review.assert_called_once_with(False)
+            checks.assert_called_once_with(game.ROOT)
+            proof.assert_called_once_with(game.ROOT, digest)
             with self.assertRaisesRegex(ValueError, "digest"):
                 game.release(self.build)
 
@@ -79,6 +82,10 @@ class ReleaseChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "need review"):
                 game.review_sync(False)
             digest.return_value = "original"
+            row["checks"][0]["observed"] = "not tested"
+            with self.assertRaisesRegex(ValueError, "need review"):
+                game.review_sync(False)
+            row["checks"][0]["observed"] = "matched"
             row["checks"][0]["passed"] = False
             with self.assertRaisesRegex(ValueError, "need review"):
                 game.review_sync(False)

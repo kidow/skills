@@ -2,10 +2,12 @@
 from collections import Counter
 from html import escape
 from pathlib import Path
-import hashlib
 import asset_library
 import title_screen
 import quality_review
+import readiness
+import candidate
+from evidence import read, assess
 import re
 
 REF = Path(__file__).resolve().parents[1] / "references"
@@ -19,12 +21,6 @@ STORY = {
 }
 COLORS = {"Missing": "#ad1824", "Planned": "#a14300", "In progress": "#785e00",
           "Needs verification": "#145aab", "Verified": "#07614e", "N/A": "#535e68"}
-
-
-def read(path):
-    if path.is_symlink():
-        raise ValueError(f"Expected local checklist file: {path}")
-    return path.read_text(encoding="utf8") if path.exists() else ""
 
 
 def records(path):
@@ -55,37 +51,25 @@ def tasks(guide):
             yield key, headings[title].split("Reference example")[0].strip()
 
 
+CORE = ("Define the audience,", "Set the smallest playable scope,", "Map action →",
+        "Specify goals,", "Walk through launch,", "Map each action to supported devices.",
+        "Establish build and run steps,", "Define who owns game state,",
+        "Reconcile [test coverage]", "Test the packaged build on target devices,")
+
+
 def evaluate(root, answer):
-    status, note = answer
-    if status == "Verified" and " @sha256:" in note:
-        note, *sources = note.split(" @sha256:")
-        for source in sources:
-            digest, _, name = source.partition(":")
-            base = root.parent.parent.resolve()
-            path = base / name
-            if (not name or Path(name).is_absolute() or base not in path.resolve().parents
-                    or path.is_symlink() or not path.is_file()):
-                return "Needs verification", "Check source: " + name
-            sha = hashlib.sha256()
-            with path.open("rb") as stream:
-                for chunk in iter(lambda: stream.read(65536), b""):
-                    sha.update(chunk)
-            if digest != sha.hexdigest():
-                return "Needs verification", "Changed source: " + name
-    if status in ("Verified", "N/A"):
-        if not any(c.isalnum() for c in note) or note.upper() in {
-                "TODO", "TBD", "PENDING", "NONE", "N/A", "NA", "SKIP", "UNKNOWN"}:
-            return "Missing", "Supply evidence or an exclusion reason."
-        if note.startswith("file:"):
-            path = root.parent.parent / note[5:].strip()
-            if status == "N/A":
-                return "Missing", "Explain the exclusion."
-            if not path.is_file() or not path.stat().st_size:
-                return "Needs verification", "Missing evidence: " + note
+    status, note = assess(root, answer)
     return status if status in COLORS else "Missing", note if note != "PENDING" else ""
 
 
-def inventory(root, stale=False, quality=None):
+def audit_result(root, item, answer):
+    status, note = evaluate(root, answer)
+    if status == "N/A" and item.startswith(CORE):
+        return "Missing", "Core check. Record the applicable result."
+    return status, note
+
+
+def inventory(root, stale=False, quality=None, review=None):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -93,11 +77,13 @@ def inventory(root, stale=False, quality=None):
         if line.startswith("### "):
             group = line[4:]
         elif line.startswith("- [ ] "):
-            yield group, "", plain(line[6:]), *evaluate(root, audit.get(line[6:], empty))
+            yield group, "", plain(line[6:]), *audit_result(root, line[6:], audit.get(line[6:], empty))
 
     yield from title_screen.rows(root, extra, evaluate)
-    yield from quality_review.rows(root, quality if quality is not None else quality_review.load(root),
-                                   extra, evaluate)
+    quality = quality if quality is not None else quality_review.load(root)
+    yield from quality_review.rows(root, quality, extra, evaluate)
+    review = review or readiness.inspect(root)
+    yield from readiness.rows(root, review, quality, extra, evaluate)
     parent = evaluate(root, extra.get("story", empty))
     for key, task in STORY.items():
         key = "story." + key
@@ -117,6 +103,9 @@ def inventory(root, stale=False, quality=None):
                            for g in re.split(r"[,/+]", ",".join(names)) if g.strip())
     seen = set()
     for genre in genres or ["Unspecified"]:
+        if genre == "custom":
+            yield from readiness.custom(root, review, extra, evaluate)
+            continue
         if genre not in guides:
             yield "Genre", "", genre, "Missing", "Confirm the genre and use a guide ID in progress.md."
             continue
@@ -145,7 +134,8 @@ def panel(root, stale=False, preview=None, community=None, items=None):
     counts = Counter()
     try:
         quality = quality_review.load(root)
-        rows = list(inventory(root, stale, quality))
+        review = readiness.inspect(root)
+        rows = list(inventory(root, stale, quality, review))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>'
@@ -159,15 +149,17 @@ def panel(root, stale=False, preview=None, community=None, items=None):
     summary = " · ".join(badge(s, counts[s]) for s in COLORS if counts[s])
     html = [f'<section id="checklist" style="overflow-wrap:anywhere"><h2>Development checklist</h2>'
             f'<p>{counts["Verified"]} / {required} applicable checks verified</p><p>{summary}</p>']
-    for group, rows in groups.items():
-        totals = Counter(status for status, _ in rows)
+    for group, entries in groups.items():
+        totals = Counter(status for status, _ in entries)
         labels = " · ".join(badge(s, totals[s]) for s in COLORS if totals[s])
         html.append(f'<details class="row"><summary>{escape(group)} · {labels}</summary>'
-                    + "".join(row for _, row in rows) + "</details>")
+                    + "".join(row for _, row in entries) + "</details>")
     result = "".join(html) + "</section>"
     if preview:
         result += title_screen.panel(root, records(root / "checklist.md"), evaluate, badge, preview)
         result += quality_review.panel(root, quality, preview)
+        result += readiness.panel(review, rows, badge)
+        result += candidate.panel(root, quality, review.scope, required - counts["Verified"], badge)
     if community:
         result += community(root, stale, items, required - counts["Verified"])
     return result

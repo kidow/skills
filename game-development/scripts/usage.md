@@ -19,6 +19,8 @@ Use Python 3.9+ with the standard library. Run from the game root with the actua
 
 ## Local dashboard
 
+Maintain [development scope and candidate records](../references/workflow/delivery.md) in docs/game. Use the project dashboard to inspect [content integrity](../references/content/integration.md), [playtest feedback and simulation](../references/mechanics/balance-lab.md), publishing, marketing and service plans. Run the same dashboard command after changing inputs. The agent maintains the files with the project, including for existing games. Missing records stay visible.
+
 After verifying the two launch paths, add one line each to progress.md using the labels "- Play:" and "- Debug:". Supply distinct complete loopback HTTP URLs for web previews or plain instructions for native builds. For example, use "- Play: http://localhost:8000/play/" and "- Debug: http://localhost:8000/dev/" only if these routes actually exist. The dashboard does not start servers, execute commands or enable debugging in a release build. Replace stale URLs with an explanation when previews are unavailable.
 
 The dashboard embeds UTF-8 Markdown documents under docs/game/ recursively. Use topic folders such as narrative, characters, levels, balance and art. Root-level records are grouped by filename. For existing documents elsewhere in the project, maintain an optional docs/game/library.json mapping category names to lists of individual project-relative Markdown paths, for example {"Design":["docs/GDD.md"],"Audio":["sound/cues.md"]}. Never include private credentials or symlinked paths. The snapshot contains the full text of each included document. Keep it private and out of release bundles.
@@ -88,6 +90,8 @@ The agent maintains docs/game/player-support.json from actual game data. See the
 - Run dashboard as usual. Check the changed action or support entry in the generated page. Invalid records fail before replacing the previous snapshot. No browser request, external database, user-data scan or engine-specific parser is involved.
 
 ## Playable builds and quality
+
+Set Version in progress.md to the current unique build ID. Keep only active issues in quality.json. Preserve resolved cases in the existing regression history or QA tracker with their original proof. A current diagnosis needs a passing retest on the current build. At candidate freeze set current.sha256 to the digest of the tested export.
 
 Maintain docs/game/quality.json with the existing progress and review records. This is a local dashboard input. Never publish it or include secrets. The dashboard displays commands as text. It does not run them, create backups, record videos, contact providers or authorize spending. The agent performs those steps only within the agreed scope.
 
@@ -253,7 +257,7 @@ Run review-sync without --write for a read-only check. release-check also requir
 
 For existing records use the manual [templates](../references/templates/records.md). check-progress checks Goal, Stage, Evidence, Last test and Next. Both audit-project and release-check require the [development checklist](../references/workflow/checklist.md), including shared prompts, story and the active genres. Compare prompt versions before reusing a checklist. Review the quality of the evidence separately.
 
-For release-check pass the complete exported directory or a single self-contained package. A directory digest covers sorted relative file names and content hashes, including nested files. Symlinks are rejected. Keep records outside the export. Replace PENDING on the SHA256 line with the printed candidate digest after verifying the candidate. Recheck both audit.md and release-checklist.md when the build changes. Both must be complete.
+For release-check pass the complete exported directory or a single self-contained package. A directory digest covers sorted relative file names and content hashes, including nested files. Symlinks are rejected. Keep records outside the export. Follow the [candidate procedure](../references/workflow/delivery.md#release-candidate) for release-report.md, the three fresh runs per target and approval. Recheck audit.md and release-checklist.md when the build changes. Both must be complete.
 
 Use file:reports/playtest.md for a local evidence file relative to the working directory. Missing and empty file references fail. Plain text remains a human-reviewed observation, not a validated path. Provide a specific reason for each N/A. Release rows require Verified. The tool cannot judge evidence quality, sign an artifact or authorize publication.
 

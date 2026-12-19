@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from evidence import meaningful
 
 CHECKS = {
     "loop": "Prove the decision, signal and retry in a playable build.",
@@ -24,7 +25,7 @@ VIDEO = {".mp4", ".mov", ".webm"}
 
 
 def present(value):
-    return isinstance(value, str) and value.strip().upper() not in ("", "TBD", "N/A", "TODO", "PENDING")
+    return meaningful(value)
 
 
 def complete(obj, fields):
@@ -109,7 +110,8 @@ def rows(root, data, extra, evaluate):
             complete(r, "input expected observed build") and r["build"] == current.get("build")
             and r.get("passed") is True for r in runs)),
         "capture": all(has_capture(root, r) and r.get("build") == current.get("build") for r in runs),
-        "diagnosis": bool(issues) and all(complete(i, "symptom cause change result")
+        "diagnosis": bool(issues) and all(complete(i, "build symptom cause change result")
+            and i["build"] == current.get("build")
             and i.get("passed") is True and has_capture(root, i) for i in issues),
         "costs": bool(jobs) and all(j.get("state") != "reserved" and
             j["accepted"] + j["rejected"] == j["count"] for j in jobs),

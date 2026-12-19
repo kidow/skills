@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+Maintain the [scope and delivery checks](delivery.md) alongside these rows. Confirm the scope from project decisions before excluding work. If the file is missing, the dashboard shows an unresolved scope check. It expands after setup. Resolve mandatory core prompts through actual decisions and tests. Audience, playable scope, loop, rules, launch journey, controls, build, state ownership, test coverage and target package checks require evidence in every full audit.
+
 The [Discord checklist](../../scripts/usage.md#discord-community) is separate from the game denominator and release checks. Only after the game and asset checks pass can the owner authorize private setup. Never exclude an unfinished game feature to unlock Discord. Existing in-game social features still require their own audit.
 
 Include [playable quality](../../scripts/usage.md#playable-builds-and-quality) across genres. On ordinary changes record the short result and reopen affected items. Preserve video or sequential captures at milestones and for failures. The full audit expects the current build's evidence. Do not require every narrow change to repeat the entire milestone review.
@@ -12,7 +14,7 @@ Also review the independent [title screen checks](../screens/title/validation.md
 
 1. Keep every prompt from [the shared audit](audit.md) in docs/game/audit.md. Preserve its wording and update the status and evidence fields in place. A missing row stays red. Restore missing rows from the current template without overwriting prior decisions.
 2. Review [story](../narrative/index.md) separately, including for games without dialogue. Keep six decisions visible. A whole-story exclusion covers children without their own records. Reconcile any existing child decisions first.
-3. Set a single `- Genre: puzzle, horror` line in docs/game/progress.md using the applicable [guide filenames](../genres/) without extensions. Map the owner's terminology to those IDs. Ask one question if the loop is unclear. Include only mechanics actually used. Do not infer a parent genre from a filename. For an uncovered loop, agree on the closest guides and extend the guide set if needed.
+3. Set a single `- Genre: puzzle, horror` line in docs/game/progress.md using the applicable [guide filenames](../genres/) without extensions. Map the owner's terminology to those IDs. Ask one question if the loop is unclear. Include only mechanics actually used. For an uncovered loop, agree on its decisions and use [custom](delivery.md#scope) alongside applicable guides.
 4. Review each selected guide's prototype, design and verification tasks, or design and verification for short guides. Identical prompts appear once. For overlapping tests, run once and cite the same evidence against each distinct requirement. When changing genres revisit prior results and exclusions before reusing them.
 
 ## Record decisions

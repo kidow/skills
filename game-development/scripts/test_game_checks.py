@@ -6,6 +6,7 @@ from pathlib import Path
 
 import game
 import game_checks as checks
+import readiness
 import dashboard
 
 
@@ -20,14 +21,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 26)
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 27)
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn("Missing 70", html)
+        self.assertIn("Missing 71", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -39,7 +40,7 @@ class ChecklistTests(unittest.TestCase):
             self.assertTrue(all(r[1] and r[2] for r in rows))
 
     def test_reason_and_release(self):
-        self.progress.write_text("- Genre: action")
+        self.progress.write_text("- Genre: action\n- Version: v2")
         (self.root / "audit.md").write_text(game.checklist("Audit", game.prompts()).replace(
             "Open | PENDING", "Verified | review 3"))
         records = "- action.design | Verified | playtest 2\n- action.verification | Verified | replay 2\n"
@@ -50,15 +51,27 @@ class ChecklistTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checks.require(self.root)
         self.extra.write_text(records + "- story | N/A | Abstract target practice")
-        with self.assertRaisesRegex(ValueError, "9 unresolved"):
+        with self.assertRaisesRegex(ValueError, "10 unresolved"):
             checks.require(self.root)
         for name in ("a.png", "b.png"):
             (self.base / name).write_bytes(b"fixture")
         (self.root / "quality.json").write_text(json.dumps(test_quality_review.sample()))
+        scope = dict(targets=["Desktop"], public=False, online=False, ai=False,
+                     content="code", code_reason="One hard-coded arena", balance="play")
+        (self.root / "delivery.json").write_text(json.dumps(scope))
+        observed = dict(task="Dodge", sessions=1, completed=1, retried=1, fun="Quick steering",
+                        confusion="Gate color", retry="Beat time", next="Retest gates")
+        (self.root / "balance.json").write_text(json.dumps(dict(build="v2", observations=[observed])))
+        review = readiness.inspect(self.root)
+        records += "- delivery.scope | Verified | One arena @input:" + readiness.fingerprint(scope) + "\n"
+        records += "- delivery.playtest | Verified | Owner run @input:" + review.balance.digest + "\n"
+        for key, field in (("content", "code_reason"), ("build", "targets")):
+            records += f"- delivery.{key} | Verified | Arena replay 2 @input:{readiness.fingerprint(scope[field])}\n"
+        records += "- delivery.mechanics | Verified | Arena replay 2\n"
         self.extra.write_text(records + "- story | N/A | Abstract target practice\n" + test_quality_review.answers())
         checks.require(self.root)
         html = checks.panel(self.root)
-        self.assertIn("49 / 49", html)
+        self.assertIn("54 / 54", html)
         self.assertEqual(html.count("Abstract target practice"), 6)
 
     def test_scoped_recheck(self):

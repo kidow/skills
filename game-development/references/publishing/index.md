@@ -1,5 +1,7 @@
 # Distribution
 
+Use [channel submission](../delivery/submission.md) for review preparation, private delivery tests, rejection handling and launch verification.
+
 Treat [Discord](../community/index.md) as optional. Release can proceed without a server or community decision. Never publish a server link as a side effect of store setup.
 
 Ask which audience, territories, storefront and pricing are intended before irreversible setup. Recheck current official requirements for the specific account, region, engine and build at planning and submission. Record source, date, requirement, responsible person and evidence. Treat missing account access as pending. Use local builds and sandbox testing while waiting.

@@ -8,6 +8,7 @@ Use the following labels on single lines for check-progress. Replace the example
 
 - Goal: Player can reach the ferry without meeting the keeper.
 - Stage: Prototype, testing alternate routes.
+- Version: b12
 - Evidence: Route A passed, route B blocked at the gate. Record build and evidence location.
 - Last test: Record revision, target, exact command and observed outcome, or explain why untested.
 - Risks: Track open decisions, dependencies, affected content, current reference revision and owner.
@@ -16,6 +17,8 @@ Use the following labels on single lines for check-progress. Replace the example
 On resume, compare the recorded revision, actual files and observed tests. Reopen claims invalidated by changes. Preserve history and replace obsolete next steps.
 
 ## Dashboard inputs
+
+Maintain the [scope and evidence records](../workflow/delivery.md) for the current targets. Use the same unique build ID in Version and quality.json. Link the actual content export, direct play observations and applicable simulation results from their checklist rows.
 
 Maintain [quality.json](../../scripts/usage.md#playable-builds-and-quality) as a compact evidence summary. Link existing records and avoid duplicate logs. Keep private payment and provider details outside dashboard inputs.
 
@@ -86,5 +89,7 @@ Keep a short [test result](../testing/strategy.md) for each game change in exist
 Record anonymous session ID, build, task, observation, interpretation, follow-up test and status. Give each issue reproduction steps, expected and actual results, affected versions, severity, owner and regression evidence.
 
 ## release-checklist.md
+
+Use the [candidate report format](../workflow/delivery.md#release-candidate) for the three required runs per target, package digest and owner decision. Reopen these checks on every candidate.
 
 Track channel, version, artifact digest, build environment, verification matrix, content rights, disclosures, listing, account readiness, review state, external authorization, recovery steps, support and live smoke test. For each check include status, evidence path, date and owner. Keep pending items visible after submission.

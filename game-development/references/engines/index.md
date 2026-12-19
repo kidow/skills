@@ -1,5 +1,7 @@
 # Choose an engine with a delivery test
 
+Use [engine export recipes](../delivery/builds.md) to turn the first working slice into a reproducible local build and CI check.
+
 Respect existing projects. For a new game ask about team experience, target devices, distribution, 2D or 3D, language, licensing budget and hard integrations. Check current official terms and target export support before committing. Reject options that fail hard constraints. Compare the strongest remaining options by iteration time, editor needs, runtime footprint, maintainability and availability of relevant extensions.
 
 Use a representative spike with actual input, one asset, one save and a target export. Record version, command or editor profile, startup, build size, frame time, unresolved blockers and decision. Pin the selected version. Avoid benchmarking an empty editor scene against a release build.

@@ -16,6 +16,8 @@ Retest the original reproduction and a neighboring path. Add a regression case w
 
 ## Release candidate
 
+For each candidate use the [build and report checks](../workflow/delivery.md#release-candidate). Preserve unaffected evidence during development. Repeat the core route and recovery, physical device runs and exported package tests for every new candidate on every applicable target. Missing hardware leaves a gap even after alternate checks pass. Keep working on independent tasks.
+
 Check [shipped typography](../typography/testing.md) and [font rights](../typography/licensing.md) against the exact package. Remove unauthorized previews and verify the actual replacement on target devices.
 
 Use the [milestone checklist](../testing/release.md) and [target matrix](../testing/compatibility.md) to select the required runs. Carry open verification gaps into the report.
@@ -46,7 +48,7 @@ When adding a second language, inventory UI, dialogue, subtitles and text embedd
 
 For multilingual releases include the [locale review record](../localization/templates/review-report.md) and resolve [linguistic release blockers](../localization/linguistic-qa.md) per affected locale.
 
-For every release candidate, write a dated report in the project's QA records or docs/game/release-report.md. Identify the exact version, digest, targets and test date. List one row per scenario and environment with expected behavior, observed result, status, evidence link, severity and next action. Label physical devices, emulators and automated simulations separately.
+For every release candidate, write a dated report in docs/game/release-report.md. If the project uses an existing QA tracker, include a local summary and reference its detailed evidence. Identify the exact version, digest, targets and test date. List one row per scenario and environment with expected behavior, observed result, status, evidence link, severity and next action. Label physical devices, emulators and automated simulations separately.
 
 Use Pass only for observed success, Fail for observed deviations, Untested for missing execution or evidence, and N/A only with a specific reason. For unavailable hardware, name the missing device and the verification still needed. Report counts by status, blockers, outstanding risks, fixes and retest results.
 

@@ -2,6 +2,8 @@
 import argparse
 import asset_library
 import game_checks
+import candidate
+from evidence import meaningful
 import discord_community
 import hashlib
 import json
@@ -10,16 +12,7 @@ from pathlib import Path
 
 ROOT = Path("docs/game")
 AUDIT = Path(__file__).resolve().parents[1] / "references/workflow/audit.md"
-RELEASE = [
-    "Reproducible build and version",
-    "Clean install and upgrade on supported targets",
-    "Critical paths and persistence",
-    "Performance and accessibility",
-    "No unresolved release blockers",
-    "Rights, ratings and disclosures",
-    "Channel requirements and listing",
-    "Recovery rehearsal and support owner",
-]
+RELEASE = candidate.RELEASE
 
 
 def prompts():
@@ -39,9 +32,9 @@ def init(write):
     if ROOT.is_symlink() or ROOT.parent.is_symlink():
         raise ValueError("Use a real local docs/game directory.")
     records = {
-        "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
+        "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Version:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
         "audit.md": checklist("# Project audit", prompts()),
-        "checklist.md": "# Title, story and genre checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
+        "checklist.md": "# Development checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
         "release-checklist.md": checklist("# Release evidence\n\nSHA256 PENDING", RELEASE),
     }
     for name, body in records.items():
@@ -83,12 +76,7 @@ def check(body, expected, release=False):
             raise ValueError(f"Duplicate or unknown check: {item}")
         seen.add(item)
         allowed = {"Verified"} if release else {"Verified", "N/A"}
-        if (status in allowed and any(c.isalnum() for c in evidence)
-                and evidence.upper() not in {"PENDING", "TODO", "TBD", "N/A", "NONE"}):
-            if evidence.startswith("file:"):
-                proof = Path(evidence[5:].strip())
-                if not proof.is_file() or not proof.stat().st_size:
-                    raise ValueError(f"Missing or empty evidence: {proof}")
+        if game_checks.audit_result(ROOT, item, (status, evidence))[0] in allowed:
             pending.remove(item)
     for item in sorted(pending):
         print("Unresolved:", item)
@@ -125,14 +113,18 @@ def candidate_digest(path):
 
 
 def release(path):
-    line = "SHA256 " + candidate_digest(path)
+    digest = candidate_digest(path)
+    line = "SHA256 " + digest
     print(line)
-    body = (ROOT / "release-checklist.md").read_text(encoding="utf8")
+    body = game_checks.read(ROOT / "release-checklist.md")
     if [s for s in body.splitlines() if s.startswith("SHA256 ")] != [line]:
         raise ValueError("Missing or changed candidate digest. Recheck this build.")
-    check((ROOT / "audit.md").read_text(encoding="utf8"), prompts())
+    check(game_checks.read(ROOT / "audit.md"), prompts())
+    game_checks.require(ROOT)
     review_sync(False)
     check(body, RELEASE, release=True)
+    candidate.require(ROOT, digest)
+    print("Candidate records match. Upload and publication require separate authorization.")
 
 
 def local_path(name):
@@ -218,7 +210,7 @@ def review_sync(write):
             checks = row.get("checks")
             if (not isinstance(proof, dict) or not proof
                     or not isinstance(checks, list) or not checks
-                    or not all(isinstance(c, dict) and c.get("rule") and c.get("observed")
+                    or not all(isinstance(c, dict) and meaningful(c.get("rule")) and meaningful(c.get("observed"))
                                and c.get("passed") is True for c in checks)
                     or not all(local_path(p).is_file() and local_path(p).stat().st_size
                                and file_digest(local_path(p)) == digest
@@ -357,7 +349,6 @@ def main():
     elif args.task == "digest":
         print(candidate_digest(args.path))
     elif args.task == "release-check":
-        game_checks.require(ROOT)
         release(args.artifact)
     elif args.task == "validate-assets":
         assets(args.manifest)

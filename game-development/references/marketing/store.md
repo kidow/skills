@@ -1,5 +1,7 @@
 # Store communication
 
+For a public game pair the listing with an [audience and acquisition plan](../delivery/acquisition.md). Use its demo and outreach steps only when appropriate.
+
 ## Choose a title and logo
 
 When the title is undecided, use the agreed premise, player experience and audience to propose ten distinct names. For each, explain the connection to the game and assess pronunciation, recall, searchability and potential confusion in intended markets. Compare exact and similar names on relevant storefronts and the web. Record dated links, scope and unresolved checks. A search cannot establish trademark clearance. Do not claim availability from missing results.

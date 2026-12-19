@@ -58,6 +58,11 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+- At setup and scope changes, record [applicable checks and evidence](references/workflow/delivery.md) for the selected targets. Reuse unaffected development evidence. For each new candidate repeat core routes, physical device and package tests, then obtain fresh owner approval of the exact report.
+- Follow [mechanics](references/mechanics/index.md) for combat, inventory, world rules and gameplay AI. [Check actual exports](references/content/integration.md) for structured content. For a small code-only game record the reason and an observed alternative test.
+- During existing direct play reviews, [ask about fun, confusion and retry](references/mechanics/playtest.md) together. Require [paired simulation](references/mechanics/balance-lab.md) when economy, progression or chance drives the game.
+- Use [delivery guides](references/delivery/index.md) from first export through updates. Public games need a promotion and support plan. Online services also need tested operations and shutdown plans. Keep expenses and external actions separately authorized.
+
 When another language enters scope or existing localized content changes, use [game localization](references/localization/index.md). Supply reachable scene context, reopen affected translations when meaning changes even with identical wording, and report AI review, human review and runtime evidence separately.
 
 During planning for every game, [compare record and ranking options](references/systems/leaderboards.md) before committing scope. Ask one consequential unresolved question at a time. For included features use the [catalog](references/templates/leaderboard-catalog.md) and [record UI](references/screens/leaderboards.md). Load [online delivery](references/platforms/leaderboards.md), [competitive ratings](references/systems/competitive-ranking.md) and [season operations](references/live-ops/ranking-seasons.md) only when relevant.
@@ -86,7 +91,7 @@ Use the same neutral dashboard layout and fixed light palette across projects. K
 - [Naming and branding](references/marketing/store.md) — Propose ten game titles, wait for the owner's selection, then present four original logo mockups for that title. Reuse approved decisions.
 - [Launch materials](references/marketing/store.md) — Create promotional assets from actual gameplay and approved designs. Obtain owner approval for each item. Request separate authorization before external upload or publication.
 
-- Before release, run the [full candidate test plan](references/quality/release.md), present the build-specific report and wait for explicit owner approval. Keep approval of test results separate from permission to upload or publish.
+- Before release, run the [full candidate test plan](references/quality/release.md) and [verify the report against the package](references/workflow/delivery.md#release-candidate). Keep approval of test results separate from permission to upload or publish.
 
 - [Story direction and chapters](references/narrative/index.md) — For story-driven games, offer four world and main plot directions when the premise is open. Let the owner select one, then obtain approval for each chapter individually before implementing it.
 

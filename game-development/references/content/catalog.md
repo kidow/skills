@@ -1,5 +1,7 @@
 # Content authoring and validation
 
+For structured data connect the [actual game export](integration.md) to the dashboard. Validate dependencies after changes and compare the loaded result with the source before marking delivery.content verified.
+
 Keep stable IDs, display text, tags, availability, version, asset references and owner for every definition. Use translation keys only when localization is in scope. Keep runtime instances separate. Author in the project's existing format, validate a small batch, import into a test scene and review the result before producing more.
 
 | Family | Required decisions | Failure to reproduce |

@@ -248,6 +248,13 @@ def render(body, items, documents="", media="", support=("", ""), checks=""):
                        f'({len(paths)})</summary><ul>{names}</ul></details>')
 
     title = field("Project", "Game development")
+    development = "".join(
+        f'<a href="#{anchor}">{label}</a>' for anchor, label in (
+            ("systems", "Systems"), ("content-review", "Game data"),
+            ("playtest-insights", "Playtest Insights"), ("balance-lab", "Balance Lab"),
+            ("publishing", "Publishing"), ("marketing", "Marketing"),
+            ("operations", "Live operations"), ("candidate", "Release candidate"))
+        if f'id="{anchor}"' in checks)
     stamp = datetime.now().astimezone().isoformat(timespec="seconds")
     return f"""{MARKER}
 <html lang="en"><head><meta charset="utf-8">
@@ -271,7 +278,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
 <a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a>
 {'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}
-{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
+{development}{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
 <div id="roadmap" class="grid">{panel("Project roadmap", "".join(roadmap))}{panel("Current stage tasks", "".join(tasks))}</div>
