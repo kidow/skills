@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import hashlib
 import asset_library
+import title_screen
 import re
 
 REF = Path(__file__).resolve().parents[1] / "references"
@@ -93,6 +94,7 @@ def inventory(root, stale=False):
         elif line.startswith("- [ ] "):
             yield group, "", plain(line[6:]), *evaluate(root, audit.get(line[6:], empty))
 
+    yield from title_screen.rows(root, extra, evaluate)
     parent = evaluate(root, extra.get("story", empty))
     for key, task in STORY.items():
         key = "story." + key
@@ -135,7 +137,7 @@ def badge(status, count=""):
     return f'<b style="color:{COLORS[status]}">● {status} {count}</b>'
 
 
-def panel(root, stale=False):
+def panel(root, stale=False, preview=None):
     groups = {}
     counts = Counter()
     try:
@@ -157,4 +159,7 @@ def panel(root, stale=False):
         labels = " · ".join(badge(s, totals[s]) for s in COLORS if totals[s])
         html.append(f'<details class="row"><summary>{escape(group)} · {labels}</summary>'
                     + "".join(row for _, row in rows) + "</details>")
-    return "".join(html) + "</section>"
+    result = "".join(html) + "</section>"
+    if preview:
+        result += title_screen.panel(root, records(root / "checklist.md"), evaluate, badge, preview)
+    return result

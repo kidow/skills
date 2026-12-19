@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+Also review the independent [title screen checks](../screens/title/validation.md) for every genre. Use the [dashboard record format](../../scripts/usage.md#title-screen). Direct play excludes presentation only with an owner decision and a reason. Keep research, first launch and return mandatory.
+
 1. Keep every prompt from [the shared audit](audit.md) in docs/game/audit.md. Preserve its wording and update the status and evidence fields in place. A missing row stays red. Restore missing rows from the current template without overwriting prior decisions.
 2. Review [story](../narrative/index.md) separately, including for games without dialogue. Keep six decisions visible. A whole-story exclusion covers children without their own records. Reconcile any existing child decisions first.
 3. Set a single `- Genre: puzzle, horror` line in docs/game/progress.md using the applicable [guide filenames](../genres/) without extensions. Map the owner's terminology to those IDs. Ask one question if the loop is unclear. Include only mechanics actually used. Do not infer a parent genre from a filename. For an uncovered loop, agree on the closest guides and extend the guide set if needed.

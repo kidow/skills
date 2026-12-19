@@ -15,6 +15,7 @@ Map HUD, inventory, shops, objectives, help, collections and achievements only a
 ## Entry and progression
 
 - [Launch and first run](boot.md)
+- [Title research, design and approval](title/index.md)
 - [Title, profile and main menu](main-menu.md)
 - [Starting a new game](new-game.md)
 - [Continue, load and recovery](save-load.md)

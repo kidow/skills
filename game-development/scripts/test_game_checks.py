@@ -18,14 +18,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 7)
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 17)
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn("Missing 51", html)
+        self.assertIn("Missing 61", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -41,13 +41,16 @@ class ChecklistTests(unittest.TestCase):
         (self.root / "audit.md").write_text(game.checklist("Audit", game.prompts()).replace(
             "Open | PENDING", "Verified | review 3"))
         records = "- action.design | Verified | playtest 2\n- action.verification | Verified | replay 2\n"
+        (self.root / "title-screen.json").write_text('{"mode":"direct"}')
+        records += "- title | N/A | Owner approved direct - One tap practice, no menu choice\n"
+        records += "".join(f"- title.{key} | Verified | build 3 run\n" for key in ("boot","research","return"))
         self.extra.write_text(records + "- story | N/A | TBD")
         with self.assertRaises(ValueError):
             checks.require(self.root)
         self.extra.write_text(records + "- story | N/A | Abstract target practice")
         checks.require(self.root)
         html = checks.panel(self.root)
-        self.assertIn("41 / 41", html)
+        self.assertIn("44 / 44", html)
         self.assertEqual(html.count("Abstract target practice"), 6)
 
     def test_scoped_recheck(self):

@@ -256,6 +256,8 @@ def render(body, items, documents="", media="", support=("", ""), checks=""):
 .doc{{padding:8px 0 0 14px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}}
 pre b{{color:#075b50}}a{{color:#075b50}}
 #gallery{{margin:16px 0}}.compare{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}}
+#title-screen .grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){{#title-screen .grid{{grid-template-columns:minmax(0,1fr)}}}}
 .compare>div{{min-width:0}}figure{{margin:8px 0;padding:10px;background:#eef2f4;border-radius:8px}}
 figure img,figure video{{display:block;width:100%;height:clamp(150px,26vw,340px);object-fit:contain;background:#dbe3e7}}
 figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
@@ -265,7 +267,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>Game version · {field("Version")}</p>
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections"><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
-{'<a href="#checklist">Checklist</a>' if checks else ''}<a href="#gallery">Asset gallery</a>
+{'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
 <a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a></nav>
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
@@ -323,7 +325,7 @@ def generate(root, stale=False):
     support = player_support.panels(root, progress_fields(body))
     link, page = asset_library.render(root, items, stale, STYLE, preview)
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
-                  support, game_checks.panel(root, stale))
+                  support, game_checks.panel(root, stale, preview))
     publish(root / "asset-library.html", page, asset_library.MARKER)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)

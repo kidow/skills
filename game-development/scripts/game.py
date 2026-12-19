@@ -40,7 +40,7 @@ def init(write):
     records = {
         "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
         "audit.md": checklist("# Project audit", prompts()),
-        "checklist.md": "# Story and genre checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
+        "checklist.md": "# Title, story and genre checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
         "release-checklist.md": checklist("# Release evidence\n\nSHA256 PENDING", RELEASE),
     }
     for name, body in records.items():

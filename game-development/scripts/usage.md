@@ -47,6 +47,41 @@ The agent maintains docs/game/player-support.json from actual game data. See the
 - Game Data uses target, kind and location with optional sync and recovery text. Use portable templates, never real home directories. Player Guide uses topic and steps plus automatically listed defaults. Known Issues requires id, target, symptom and status. Supply a tested workaround when available. Use the existing bug ID.
 - Run dashboard as usual. Check the changed action or support entry in the generated page. Invalid records fail before replacing the previous snapshot. No browser request, external database, user-data scan or engine-specific parser is involved.
 
+## Title screen
+
+Use [title production](../references/screens/title/index.md). The dashboard renders a Title screen panel and the same checks feed audit-project and release-check. Store local previews in docs/game/title-screen.json using paths relative to the game root. Add only existing files and label every take. Example after selection:
+
+    {
+      "mode": "title",
+      "concepts": {"A":"proof/a.png", "B":"proof/b.png", "C":"proof/c.png", "D":"proof/d.png"},
+      "selected": "B",
+      "capture": {"Build 12": "proof/start.webm"},
+      "background": {"Dusk": "art/harbor.png"},
+      "motion": {"Idle and exit": "proof/start.webm"},
+      "audio": {"Theme": "music/title.ogg", "Confirm": "fx/ok.wav"}
+    }
+
+Omit selected until the owner picks a design. Use distinct image files for the four concepts. Use a screenshot or video for capture, a still or video for background, a video or animated GIF, APNG or WebP for motion, and playable audio for sound. Use the same project files as Asset Library. Never include private review messages in media.
+
+Track results only in docs/game/checklist.md. Use the IDs shown on the dashboard. Example syntax below illustrates the required English prefixes. Replace every sample with actual evidence. Never infer owner approval from a file or generate a decision on the owner's behalf.
+
+    - title.research | Verified | First-session comparison in launch brief
+    - title.boot | Verified | Clean profile test on build 12
+    - title.return | Verified | Resume and interrupted save tests on build 12
+    - title.concept | Verified | Owner approved B - decision record 7
+    - title.layout | Verified | Focus and safe-area review on build 12
+    - title.background | Verified | Minimum-device test on build 12
+    - title.motion | Verified | Idle and skip recording on build 12
+    - title.audio | Verified | Headphone and mute review on build 12
+    - title.progression | N/A | One static harbor for all chapters
+    - title.live | Verified | Owner approved build - build 12 decision record 9
+
+For approved direct play set mode to direct and record a single parent decision such as
+
+    - title | N/A | Owner approved direct - decision 4, instant practice has no pre-play choice
+
+Keep title.research, title.boot and title.return active. Archive obsolete decisions on route changes. For title mode only background, motion, audio and progression allow individual exclusions with reasons. Track approved files using [source digests](../references/workflow/checklist.md) and reopen checks when designs, runtime evidence or scope change. The tool checks recorded fields and media presence. Review the actual decisions, playback and evidence manually.
+
 ## Asset gallery
 
 Group music, effects, animation and graphics by review family. Include approved media files in each family's references. The gallery pairs them with candidates, recorded status and available proof. Use animated GIF, APNG, WebP or a browser-compatible video for motion. For sprite sheets or engine-only formats, attach a rendered clip as review proof. Use a playable audio export for unsupported codecs. Open the original for native-size inspection.
