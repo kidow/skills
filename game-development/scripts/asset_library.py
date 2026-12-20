@@ -1,6 +1,7 @@
 """Offline library of reviewed files and owner-designated deliverables."""
 import json
 import math
+import opengameart
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -56,7 +57,7 @@ def load(root, items=None, stale=False):
             raise ValueError("Expected boolean planned flag")
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
-        if exists or entry.get("planned"):
+        if exists or entry.get("planned") or "oga" in entry:
             if "voice" in entry:
                 key = validate_voice(entry)
                 if key in lines:
@@ -72,6 +73,9 @@ def load(root, items=None, stale=False):
         row = items.get(source, {})
         status = "Missing" if not local(root, source) else (
             "Verified" if not stale and row.get("status") == "Verified" else "Needs verification")
+        if "oga" in entry:
+            status, reason = opengameart.assess(root, entry, row, status)
+            entry = dict(entry, oga_reason=reason)
         yield entry, row, status
 
 
@@ -178,7 +182,7 @@ def card(root, entry, row, status, preview):
     family = escape(snap.get("family", ""))
     name = escape(entry["name"])
     note = escape(entry.get("notes", ""))
-    candidate = preview(root, source) if status != "Missing" else ""
+    candidate = preview(root, source) if local(root, source) else ""
     controls = player(entry) if candidate and "<img " in candidate else ""
     if controls:
         candidate = controls + "<details open><summary>Sprite sheet</summary>" + candidate + "</details>"
@@ -207,9 +211,14 @@ def card(root, entry, row, status, preview):
     if proof or refs:
         candidate += f"<details><summary>Review evidence and references</summary>{proof}{refs}</details>"
     label = escape(source)
-    if status != "Missing":
+    origin = "Other"
+    if "oga" in entry:
+        origin = "OpenGameArt"
+        candidate += (f'<p>{escape(entry["oga_reason"])}</p><details open><summary>Original and rights</summary>'
+                      + opengameart.panel(root, entry["oga"], preview) + "</details>")
+    if local(root, source):
         label = f'<a href="../../{quote(source)}">{label}</a>'
-    return f"""<section data-category="{category}" data-status="{status}"
+    return f"""<section data-origin="{origin}" data-category="{category}" data-status="{status}"
     data-speaker="{escape(voice.get('speaker', ''))}" data-locale="{escape(voice.get('locale', ''))}">
     <small>{category} · {family}</small><h2>{name}</h2><b>● {status}</b>
     <p>{note}</p>{candidate}<small>{label}</small></section>"""
@@ -221,6 +230,10 @@ def render(root, items, stale, style, preview):
     options = "".join(f'<option>{c}</option>' for c in CATEGORIES
                       if any(e["category"] == c for e, _, _ in rows))
     filters = ""
+    shortlist = opengameart.candidates(root, preview)
+    if shortlist or any("oga" in e for e, _, _ in rows):
+        filters = ('<select data-field="origin" aria-label="Origin"><option value="">All origins</option>'
+                   '<option>OpenGameArt</option><option>Shortlist</option><option>Other</option></select>')
     for key, label in (("speaker", "speakers"), ("locale", "languages")):
         values = sorted({e["voice"][key] for e, _, _ in rows if "voice" in e})
         if values:
@@ -249,4 +262,4 @@ canvas,img,video{{background:#eef2f4;border-radius:6px}}.sprite canvas{{height:2
 <select aria-label="Status"><option value="">All statuses</option><option>Missing</option>
 <option>Needs verification</option><option>Verified</option></select>
 {filters}<output aria-live="polite"></output></div></header>
-<div class="grid">{cards}</div><p id="empty">No matching assets.</p></main><script>{script}</script></html>"""
+<div class="grid">{cards}</div>{shortlist}<p id="empty">No matching assets.</p></main><script>{script}</script></html>"""

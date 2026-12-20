@@ -58,6 +58,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+- For every new game and each new asset family, combine the [asset sourcing workflow](references/assets/sourcing.md) with a fresh [OpenGameArt search](references/assets/opengameart.md). Keep shortlisted options separate. Check [rights](references/assets/license-review.md) and [style in play](references/assets/style-integration.md) before accepting any import.
+
 - At setup and scope changes, record [applicable checks and evidence](references/workflow/delivery.md) for the selected targets. Reuse unaffected development evidence. For each new candidate repeat core routes, physical device and package tests, then obtain fresh owner approval of the exact report.
 - Follow [mechanics](references/mechanics/index.md) for combat, inventory, world rules and gameplay AI. [Check actual exports](references/content/integration.md) for structured content. For a small code-only game record the reason and an observed alternative test.
 - During existing direct play reviews, [ask about fun, confusion and retry](references/mechanics/playtest.md) together. Require [paired simulation](references/mechanics/balance-lab.md) when economy, progression or chance drives the game.

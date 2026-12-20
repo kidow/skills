@@ -175,6 +175,8 @@ Media links are local and relative to the dashboard. Keep the project tree toget
 
 ## Asset Library
 
+Follow [OpenGameArt sourcing and record formats](../references/assets/sourcing.md). The Origin filter separates comparable candidates, adopted OpenGameArt files and other assets. Only adopted imports create required provenance checks. The dashboard never requests remote previews.
+
 Open Asset Library in the dashboard gallery or open docs/game/asset-library.html directly. The dashboard command rebuilds both pages. Keep the generated page, like the dashboard, out of review source folders and shipping builds. It embeds geometry and internal notes. Keep media at their project-relative paths. No server, CDN or package install is required.
 
 The agent maintains optional docs/game/asset-library.json. Start with an empty list. Existing files in review.json appear automatically, including unclassified families under Other. Enrich existing files using their exact source path. Match the review family to a category where practical. For finer grouping use category overrides and searchable notes. Supported categories are Characters, Monsters, Animations, VFX, Environments, Items, UI, Audio, Voices, 3D Models and Other.

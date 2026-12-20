@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+For each new game or asset family, record the [catalog and fresh search](../assets/opengameart.md) with the existing asset-origin audit prompt. A documented decision to use original work is valid. Keep comparison candidates outside the denominator. Each adopted [OpenGameArt record](../assets/sourcing.md) requires provenance, commercial clearance, applicable approvals and credits, in-game placement and style proof. Resolve missing imports or record retirement before removing them. Recheck after changes.
+
 Maintain the [scope and delivery checks](delivery.md) alongside these rows. Confirm the scope from project decisions before excluding work. If the file is missing, the dashboard shows an unresolved scope check. It expands after setup. Resolve mandatory core prompts through actual decisions and tests. Audience, playable scope, loop, rules, launch journey, controls, build, state ownership, test coverage and target package checks require evidence in every full audit.
 
 The [Discord checklist](../../scripts/usage.md#discord-community) is separate from the game denominator and release checks. Only after the game and asset checks pass can the owner authorize private setup. Never exclude an unfinished game feature to unlock Discord. Existing in-game social features still require their own audit.

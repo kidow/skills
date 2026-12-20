@@ -94,7 +94,9 @@ def inventory(root, stale=False, quality=None, review=None):
 
     if (root / "asset-library.json").exists():
         for entry, _, status in asset_library.load(root, stale=stale):
-            if entry.get("planned"):
+            if "oga" in entry:
+                yield ("OpenGameArt", entry["source"], entry["name"], status, entry["oga_reason"])
+            elif entry.get("planned"):
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 
     guides = {p.stem: p for p in (REF / "genres").glob("*.md")}

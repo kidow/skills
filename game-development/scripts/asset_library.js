@@ -31,7 +31,13 @@ function filter() {
             card.dispatchEvent(new Event("stop"));
         } else count++;
     }
-    $("header output").textContent = count + " / " + cards.length + " assets";
+    const shortlist = $("#shortlist");
+    const candidates = shortlist ? all("section", shortlist) : [];
+    const shown = candidates.filter(card => !card.hidden).length;
+    if (shortlist) shortlist.hidden = !shown;
+    const total = cards.length - candidates.length;
+    $("header output").textContent = (count - shown) + " / " + total + (total === 1 ? " asset" : " assets")
+        + (shortlist ? " · " + shown + (shown === 1 ? " candidate" : " candidates") : "");
     $("#empty").hidden = count > 0;
 }
 $("header").addEventListener("input", filter);
