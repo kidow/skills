@@ -9,6 +9,8 @@ Keep track of what the player experiences, what the team has built, and what sti
 
 ## Start
 
+Use [genre priorities](references/workflow/genre-priorities.md) to decide whether systems, presentation or both lead. Record one critical test and scale the design system by stage.
+
 For a new game use [game discovery](references/workflow/game-discovery.md). Start with the player experience and one assumption whose failure would change direction. Recommend the [smallest next test](references/workflow/priority-selection.md) and explain why it comes first, what to observe and what can wait. Rank routine tasks yourself. Ask one consequential question at a time before changing direction or scope.
 
 Inspect the target directory, including hidden project markers and nested projects. Preserve existing work. Ask which project to use if ambiguous. Reuse decisions from the user's request, notes, scenes, configuration, and tests.

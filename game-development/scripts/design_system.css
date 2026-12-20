@@ -10,6 +10,7 @@ header small, .eyebrow { letter-spacing: .08em; text-transform: uppercase }
 .audit label { margin-left: auto }
 .tag { font-size: 14px; font-weight: 650; color: #9c241e }
 [data-reviewed=yes] .tag { color: #07614e }
+article .tag[data-state=Later] { color: #535e68 }
 article[data-reviewed=no] { padding: 12px; background: #fff8f6; margin-bottom: 12px }
 section[data-reviewed=no] { border-color: #cd7771 }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 12px 0 }

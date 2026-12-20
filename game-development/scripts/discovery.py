@@ -2,6 +2,7 @@
 from html import escape
 import json
 import re
+import genre_priority
 
 from evidence import meaningful, read, assess
 
@@ -155,8 +156,9 @@ def panel(root, data, fields):
     lead = focus(root, data, fields)
     if data is None:
         return title + lead + "</section>"
-    due = [task for _, _, task, status, _ in checks(root, data) if status != "Verified"]
-    parts = [title, lead, f'<details><summary>Current checks · {len(due)} open</summary>',
+    due = [task for _, _, task, status, _ in (*checks(root, data), *genre_priority.checks(data))
+           if status != "Verified"]
+    parts = [title, lead, genre_priority.panel(root, data), f'<details><summary>Current checks · {len(due)} open</summary>',
              "".join(f'<p>{escape(task)}</p>' for task in due),
              '<small>Early development only. The full checklist covers the whole game.</small></details>',
              '<details><summary>Core experience and risk matrix</summary>', value(data, "experience"),

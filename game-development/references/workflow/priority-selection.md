@@ -4,6 +4,8 @@ The agent recommends one action. Explain how failure could change the plan and c
 
 ## Select the first runnable task
 
+Apply the [genre defaults and design system milestones](genre-priorities.md) to the first experiment. Keep the chosen approach tied to an existing risk.
+
 1. Handle critical defects and protect player data first. If the highest-risk test needs a small prerequisite, make that prerequisite the action. Avoid building a complete subsystem for a single experiment.
 2. Apply the [risk matrix](risk-assessment.md) to unresolved assumptions. Rank high impact before low impact, then high uncertainty before low. Break ties by dependencies, reversibility, cost of learning and time to a useful result. Put the best tie-break first in the list.
 3. Specify a test, observable signal, consequence if wrong and what waits. If the required device or decision is unavailable, record the blocker and choose the next independent test. Never infer approval or treat a substitute as the missing observation.
@@ -16,6 +18,13 @@ At development start the agent maintains docs/game/discovery.json. Initializatio
 ```json
 {
   "phase": "discovery",
+  "priority": {
+    "lead": "Together",
+    "risk": "light",
+    "system": "Crossing time and detection radius",
+    "cues": "One moving silhouette and a visible pool of light",
+    "defer": "Final portraits, HUD theme and additional patrols"
+  },
   "experience": "Feel exposed while choosing whether to cross a lit orchard.",
   "research": "See comparable play notes R2. Show the patrol before committing to the crossing.",
   "risks": [

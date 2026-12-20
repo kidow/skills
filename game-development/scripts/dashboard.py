@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 import player_support
 import game_checks
 import discovery
+import genre_priority
 import discord_community
 import asset_library
 import design_system
@@ -353,11 +354,16 @@ def generate(root, stale=False):
         page = page.replace("</header>", f"<p>{notice}</p></header>", 1)
         link += " · " + notice
     try:
-        priority = discovery.panel(root, discovery.load(root), progress_fields(body))
+        plan = discovery.load(root)
+        priority = discovery.panel(root, plan, progress_fields(body))
     except ValueError as exc:
         priority = f'<section id="priority"><h2>Check discovery.json</h2>{escape(str(exc))}</section>'
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
                   support, game_checks.panel(root, stale, preview, discord_community.panel, items, standards, cards), priority)
+    try:
+        standards, cards = genre_priority.schedule(discovery.load(root), game_checks.quality_review.load(root), standards, cards)
+    except ValueError:
+        pass  # Keep raw evidence visible when planning records need repair.
     showcase_html = showcase.render(cards, launch_card)
     publish(root / "design-system.html", design_system.render(root, standards, STYLE, preview, showcase_html), design_system.MARKER)
     publish(root / "asset-library.html", page, asset_library.MARKER)

@@ -105,19 +105,20 @@ def checks(cards):
 
 def render(cards, launch):
     total = sum(len(rows) for _, _, rows in cards)
-    pending = sum(row[3] not in ("Verified", "N/A") for row in checks(cards))
+    pending = sum(row[3] not in ("Verified", "N/A", "Later") for row in checks(cards))
+    later = sum(row[3] == "Later" for row in checks(cards))
     parts = ['<section id="showcase"><h2>Component showcase</h2>',
-             f'<p>{pending} open · {total} checks</p>',
+             f'<p>{pending} open · {later} later · {total} checks</p>',
              '<p>Development builds only. Start the game locally or open the named scene in your editor.</p>']
     for component, stamp, rows in cards:
-        done = all(row[2] in ("Verified", "N/A") for row in rows)
+        done = all(row[2] in ("Verified", "N/A", "Later") for row in rows)
         parts.append(f'<article data-reviewed="{"yes" if done else "no"}">')
         if component:
             parts.append(f'<h3>{escape(component["id"])}</h3>' + launch("component", [component["entry"]]))
             for field in ("sources", "uses", "states", "rules"):
                 parts.append(f'<div>{field.title()} · {escape(", ".join(component[field]))}</div>')
         for key, title, status, note in rows:
-            parts.append(f'<div><b class="tag">{escape(status)}</b> {escape(title)} '
+            parts.append(f'<div><b class="tag" data-state="{escape(status)}">{escape(status)}</b> {escape(title)} '
                          f'<code>{escape(key)}</code> {escape(note)}</div>')
         if stamp and not done:
             parts.append(f'<p>After testing · <code>@input:{stamp}</code></p>')

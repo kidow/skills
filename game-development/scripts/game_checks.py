@@ -10,6 +10,7 @@ import readiness
 import candidate
 import principles
 import discovery
+import genre_priority
 import design_system
 import showcase
 from evidence import read, assess
@@ -90,7 +91,9 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
     review = review or readiness.inspect(root)
     yield from readiness.rows(root, review, quality, extra, evaluate)
     yield from principles.checks(root, principles.load(root) if experiments is None else experiments, evaluate)
-    yield from discovery.checks(root, discovery.load(root))
+    plan = discovery.load(root)
+    yield from discovery.checks(root, plan)
+    yield from genre_priority.checks(plan)
     if standards is None:
         standards = design_system.inspect(root, stale)
     yield from design_system.checks(standards)
@@ -113,9 +116,7 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 
     guides = {p.stem: p for p in (REF / "genres").glob("*.md")}
-    names = re.findall(r"^- Genre:[ \t]*(.*)$", read(root / "progress.md"), re.M)
-    genres = dict.fromkeys(re.sub(r"[\s_]+", "-", g.strip().lower())
-                           for g in re.split(r"[,/+]", ",".join(names)) if g.strip())
+    genres = genre_priority.genres(root)
     seen = set()
     for genre in genres or ["Unspecified"]:
         if genre == "custom":
@@ -141,7 +142,8 @@ def require(root):
 
 
 def badge(status, count=""):
-    return f'<b style="color:{COLORS[status]}">● {status} {count}</b>'
+    color = "#535e68" if status == "Later" else COLORS[status]
+    return f'<b style="color:{color}">● {status} {count}</b>'
 
 
 def panel(root, stale=False, preview=None, community=None, items=None, standards=None, cards=None):
@@ -151,6 +153,11 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
         quality = quality_review.load(root)
         review = readiness.inspect(root)
         experiments = principles.load(root)
+        if standards is None:
+            standards = design_system.inspect(root, stale)
+        if cards is None:
+            cards = showcase.inspect(root, standards, quality, records(root / "checklist.md"), evaluate, stale)
+        standards, cards = genre_priority.schedule(discovery.load(root), quality, standards, cards)
         rows = list(inventory(root, stale, quality, review, experiments, standards, cards))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
@@ -162,12 +169,13 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
             f'<div class="row">{badge(status)} <code>{escape(key)}</code> {escape(task)}'
             f'<div>{escape(note)}</div></div>'))
     required = sum(counts.values()) - counts["N/A"]
-    summary = " · ".join(badge(s, counts[s]) for s in COLORS if counts[s])
+    displayed = (*COLORS, "Later")
+    summary = " · ".join(badge(s, counts[s]) for s in displayed if counts[s])
     html = [f'<section id="checklist" style="overflow-wrap:anywhere"><h2>Development checklist</h2>'
-            f'<p>{counts["Verified"]} / {required} applicable checks verified</p><p>{summary}</p>']
+            f'<p>{counts["Verified"]} / {required - counts["Later"]} applicable checks verified</p><p>{summary}</p>']
     for group, entries in groups.items():
         totals = Counter(status for status, _ in entries)
-        labels = " · ".join(badge(s, totals[s]) for s in COLORS if totals[s])
+        labels = " · ".join(badge(s, totals[s]) for s in displayed if totals[s])
         html.append(f'<details class="row"><summary>{escape(group)} · {labels}</summary>'
                     + "".join(row for _, row in entries) + "</details>")
     result = "".join(html) + "</section>"

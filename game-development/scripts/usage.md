@@ -179,6 +179,8 @@ Media links are local and relative to the dashboard. Keep the project tree toget
 
 ## Design System
 
+Record [genre and presentation priorities](../references/workflow/genre-priorities.md) in discovery.json. On refresh the priority panel compares applicable genres with the chosen experiment. Later checks stay outside the displayed denominator but remain required for release and Discord readiness.
+
 Choose **Components** on the dashboard to open `design-system.html#showcase`. Maintain [showcase.json](../references/design-system/showcase.md) and checklist results together. Start the local dev build separately to use live URLs. Native scene names remain text.
 
 Open `docs/game/design-system.html` from the project dashboard. New projects start with temporary [design records](../references/design-system/records.md). Add the same record to existing projects before release. Refresh the dashboard after sample, implementation or evidence changes. The page works offline and shares its audit with the release checklist.

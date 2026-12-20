@@ -4,6 +4,8 @@ Use this route when the game establishes a visual or feedback language, adds a s
 
 ## Establish the baseline
 
+Follow [stage boundaries](../workflow/genre-priorities.md). Prototype only the cues needed to judge the core experience. Formal standards and shared-component checks come due at the vertical slice.
+
 1. During discovery, use temporary roles for a representative action, an error and recovery. Include just enough presentation to test the hypothesis. A prototype may proceed with open design checks.
 2. For an existing game, compare current scenes and outliers. If no baseline exists, show the owner representative candidates together before adopting one.
 3. Reuse the [art samples](../production/consistency.md), [layout choice](../production/screens.md), subsequent four-way font comparison and applicable motion and sound approvals. Consolidate their decision references once. Ask one question only when a direction changes or remains ambiguous.

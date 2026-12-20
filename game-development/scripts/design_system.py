@@ -178,24 +178,25 @@ def checks(entries):
 def render(root, entries, style, preview, showcase_html=""):
     css = Path(__file__).with_suffix(".css").read_text(encoding="utf8")
     js = Path(__file__).with_suffix(".js").read_text(encoding="utf8")
-    pending = sum(row[2] not in ("Verified", "N/A") for row in entries)
+    pending = sum(row[2] not in ("Verified", "N/A", "Later") for row in entries)
+    later = sum(row[2] == "Later" for row in entries)
     parts = [f"""{MARKER}
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design System</title><style>{style}{css}</style><body><main>
 <nav><a href="dashboard.html#checklist">Development checklist</a> · <a href="asset-library.html">Asset Library</a></nav>
 <header><small>Project standards</small><h1>Design System</h1></header>
-<div class="audit">Design rules · {pending} open · {len(entries)} checks
+<div class="audit">Design rules · {pending} open · {later} later · {len(entries)} checks
 <label><input type="checkbox" id="only-open"> Open only</label></div>"""]
     parts.append(showcase_html)
     for area, title in {"record": "Baseline", **AREAS}.items():
         rows = [row for row in entries if row[0] == area]
         if not rows:
             continue
-        done = "yes" if all(row[2] in ("Verified", "N/A") for row in rows) else "no"
+        done = "yes" if all(row[2] in ("Verified", "N/A", "Later") for row in rows) else "no"
         parts.append(f'<section data-reviewed="{done}"><h2>{title}</h2>')
         for _, rule, status, note, stamp in rows:
-            passed = "yes" if status in ("Verified", "N/A") else "no"
-            parts.append(f'<article data-reviewed="{passed}"><div class="tag">{status} · {escape(note)}</div>')
+            passed = "yes" if status in ("Verified", "N/A", "Later") else "no"
+            parts.append(f'<article data-reviewed="{passed}"><div class="tag" data-state="{status}">{status} · {escape(note)}</div>')
             if rule:
                 parts.append(f'<h3>{escape(rule["id"])}</h3>{escape(rule.get("use", ""))}' + specimen(rule))
                 parts.append('<div class="pair">' + "".join(comparison(root, rule, side, preview)

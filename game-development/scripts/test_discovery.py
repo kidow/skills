@@ -8,6 +8,7 @@ import dashboard
 import discovery
 import game
 import game_checks
+import genre_priority
 
 
 def example(name):
@@ -43,7 +44,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("Export &lt;room&gt;", self.html())
         self.first["test"] = "Scout <guard>"
         self.assertEqual(self.statuses(), {"discovery.promise":"Verified", "discovery.risk":"Verified",
-                                           "risk.light":"Planned"})
+                                           "risk.light":"Planned", "priority.order":"Verified"})
         html = self.html()
         self.assertLess(html.index('id="priority"'), html.index('id="roadmap"'))
         self.assertLess(html.index('id="priority"'), html.index('id="checklist"'))
@@ -51,6 +52,44 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("Revisit when two guard", html)
         self.assertNotIn("risk.portraits", html)
         self.assertIn("Current checks · 1 open", html)
+
+    def test_genre_coverage_and_hybrid(self):
+        catalog = genre_priority.defaults()
+        self.assertEqual(set(catalog), {p.stem for p in (game_checks.REF / "genres").glob("*.md")})
+        self.assertTrue(all(len(row) == 4 and all(row) for row in catalog.values()))
+        (self.root / "progress.md").write_text("- Genre: Horror + Puzzle / horror")
+        self.plan["priority"]["risk"] = "unknown"
+        self.assertEqual(self.statuses()["priority.order"], "Missing")
+        html = self.html()
+        self.assertEqual(html.count("horror · Presentation"), 1)
+        self.assertIn("puzzle · Systems", html)
+        self.assertIn("Choose one risk", html)
+
+    def test_stage_display_does_not_waive_checks(self):
+        self.plan["phase"] = "prototype"
+        self.save()
+        rows = list(game_checks.inventory(self.root))
+        self.assertNotIn("Later", [row[3] for row in rows])
+        required = sum(row[3] != "N/A" for row in rows)
+        html = self.html()
+        self.assertIn("Later 2", html)
+        self.assertIn(f"/ {required - 2} applicable checks", html)
+        design = self.root / "design-system.html"
+        self.assertIn("Later · Vertical slice", design.read_text())
+        self.assertIn("design.record", [row[1] for row in rows if row[3] == "Missing"])
+        self.plan["phase"] = "slice"
+        self.save()
+        self.assertNotIn("Later 2", self.html())
+        self.assertNotIn("Later · Vertical slice", design.read_text())
+
+    def test_package_and_deviation(self):
+        rules = [("art", None, "Missing", "Deviation · fix", "")]
+        cards = [({}, "", [("showcase.package", "Test", "Missing", "")])]
+        result, pending = genre_priority.schedule(self.plan, {}, rules, cards)
+        self.assertEqual(result, rules)
+        self.assertEqual(pending[0][2][0][2], "Later")
+        quality = {"current": {"sha256": "a" * 64}}
+        self.assertEqual(genre_priority.schedule(self.plan, quality, rules, cards)[1], cards)
 
     def test_rank_and_block(self):
         self.second.update(state="active", test="Test portraits", signal="Correct identity")
