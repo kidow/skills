@@ -10,6 +10,7 @@ import readiness
 import candidate
 import principles
 import discovery
+import design_system
 from evidence import read, assess
 import re
 
@@ -72,7 +73,7 @@ def audit_result(root, item, answer):
     return status, note
 
 
-def inventory(root, stale=False, quality=None, review=None, experiments=None):
+def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -89,6 +90,7 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None):
     yield from readiness.rows(root, review, quality, extra, evaluate)
     yield from principles.checks(root, principles.load(root) if experiments is None else experiments, evaluate)
     yield from discovery.checks(root, discovery.load(root))
+    yield from design_system.checks(design_system.inspect(root, stale) if standards is None else standards)
     parent = evaluate(root, extra.get("story", empty))
     for key, task in STORY.items():
         key = "story." + key
@@ -136,14 +138,14 @@ def badge(status, count=""):
     return f'<b style="color:{COLORS[status]}">● {status} {count}</b>'
 
 
-def panel(root, stale=False, preview=None, community=None, items=None):
+def panel(root, stale=False, preview=None, community=None, items=None, standards=None):
     groups = {}
     counts = Counter()
     try:
         quality = quality_review.load(root)
         review = readiness.inspect(root)
         experiments = principles.load(root)
-        rows = list(inventory(root, stale, quality, review, experiments))
+        rows = list(inventory(root, stale, quality, review, experiments, standards))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>'

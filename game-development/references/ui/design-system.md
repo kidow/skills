@@ -1,5 +1,7 @@
 # Derive a UI system from approved samples
 
+Publish the shared roles, component states and runtime evidence in the [game design system](../design-system/index.md). Reuse the original decisions.
+
 Follow [layout and type selection](../production/screens.md). During comparison keep tokens provisional. After both selections extract the smallest reusable set from the chosen screens. Store values in the existing theme and link the approved frame in the [consistency record](../production/consistency.md). Avoid duplicate values in per-screen notes.
 
 | Decision | Record | Verify |

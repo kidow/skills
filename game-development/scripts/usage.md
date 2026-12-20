@@ -177,6 +177,10 @@ Group music, effects, animation and graphics by review family. Include approved 
 
 Media links are local and relative to the dashboard. Keep the project tree together. Run review-sync before regeneration, since status reflects the last recorded review. Missing or unsupported sources cannot establish visual or audio approval.
 
+## Design System
+
+Open `docs/game/design-system.html` from the project dashboard. New projects start with temporary [design records](../references/design-system/records.md). Add the same record to existing projects before release. Refresh the dashboard after sample, implementation or evidence changes. The page works offline and shares its audit with the release checklist.
+
 ## Asset Library
 
 Follow [asset sourcing and record formats](../references/assets/sourcing.md). Filter by Origin and Provider to compare candidates, adopted imports and other assets. Only adopted imports create provenance checks. Dashboard refresh updates the [local notices draft](../references/assets/distribution.md) while preserving manual edits. Remote previews are never fetched.

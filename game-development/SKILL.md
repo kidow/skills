@@ -60,6 +60,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+- [Game design system](references/design-system/index.md) — Start with temporary rules. Consolidate approved art, UI, type and feedback, then compare actual play against the same standards in Design System and the checklist.
+
 - Test [one promising prototype](references/workflow/prototype-experiments.md) first. Compare two or three only when the core appeal is uncertain or credible directions compete. Before full production verify a [target-quality slice](references/workflow/vertical-slice.md). [Estimate production](references/workflow/production-readiness.md) from two comparable completed units for repeated content or the first finished path for a small game. Keep the dashboard priority synchronized with the current milestone.
 
 - When shaping the loop, reviewing play, cutting scope or planning updates, select only [developer principles](references/principles/index.md) that illuminate a current decision. Lead with what this game could try, name the speaker or studio and game, and explain what would change the recommendation. Ask one question at a time for changes of direction. Keep proposals outside checklist totals until committed.

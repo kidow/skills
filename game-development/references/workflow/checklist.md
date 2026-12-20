@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+Include the [Design System audit](../design-system/records.md). Resolve each applicable rule in game or document why a whole domain is absent. The generated design.* checks come from design-system.json and cannot be closed by editing checklist.md.
+
 Use [early development checks](priority-selection.md#dashboard-record) to separate current priorities from the full inventory. Confirm the promise and comparison, resolve current risks, then verify direct prototype play, target-quality slice and production forecast as those phases become relevant. Blocked checks stay open. Later ideas stay visible without increasing current totals. Existing release, rights, approval and genre checks remain in force. Never use a deferral to clear a required check.
 
 Use [design experiments](../principles/index.md) only where a real decision benefits from one. Proposals appear on the dashboard alone. Each committed experiment adds one principle.ID check. Verify the observation, evidence, decision and reason, including when the idea was dropped. Reopen an affected experiment after a change. Track implementation and regression checks separately.

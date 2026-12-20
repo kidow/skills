@@ -263,6 +263,8 @@ class ReleaseTests(Project):
         def run():
             return subprocess.run([sys.executable, "-B", game.__file__, "release-check", "package"],
                                   cwd=self.project, capture_output=True, text=True, timeout=15)
+        from test_design_system import verified_system
+        verified_system(self.root)
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
         self.progress.write_text("- Genre: action\n- Version: v3")

@@ -40,6 +40,7 @@ def init(write):
     }
     if not (ROOT / "progress.md").exists():
         records["discovery.json"] = '{"phase":"discovery","risks":[]}\n'
+        records["design-system.json"] = '{"phase":"temporary","rules":[],"excluded":{}}\n'
     for name, body in records.items():
         path = ROOT / name
         if path.exists() or path.is_symlink():

@@ -12,6 +12,7 @@ import game_checks
 import discovery
 import discord_community
 import asset_library
+import design_system
 import asset_sources
 
 MARKER = "<!doctype html>\n<!-- game-development dashboard v1 -->"
@@ -281,7 +282,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections">{'<a href="#priority">What to build next</a>' if priority else ''}<a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
-<a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a>
+<a href="asset-library.html">Asset Library</a><a href="design-system.html">Design System</a>{support[0]}<a href="#library">Documents</a>
 {'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}
 {development}{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
 {priority}
@@ -340,6 +341,7 @@ def generate(root, stale=False):
     body = source.read_text(encoding="utf8")
     support = player_support.panels(root, progress_fields(body))
     link, page = asset_library.render(root, items, stale, STYLE, preview)
+    standards = design_system.inspect(root, stale)
     notice = asset_sources.notices(root, asset_library.load(root, items, stale), publish)
     if notice:
         page = page.replace("</header>", f"<p>{notice}</p></header>", 1)
@@ -349,7 +351,8 @@ def generate(root, stale=False):
     except ValueError as exc:
         priority = f'<section id="priority"><h2>Check discovery.json</h2>{escape(str(exc))}</section>'
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
-                  support, game_checks.panel(root, stale, preview, discord_community.panel, items), priority)
+                  support, game_checks.panel(root, stale, preview, discord_community.panel, items, standards), priority)
+    publish(root / "design-system.html", design_system.render(root, standards, STYLE, preview), design_system.MARKER)
     publish(root / "asset-library.html", page, asset_library.MARKER)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)
