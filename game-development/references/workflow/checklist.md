@@ -4,7 +4,7 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
-For each new game or asset family, record the [catalog and fresh search](../assets/opengameart.md) with the existing asset-origin audit prompt. A documented decision to use original work is valid. Keep comparison candidates outside the denominator. Each adopted [OpenGameArt record](../assets/sourcing.md) requires provenance, commercial clearance, applicable approvals and credits, in-game placement and style proof. Resolve missing imports or record retirement before removing them. Recheck after changes.
+For each new game or asset family, record the [relevant catalogs and fresh search](../assets/sourcing.md) with the existing asset-origin audit prompt. Original work is valid. Exclude comparison candidates from totals. For every adopted provider check commercial use, modification, redistribution, public repository permissions, approvals, style and placement. Verify [private restoration and shipped credits](../assets/distribution.md) as applicable. Reconcile the draft against the build before release. Resolve missing imports or record retirement before removing them. Recheck after changes.
 
 Maintain the [scope and delivery checks](delivery.md) alongside these rows. Confirm the scope from project decisions before excluding work. If the file is missing, the dashboard shows an unresolved scope check. It expands after setup. Resolve mandatory core prompts through actual decisions and tests. Audience, playable scope, loop, rules, launch journey, controls, build, state ownership, test coverage and target package checks require evidence in every full audit.
 

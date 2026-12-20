@@ -1,5 +1,7 @@
 # Review each imported file
 
+Check the current provider terms, exact free tier and included notices. Follow [distribution checks](distribution.md) for all sources. The OpenGameArt FAQ applies to its own submissions.
+
 Read the [OpenGameArt FAQ](https://opengameart.org/content/faq), submission notes, included license and actual license text. Capture the author's name or requested credit, title, URL, chosen license and version, date, exact file and modification history. Check all components including fonts, textures, samples and source material.
 
 - [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) is the preferred external option. Preserve provenance even without a credit requirement. Check separate trademarks, personal rights and third-party content.

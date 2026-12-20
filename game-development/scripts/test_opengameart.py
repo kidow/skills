@@ -81,3 +81,60 @@ class Imports(unittest.TestCase):
         self.data.update(license="CC0-1.0", commercial=False)
         self.approve()
         self.assertEqual(self.statuses(), ["Missing"])
+
+    def external(self):
+        self.entry["provenance"] = self.entry.pop("oga")
+        self.data.update(provider="Studio", url="https://example.org/kit", modification=True,
+                         modified=True, redistribution=True, public_repository=True, attribution=False)
+        self.approve()
+
+    def state(self):
+        return next(r[3] for r in game_checks.inventory(self.root) if r[0] == "Studio")
+
+    def test_private_and_modified(self):
+        self.external()
+        self.assertEqual(self.state(), "Verified")
+        self.data.update(license="CC-BY-4.0", obligations="Credit", approval="Decision 3")
+        self.approve()
+        self.assertEqual(self.state(), "Missing")
+        self.data.update(license="CC0-1.0")
+        self.data.update(redistribution=False, public_repository=False)
+        self.approve()
+        self.assertEqual(self.state(), "Missing")
+        self.data.update(approval="Decision 3", alternative="No matching pack",
+                         restore="Restore from licensed account", private_check="Checked index")
+        self.approve()
+        self.assertEqual(self.state(), "Verified")
+        self.data["modification"] = False
+        self.approve()
+        self.assertEqual(self.state(), "Missing")
+
+    def test_required_credit(self):
+        self.external()
+        self.data.update(license="CC-BY-4.0", approval="Decision 2", obligations="Attribution",
+                         attribution=True, credit="Artist BY", credits="credits.txt", credit_check="Menu 3")
+        self.approve()
+        self.assertEqual(self.state(), "Missing")
+        Path("credits.txt").write_text("Music\nArtist BY")
+        self.approve()
+        self.assertEqual(self.state(), "Verified")
+        Path("credits.txt").write_text("Art\nArtist BY")
+        self.assertEqual(self.state(), "Needs verification")
+
+    def test_draft(self):
+        self.external()
+        (self.root / "progress.md").write_text("- Genre: action")
+        (self.root / "asset-candidates.json").write_text(json.dumps([
+            dict(name="Alternate slider", url=self.url, reason="Scale")]))
+        path = self.root / "THIRD_PARTY_NOTICES.draft.md"
+        dashboard.generate(self.root)
+        self.assertIn("Studio", path.read_text())
+        self.assertNotIn("Alternate slider", path.read_text())
+        self.data["credit"] = "Updated line"
+        self.save()
+        dashboard.generate(self.root)
+        self.assertIn("Updated line", path.read_text())
+        path.write_text(path.read_text() + "Manual addition")
+        dashboard.generate(self.root)
+        self.assertTrue(path.read_text().endswith("Manual addition"))
+        self.assertIn("Preserved edited draft", (self.root / "asset-library.html").read_text())

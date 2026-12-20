@@ -1,0 +1,195 @@
+"""Local provenance and comparison records. Never fetch remote assets."""
+import hashlib
+import json
+import re
+from urllib.parse import urlsplit
+from html import escape
+
+from evidence import meaningful, local_file, read
+
+
+def valid_url(value):
+    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f]", value):
+        return False
+    try:
+        url = urlsplit(value)
+        return (url.scheme == "https" and bool(url.hostname) and url.username is None
+                and not url.query and not url.fragment and url.port in (None, 443))
+    except ValueError:
+        return False
+
+
+def provider(data):
+    if meaningful(data.get("provider")):
+        return data["provider"].strip()
+    if valid_url(data.get("url")) and urlsplit(data["url"]).hostname in ("opengameart.org", "www.opengameart.org"):
+        return "OpenGameArt"
+    return "Unknown"
+
+
+def field(entry):
+    if "provenance" in entry and "oga" in entry:
+        raise ValueError("Use one provenance record per asset")
+    return "provenance" if "provenance" in entry else "oga" if "oga" in entry else None
+
+
+def shortlist(root):
+    raw = read(root / "asset-candidates.json")
+    rows = json.loads(raw) if raw else []
+    if not isinstance(rows, list):
+        raise ValueError("Expected a list of asset candidates")
+    for row in rows:
+        if (not isinstance(row, dict) or not valid_url(row.get("url"))
+                or not all(meaningful(row.get(k)) for k in ("name", "reason"))):
+            raise ValueError("Each candidate needs a name, HTTPS source page and comparison reason")
+    return rows
+
+
+def snapshot(root, data):
+    result = {"record": data, "files": {}}
+    for key in ("original", "notice", "credits"):
+        name = data.get(key)
+        if not isinstance(name, str):
+            continue
+        path = local_file(root, name)
+        if path:
+            sha = hashlib.sha256()
+            with path.open("rb") as stream:
+                for part in iter(lambda: stream.read(65536), b""):
+                    sha.update(part)
+            result["files"][key] = sha.hexdigest()
+    return result
+
+
+def assess(root, entry, review, status):
+    key = field(entry)
+    data = entry[key]
+    if not isinstance(data, dict):
+        raise ValueError("Expected a provenance object")
+    current = snapshot(root, data)
+    missing = [k for k in ("author", "license", "checked", "credit", "changes", "style", "used_in")
+               if not meaningful(data.get(k))]
+    if not valid_url(data.get("url")):
+        missing.append("submission URL")
+    if data.get("commercial") is not True:
+        missing.append("commercial use clearance")
+    required = ["original", "notice"]
+    if key == "provenance":
+        if provider(data) == "Unknown":
+            missing.append("provider")
+        for flag in ("modification", "modified", "redistribution", "public_repository", "attribution"):
+            if type(data.get(flag)) is not bool:
+                missing.append(flag)
+        if data.get("modified") and not data.get("modification"):
+            missing.append("permission to modify")
+        if data.get("public_repository") and not data.get("redistribution"):
+            missing.append("conflicting redistribution rights")
+        if data.get("public_repository") is False:
+            for item in ("alternative", "approval", "restore", "private_check"):
+                if not meaningful(data.get(item)):
+                    missing.append(item)
+        if data.get("license") == "CC0-1.0" and data.get("attribution"):
+            missing.append("reconcile CC0 and attribution terms")
+    elif provider(data) != "OpenGameArt":
+        missing.append("use provenance for other providers")
+    license_id = str(data.get("license", "")).upper()
+    if license_id.startswith("CC-BY-NC"):
+        missing.append("noncommercial license conflicts with commercial clearance")
+    if license_id.startswith("CC-BY-ND") and data.get("modified"):
+        missing.append("no-derivatives license conflicts with modified distribution")
+    if key == "provenance" and license_id.startswith("CC-BY") and data.get("attribution") is not True:
+        missing.append("Creative Commons attribution required")
+    if data.get("attribution") is True or (key == "oga" and data.get("license") != "CC0-1.0"):
+        required.append("credits")
+        if key == "provenance" and not meaningful(data.get("credit_check")):
+            missing.append("in-game credit comparison")
+        if isinstance(data.get("credits"), str) and data["credits"].endswith(DRAFT):
+            missing.append("shipped credits instead of draft")
+        elif key == "provenance" and "credits" in current["files"] and meaningful(data.get("credit")):
+            text = local_file(root, data["credits"]).read_text(encoding="utf8", errors="replace")
+            if " ".join(data["credit"].split()) not in " ".join(text.split()):
+                missing.append("credit line in shipped text")
+    if data.get("license") != "CC0-1.0":
+        if not meaningful(data.get("approval")):
+            missing.append("owner approval reference")
+        if not meaningful(data.get("obligations")):
+            missing.append("license obligations")
+    missing.extend(key for key in required if key not in current["files"])
+    if missing:
+        return "Missing", "Check " + ", ".join(missing)
+    saved = review.get("snapshot", {})
+    if status == "Verified" and (saved.get(key) != current or
+                                 saved.get("sha256") != snapshot(root, {"original": entry["source"]})["files"].get("original")):
+        return "Needs verification", "Source or provenance changed. Repeat review."
+    return status, "Check rights, style and in-game use." if status != "Verified" else "Reviewed"
+
+
+def panel(root, data, preview, candidate=False):
+    url = data.get("url")
+    parts = ['<div class="oga">']
+    if valid_url(url):
+        parts.append(f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(provider(data))} source ↗</a>')
+    if not candidate:
+        label = {True: "Cleared", False: "Blocked"}.get(data.get("commercial")) if type(data.get("commercial")) is bool else "Unconfirmed"
+        parts.append(f'<p>Commercial use · {label}</p>')
+    for key in ("modification", "modified", "redistribution", "public_repository", "attribution"):
+        value = data.get(key)
+        label = ("Yes" if value else "No") if type(value) is bool else "Unconfirmed"
+        parts.append(f'<div>{key.replace("_", " ").title()} · {label}</div>')
+    for key in ("author", "license", "checked", "credit", "obligations", "approval", "changes", "style", "used_in",
+                "alternative", "private_check", "restore", "credit_check"):
+        if isinstance(data.get(key), str):
+            parts.append(f'<div><b>{key.replace("_", " ").title()}</b> · {escape(data[key])}</div>')
+    for key in ("original", "notice", "credits"):
+        name = data.get(key)
+        if isinstance(name, str) and local_file(root, name):
+            parts.append(f'<div>{key.title()} · {escape(name)}</div>')
+            if key == "original":
+                parts.append(preview(root, name))
+    return "".join(parts) + "</div>"
+
+
+def candidates(root, preview, rows):
+    cards = []
+    for row in rows:
+        cards.append(f'<section data-status="Candidate" data-origin="Shortlist" data-provider="{escape(provider(row))}"><small>Comparison only</small>'
+                     f'<h2>{escape(row["name"])}</h2><p>{escape(row["reason"])}</p>'
+                     + panel(root, row, preview, True) + "</section>")
+    if not cards:
+        return ""
+    return ('<div id="shortlist"><h2>Asset shortlist</h2><p>Excluded from required checks</p>'
+            '<div class="grid">' + "".join(cards) + '</div></div>')
+
+
+DRAFT = "THIRD_PARTY_NOTICES.draft.md"
+
+
+def notices(root, rows, publish):
+    """Replace only an intact generated draft. Keep private decisions out of the copy."""
+    path = root / DRAFT
+    blocks = []
+    for entry, _, status in rows:
+        key = field(entry)
+        if not key:
+            continue
+        data = entry[key]
+        fields = [entry["name"], provider(data), data.get("author"), data.get("license"),
+                  data.get("url") if valid_url(data.get("url")) else None, data.get("credit"),
+                  data.get("changes"), status]
+        lines = [" ".join(v.split()) if meaningful(v) else "[check]" for v in fields]
+        blocks.append("\n".join("    " + line for line in lines))
+    if not blocks and not path.exists():
+        return ""
+    def marker(body):
+        return "<!-- Asset notices " + hashlib.sha256(body.encode()).hexdigest() + " -->"
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        return "Preserved unrelated draft path. Review credits manually."
+    if path.exists():
+        old, _, body = read(path).partition("\n")
+        if old != marker(body):
+            return "Preserved edited draft. Reconcile credits manually."
+    body = ("# Third-party notices · internal draft\n\n"
+            "Review terms and required wording against the packaged credits before distribution.\n\n"
+            + ("\n\n".join(blocks) or "No adopted imports.") + "\n")
+    publish(path, marker(body) + "\n" + body, "<!-- Asset notices ")
+    return f'<a href="{DRAFT}">Review local credit draft</a>'

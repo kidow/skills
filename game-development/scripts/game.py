@@ -1,7 +1,7 @@
 """Optional local helpers for game-development. No dependencies or network."""
 import argparse
 import asset_library
-import opengameart
+import asset_sources
 import game_checks
 import candidate
 from evidence import meaningful
@@ -166,8 +166,9 @@ def review_snapshot(groups):
                 snapshot[key] = dict(family=family, references=refs, sha256=file_digest(path))
     for entry, _, _ in asset_library.load(ROOT, {}):
         key = entry["source"]
-        if key in snapshot and "oga" in entry:
-            snapshot[key]["oga"] = opengameart.snapshot(ROOT, entry["oga"])
+        field = asset_sources.field(entry)
+        if key in snapshot and field:
+            snapshot[key][field] = asset_sources.snapshot(ROOT, entry[field])
         if key not in snapshot or "voice" not in entry:
             continue
         voice = entry["voice"]

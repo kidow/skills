@@ -3,6 +3,7 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 import asset_library
+import asset_sources
 import title_screen
 import quality_review
 import readiness
@@ -94,8 +95,8 @@ def inventory(root, stale=False, quality=None, review=None):
 
     if (root / "asset-library.json").exists():
         for entry, _, status in asset_library.load(root, stale=stale):
-            if "oga" in entry:
-                yield ("OpenGameArt", entry["source"], entry["name"], status, entry["oga_reason"])
+            if asset_sources.field(entry):
+                yield (entry["origin"], entry["source"], entry["name"], status, entry["origin_reason"])
             elif entry.get("planned"):
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 

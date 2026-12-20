@@ -1,7 +1,7 @@
 """Offline library of reviewed files and owner-designated deliverables."""
 import json
 import math
-import opengameart
+import asset_sources
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -57,7 +57,7 @@ def load(root, items=None, stale=False):
             raise ValueError("Expected boolean planned flag")
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
-        if exists or entry.get("planned") or "oga" in entry:
+        if exists or entry.get("planned") or asset_sources.field(entry):
             if "voice" in entry:
                 key = validate_voice(entry)
                 if key in lines:
@@ -73,9 +73,10 @@ def load(root, items=None, stale=False):
         row = items.get(source, {})
         status = "Missing" if not local(root, source) else (
             "Verified" if not stale and row.get("status") == "Verified" else "Needs verification")
-        if "oga" in entry:
-            status, reason = opengameart.assess(root, entry, row, status)
-            entry = dict(entry, oga_reason=reason)
+        field = asset_sources.field(entry)
+        if field:
+            status, reason = asset_sources.assess(root, entry, row, status)
+            entry = dict(entry, origin_reason=reason, origin=asset_sources.provider(entry[field]))
         yield entry, row, status
 
 
@@ -212,13 +213,15 @@ def card(root, entry, row, status, preview):
         candidate += f"<details><summary>Review evidence and references</summary>{proof}{refs}</details>"
     label = escape(source)
     origin = "Other"
-    if "oga" in entry:
-        origin = "OpenGameArt"
-        candidate += (f'<p>{escape(entry["oga_reason"])}</p><details open><summary>Original and rights</summary>'
-                      + opengameart.panel(root, entry["oga"], preview) + "</details>")
+    field = asset_sources.field(entry)
+    if field:
+        origin = "Adopted"
+        candidate += (f'<p>{escape(entry["origin_reason"])}</p><details open><summary>Original and rights</summary>'
+                      + asset_sources.panel(root, entry[field], preview) + "</details>")
     if local(root, source):
         label = f'<a href="../../{quote(source)}">{label}</a>'
     return f"""<section data-origin="{origin}" data-category="{category}" data-status="{status}"
+    data-provider="{escape(entry.get('origin', ''))}"
     data-speaker="{escape(voice.get('speaker', ''))}" data-locale="{escape(voice.get('locale', ''))}">
     <small>{category} · {family}</small><h2>{name}</h2><b>● {status}</b>
     <p>{note}</p>{candidate}<small>{label}</small></section>"""
@@ -230,10 +233,15 @@ def render(root, items, stale, style, preview):
     options = "".join(f'<option>{c}</option>' for c in CATEGORIES
                       if any(e["category"] == c for e, _, _ in rows))
     filters = ""
-    shortlist = opengameart.candidates(root, preview)
-    if shortlist or any("oga" in e for e, _, _ in rows):
+    options_list = asset_sources.shortlist(root)
+    shortlist = asset_sources.candidates(root, preview, options_list)
+    providers = {asset_sources.provider(r) for r in options_list}
+    providers.update(e["origin"] for e, _, _ in rows if asset_sources.field(e))
+    if providers:
         filters = ('<select data-field="origin" aria-label="Origin"><option value="">All origins</option>'
-                   '<option>OpenGameArt</option><option>Shortlist</option><option>Other</option></select>')
+                   '<option>Adopted</option><option>Shortlist</option><option>Other</option></select>'
+                   '<select data-field="provider" aria-label="Provider"><option value="">All providers</option>'
+                   + "".join(f'<option>{escape(p)}</option>' for p in sorted(providers)) + "</select>")
     for key, label in (("speaker", "speakers"), ("locale", "languages")):
         values = sorted({e["voice"][key] for e, _, _ in rows if "voice" in e})
         if values:

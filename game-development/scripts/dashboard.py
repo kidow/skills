@@ -11,6 +11,7 @@ import player_support
 import game_checks
 import discord_community
 import asset_library
+import asset_sources
 
 MARKER = "<!doctype html>\n<!-- game-development dashboard v1 -->"
 SHORTCUT = "<!doctype html>\n<!-- game-development shortcut v1 -->"
@@ -334,6 +335,10 @@ def generate(root, stale=False):
     body = source.read_text(encoding="utf8")
     support = player_support.panels(root, progress_fields(body))
     link, page = asset_library.render(root, items, stale, STYLE, preview)
+    notice = asset_sources.notices(root, asset_library.load(root, items, stale), publish)
+    if notice:
+        page = page.replace("</header>", f"<p>{notice}</p></header>", 1)
+        link += " · " + notice
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
                   support, game_checks.panel(root, stale, preview, discord_community.panel, items))
     publish(root / "asset-library.html", page, asset_library.MARKER)
