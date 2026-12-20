@@ -8,6 +8,8 @@ import title_screen
 import quality_review
 import readiness
 import candidate
+import principles
+import discovery
 from evidence import read, assess
 import re
 
@@ -70,7 +72,7 @@ def audit_result(root, item, answer):
     return status, note
 
 
-def inventory(root, stale=False, quality=None, review=None):
+def inventory(root, stale=False, quality=None, review=None, experiments=None):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -85,6 +87,8 @@ def inventory(root, stale=False, quality=None, review=None):
     yield from quality_review.rows(root, quality, extra, evaluate)
     review = review or readiness.inspect(root)
     yield from readiness.rows(root, review, quality, extra, evaluate)
+    yield from principles.checks(root, principles.load(root) if experiments is None else experiments, evaluate)
+    yield from discovery.checks(root, discovery.load(root))
     parent = evaluate(root, extra.get("story", empty))
     for key, task in STORY.items():
         key = "story." + key
@@ -138,7 +142,8 @@ def panel(root, stale=False, preview=None, community=None, items=None):
     try:
         quality = quality_review.load(root)
         review = readiness.inspect(root)
-        rows = list(inventory(root, stale, quality, review))
+        experiments = principles.load(root)
+        rows = list(inventory(root, stale, quality, review, experiments))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>'
@@ -162,6 +167,7 @@ def panel(root, stale=False, preview=None, community=None, items=None):
         result += title_screen.panel(root, records(root / "checklist.md"), evaluate, badge, preview)
         result += quality_review.panel(root, quality, preview)
         result += readiness.panel(review, rows, badge)
+        result += principles.panel(experiments, rows, badge)
         result += candidate.panel(root, quality, review.scope, required - counts["Verified"], badge)
     if community:
         result += community(root, stale, items, required - counts["Verified"])

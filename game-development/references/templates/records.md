@@ -18,6 +18,8 @@ On resume, compare the recorded revision, actual files and observed tests. Reope
 
 ## Dashboard inputs
 
+Maintain [discovery.json](../workflow/priority-selection.md#dashboard-record) during initial development. Align Next, Active, the current task and the top priority. Link existing research, prototype and decision evidence instead of duplicating logs. Retain the early findings when the current milestone moves on.
+
 Maintain the [scope and evidence records](../workflow/delivery.md) for the current targets. Use the same unique build ID in Version and quality.json. Link the actual content export, direct play observations and applicable simulation results from their checklist rows.
 
 Maintain [quality.json](../../scripts/usage.md#playable-builds-and-quality) as a compact evidence summary. Link existing records and avoid duplicate logs. Keep private payment and provider details outside dashboard inputs.

@@ -19,6 +19,10 @@ Use Python 3.9+ with the standard library. Run from the game root with the actua
 
 ## Local dashboard
 
+The first panel shows [what to build next](../references/workflow/priority-selection.md#dashboard-record). New project initialization adds docs/game/discovery.json alongside progress.md. Use the [discovery route](../references/workflow/game-discovery.md) for risk ratings, prototype comparisons and measured forecasts. Existing projects without the record use Next. Refresh after a risk changes, a blocker clears or a milestone advances.
+
+For the Design principles panel maintain optional [principles.json](../references/principles/index.md#dashboard-record). The panel reads quotations and attribution from the selected local guides. Only committed experiments count in the development checklist, audit and release checks.
+
 Maintain [development scope and candidate records](../references/workflow/delivery.md) in docs/game. Use the project dashboard to inspect [content integrity](../references/content/integration.md), [playtest feedback and simulation](../references/mechanics/balance-lab.md), publishing, marketing and service plans. Run the same dashboard command after changing inputs. The agent maintains the files with the project, including for existing games. Missing records stay visible.
 
 After verifying the two launch paths, add one line each to progress.md using the labels "- Play:" and "- Debug:". Supply distinct complete loopback HTTP URLs for web previews or plain instructions for native builds. For example, use "- Play: http://localhost:8000/play/" and "- Debug: http://localhost:8000/dev/" only if these routes actually exist. The dashboard does not start servers, execute commands or enable debugging in a release build. Replace stale URLs with an explanation when previews are unavailable.

@@ -1,5 +1,7 @@
 # From a blank folder to live operation
 
+For early stages follow [game discovery](game-discovery.md) and keep [one next action](priority-selection.md) visible. Verify the [vertical slice](vertical-slice.md) before expanding production and base the [forecast](production-readiness.md) on measured repeat work where applicable.
+
 Choose the smallest path that still proves the requested outcome. A prototype stops after a working cycle. A small game can combine planning with discovery, use its first polished round as the slice, and test alpha and beta together. A medium title estimates content throughput from a representative slice. Add service capacity, migration, moderation and incident rehearsals for large online projects. Size never waives applicable distribution obligations.
 
 Read existing records before assigning a phase. Start at the earliest unsupported dependency relevant to this request. At each transition record the evidence, unresolved risk and next test in [project records](../templates/records.md). Keep unknowns open. If human feedback is unavailable, continue reversible work where appropriate and label the hypothesis untested.

@@ -9,6 +9,7 @@ import os
 from tempfile import NamedTemporaryFile
 import player_support
 import game_checks
+import discovery
 import discord_community
 import asset_library
 import asset_sources
@@ -175,7 +176,7 @@ def progress_fields(body):
     return fields
 
 
-def render(body, items, documents="", media="", support=("", ""), checks=""):
+def render(body, items, documents="", media="", support=("", ""), checks="", priority=""):
     fields = progress_fields(body)
 
     def field(key, default=UNKNOWN):
@@ -253,6 +254,7 @@ def render(body, items, documents="", media="", support=("", ""), checks=""):
         f'<a href="#{anchor}">{label}</a>' for anchor, label in (
             ("systems", "Systems"), ("content-review", "Game data"),
             ("playtest-insights", "Playtest Insights"), ("balance-lab", "Balance Lab"),
+            ("principles", "Design principles"),
             ("publishing", "Publishing"), ("marketing", "Marketing"),
             ("operations", "Live operations"), ("candidate", "Release candidate"))
         if f'id="{anchor}"' in checks)
@@ -265,6 +267,8 @@ def render(body, items, documents="", media="", support=("", ""), checks=""):
 .doc{{padding:8px 0 0 14px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}}
 pre b{{color:#075b50}}a{{color:#075b50}}
 #gallery{{margin:16px 0}}.compare{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}}
+#priority{{margin:16px 0;border-left:4px solid #07614e}}#priority table{{width:100%;table-layout:fixed;border-collapse:collapse}}
+#priority th,#priority td{{padding:8px;text-align:left;border:1px solid #dae2e5}}#priority th{{background:#f3f5f7}}
 #title-screen .grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){{#title-screen .grid{{grid-template-columns:minmax(0,1fr)}}}}
 .compare>div{{min-width:0}}figure{{margin:8px 0;padding:10px;background:#eef2f4;border-radius:8px}}
@@ -275,11 +279,12 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <header><small>PROJECT SNAPSHOT · {stamp}</small><h1>{title}</h1>
 <p>Game version · {field("Version")}</p>
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
-<nav aria-label="Project sections"><a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
+<nav aria-label="Project sections">{'<a href="#priority">What to build next</a>' if priority else ''}<a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
 <a href="asset-library.html">Asset Library</a>{support[0]}<a href="#library">Documents</a>
 {'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}
 {development}{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
+{priority}
 <div class="grid">{panel("Play game", play)}{panel("Debug mode", debug)}</div>
 <div class="grid">{panel("Next action", entries("Next"))}{panel("Open decisions", entries("Decision"))}</div>
 <div id="roadmap" class="grid">{panel("Project roadmap", "".join(roadmap))}{panel("Current stage tasks", "".join(tasks))}</div>
@@ -339,8 +344,12 @@ def generate(root, stale=False):
     if notice:
         page = page.replace("</header>", f"<p>{notice}</p></header>", 1)
         link += " · " + notice
+    try:
+        priority = discovery.panel(root, discovery.load(root), progress_fields(body))
+    except ValueError as exc:
+        priority = f'<section id="priority"><h2>Check discovery.json</h2>{escape(str(exc))}</section>'
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
-                  support, game_checks.panel(root, stale, preview, discord_community.panel, items))
+                  support, game_checks.panel(root, stale, preview, discord_community.panel, items), priority)
     publish(root / "asset-library.html", page, asset_library.MARKER)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)

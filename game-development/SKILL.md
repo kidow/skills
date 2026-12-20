@@ -9,6 +9,8 @@ Keep track of what the player experiences, what the team has built, and what sti
 
 ## Start
 
+For a new game use [game discovery](references/workflow/game-discovery.md). Start with the player experience and one assumption whose failure would change direction. Recommend the [smallest next test](references/workflow/priority-selection.md) and explain why it comes first, what to observe and what can wait. Rank routine tasks yourself. Ask one consequential question at a time before changing direction or scope.
+
 Inspect the target directory, including hidden project markers and nested projects. Preserve existing work. Ask which project to use if ambiguous. Reuse decisions from the user's request, notes, scenes, configuration, and tests.
 
 - Empty folder or notes only: use the [adaptive interview](references/workflow/brainstorming.md). Ask one relevant question per turn with concrete choices, a reasoned recommendation and room for a custom answer. Wait for the response, then adapt the next question. Skip resolved, delegated and irrelevant decisions. Stop once the core brief and next experiment are clear.
@@ -57,6 +59,10 @@ Prefer suitable free and open-source tools. Before incurring any cost, present a
 If agency depends on knowledge or story order, route to narrative. If position, traversal or sightlines matter, route to levels. Surface these dependencies even when unnamed. Cross-check story and map changes together when they affect progression.
 
 ## Task routes
+
+- Test [one promising prototype](references/workflow/prototype-experiments.md) first. Compare two or three only when the core appeal is uncertain or credible directions compete. Before full production verify a [target-quality slice](references/workflow/vertical-slice.md). [Estimate production](references/workflow/production-readiness.md) from two comparable completed units for repeated content or the first finished path for a small game. Keep the dashboard priority synchronized with the current milestone.
+
+- When shaping the loop, reviewing play, cutting scope or planning updates, select only [developer principles](references/principles/index.md) that illuminate a current decision. Lead with what this game could try, name the speaker or studio and game, and explain what would change the recommendation. Ask one question at a time for changes of direction. Keep proposals outside checklist totals until committed.
 
 - For every new game and asset family, select the [relevant catalogs](references/assets/sourcing.md) and search current sources, including [OpenGameArt](references/assets/opengameart.md) where relevant. Separate shortlisted options from imports. Verify [rights](references/assets/license-review.md), [style in play](references/assets/style-integration.md) and [distribution and credits](references/assets/distribution.md). Prefer redistributable alternatives. Restricted originals require explicit approval and private storage.
 

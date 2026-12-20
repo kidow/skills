@@ -1,5 +1,7 @@
 # First playable build or risky mechanic
 
+Use the [selected priority](priority-selection.md) as the test question. Follow [prototype experiments](prototype-experiments.md) to compare alternatives when warranted and record the decision.
+
 Use the [first playable exercise](first-playable.md) to frame the decision and demonstrate an alternate action and a recoverable miss. Preserve the previous working version.
 
 **Pick the smallest runnable setup.** Match target hardware, controls, available tools, and user constraints. When the choice is delegated, explain the selected stack in one sentence. For advice or planning, stop at the brief and experiment plan. For implementation, create a minimal project in the requested folder, start it, and verify that input visibly changes the scene.

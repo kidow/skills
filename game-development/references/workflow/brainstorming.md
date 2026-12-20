@@ -1,5 +1,7 @@
 # No premise or uncertain player fantasy
 
+Use [game discovery](game-discovery.md) to translate the answer into a specific [player experience](player-experience.md) and rank [assumptions](risk-assessment.md) before planning the first build.
+
 ## Adaptive interview
 
 Read the request and existing notes first. If an idea exists, briefly reflect the known action, obstacle, feedback and stopping point. Identify the single unresolved decision that most affects the next step. Never bundle independent questions.

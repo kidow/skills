@@ -38,6 +38,8 @@ def init(write):
         "checklist.md": "# Development checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
         "release-checklist.md": checklist("# Release evidence\n\nSHA256 PENDING", RELEASE),
     }
+    if not (ROOT / "progress.md").exists():
+        records["discovery.json"] = '{"phase":"discovery","risks":[]}\n'
     for name, body in records.items():
         path = ROOT / name
         if path.exists() or path.is_symlink():
