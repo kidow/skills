@@ -179,6 +179,8 @@ Media links are local and relative to the dashboard. Keep the project tree toget
 
 ## Design System
 
+Choose **Components** on the dashboard to open `design-system.html#showcase`. Maintain [showcase.json](../references/design-system/showcase.md) and checklist results together. Start the local dev build separately to use live URLs. Native scene names remain text.
+
 Open `docs/game/design-system.html` from the project dashboard. New projects start with temporary [design records](../references/design-system/records.md). Add the same record to existing projects before release. Refresh the dashboard after sample, implementation or evidence changes. The page works offline and shares its audit with the release checklist.
 
 ## Asset Library

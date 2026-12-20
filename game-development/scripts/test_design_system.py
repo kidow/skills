@@ -9,6 +9,7 @@ import game_checks
 
 
 def verified_system(root):
+    (root / "showcase.json").write_text(json.dumps(dict(mode="excluded", reason="Single static sprite")))
     path = root / "design-system.json"
     rule = dict(id="target", area="art", kind="sample", reference="Ring", current="Ring",
                 use="Arena", observed="Ring visible", result="match", evidence="a.png")

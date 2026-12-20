@@ -60,6 +60,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+- [Component showcase](references/design-system/showcase.md) — Build a development-only gallery from real shared UI and effects. Register scene or route links, verify parity and test exclusion from the release package.
+
 - [Game design system](references/design-system/index.md) — Start with temporary rules. Consolidate approved art, UI, type and feedback, then compare actual play against the same standards in Design System and the checklist.
 
 - Test [one promising prototype](references/workflow/prototype-experiments.md) first. Compare two or three only when the core appeal is uncertain or credible directions compete. Before full production verify a [target-quality slice](references/workflow/vertical-slice.md). [Estimate production](references/workflow/production-readiness.md) from two comparable completed units for repeated content or the first finished path for a small game. Keep the dashboard priority synchronized with the current milestone.

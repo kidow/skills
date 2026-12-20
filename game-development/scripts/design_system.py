@@ -175,7 +175,7 @@ def checks(entries):
         yield "Design System", "design." + key, title + (" · " + rule.get("use", "") if rule else ""), status, note
 
 
-def render(root, entries, style, preview):
+def render(root, entries, style, preview, showcase_html=""):
     css = Path(__file__).with_suffix(".css").read_text(encoding="utf8")
     js = Path(__file__).with_suffix(".js").read_text(encoding="utf8")
     pending = sum(row[2] not in ("Verified", "N/A") for row in entries)
@@ -184,8 +184,9 @@ def render(root, entries, style, preview):
 <title>Design System</title><style>{style}{css}</style><body><main>
 <nav><a href="dashboard.html#checklist">Development checklist</a> · <a href="asset-library.html">Asset Library</a></nav>
 <header><small>Project standards</small><h1>Design System</h1></header>
-<div class="audit">{pending} open · {len(entries)} checks
+<div class="audit">Design rules · {pending} open · {len(entries)} checks
 <label><input type="checkbox" id="only-open"> Open only</label></div>"""]
+    parts.append(showcase_html)
     for area, title in {"record": "Baseline", **AREAS}.items():
         rows = [row for row in entries if row[0] == area]
         if not rows:

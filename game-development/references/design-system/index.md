@@ -26,4 +26,6 @@ For example, a low-health warning can bind danger color, a broken shield silhoue
 
 ## Maintain consistency
 
+Whenever UI or effects are reused, maintain the [live component showcase](showcase.md) alongside these rules. For a small game without shared elements, document the reason for exclusion and reassess when reuse appears.
+
 On every affected change, trace shared values to consumers, refresh the current values and captures, and repeat affected checks. A changed common token may affect several screens. Keep unrelated evidence. For confirmed drift, show the difference in red and repair the affected item. An intentional variation needs owner approval, rationale and exact scope. Reconfirm if that scope or deviation changes. Keep candidate verification and release approval separate.

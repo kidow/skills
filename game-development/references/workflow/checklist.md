@@ -4,6 +4,8 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+Use the [showcase registry](../design-system/showcase.md) for shared UI and effects. Reconcile registry coverage against actual game code and verify package exclusion on each candidate. Only a small game with no shared elements can skip with a documented reason.
+
 Include the [Design System audit](../design-system/records.md). Resolve each applicable rule in game or document why a whole domain is absent. The generated design.* checks come from design-system.json and cannot be closed by editing checklist.md.
 
 Use [early development checks](priority-selection.md#dashboard-record) to separate current priorities from the full inventory. Confirm the promise and comparison, resolve current risks, then verify direct prototype play, target-quality slice and production forecast as those phases become relevant. Blocked checks stay open. Later ideas stay visible without increasing current totals. Existing release, rights, approval and genre checks remain in force. Never use a deferral to clear a required check.
