@@ -62,6 +62,8 @@ If agency depends on knowledge or story order, route to narrative. If position, 
 
 ## Task routes
 
+- [Multiplayer](references/multiplayer/index.md) — Determine solo, couch, online or hybrid play independently of genre. Combine only active modes. Build one shared choice early and confirm with real people before accepting the core experience. Prefer Steamworks coverage to new recurring costs on Steam. Maintain the [Multiplayer page and checks](references/multiplayer/records.md).
+
 - [Component showcase](references/design-system/showcase.md) — Build a development-only gallery from real shared UI and effects. Register scene or route links, verify parity and test exclusion from the release package.
 
 - [Game design system](references/design-system/index.md) — Start with temporary rules. Consolidate approved art, UI, type and feedback, then compare actual play against the same standards in Design System and the checklist.
@@ -116,7 +118,7 @@ Use the same neutral dashboard layout and fixed light palette across projects. K
 - [Typography](references/typography/index.md) — For every new game, consult the [font catalog](references/typography/catalog/index.md) and run a fresh web search for free and paid alternatives. Compare both sources before proposing four combinations on the chosen UI layout. Wait for approval before extending the interface. Confirm purchases separately. Use AI font generation only on request.
 
 - [Graphics production](references/production/art-production.md) — For new art, prefer AI image generation or procedural generation. Use external assets only where needed after confirming usage rights and consistency with the approved style.
-- [3D assets](references/3d-art/index.md) — Prefer Sculta blockouts and Blender finishing for rigid kits. Model organic forms directly in Blender from approved views. Use image-to-3D only on request. Separate comparison previews from engine-verified deliveries.
+- [3D assets](references/3d-art/index.md) — Compare [Sketchfab](references/assets/sketchfab.md) candidates with direct creation on style, quality, rights and adaptation effort. Prefer Sculta blockouts and Blender finishing for rigid kits. Model organic forms directly in Blender from approved views. Use image-to-3D only on request. Separate comparison previews from engine-verified deliveries.
 - [Character design](references/characters/actors.md) — Present four visual options per lead or key NPC for individual selection. Use the approved style for supporting characters without a separate design vote.
 
 - [Library selection](references/engineering/architecture.md) — Check existing capabilities and evaluate proven open-source libraries before writing a custom solution. Implement directly when no candidate fits.
@@ -228,7 +230,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [progression](references/systems/progression.md) — Unlocks and learning curve
 - [economy](references/systems/economy.md) — Resource sources, sinks, and rewards
 - [Balancing](references/systems/balancing.md) — Model and simulate initial values, show the owner charts and predicted play outcomes, and obtain approval before adopting the baseline.
-- [multiplayer](references/systems/multiplayer.md) — Shared state and network sessions
+- [multiplayer](references/systems/multiplayer.md) — PvP, cooperative play, local seats, shared state and network sessions
 - [monetization](references/systems/monetization.md) — Purchases and ads
 
 ### production
@@ -238,6 +240,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback
 - [art](references/production/art.md) — Visual direction, sprites, and models
 - [Audio production](references/production/audio.md) — When choosing a new score, present four playable 15–30 second samples for the owner to hear and select before producing the soundtrack. Reuse the selected direction for later cues.
+- [Spatial audio](references/audio/steam-audio.md) — Across storefronts, compare engine audio and Steam Audio when direction, distance, barriers or room response affects play. Present matched sound and performance evidence for owner choice. Preserve critical cues and verify fallbacks per target in the [Spatial Audio dashboard](references/audio/spatial-audio-records.md).
 - [Game sound design](references/audio/game-sfx.md) — Default to local Mirli Soundbox for game effects, UI cues and ambience. Plan triggers, layers, variants and spatial behavior. Keep playable comparisons in the Asset Library and verify in the game. Keep score and dialogue workflows separate.
 - [Character and NPC voices](references/audio/character-voices.md) — Recommend coverage before recording and let the owner choose. Default to Mirli Soundbox. Audition four voices per lead or minor role group, reuse approved profiles and maintain the Voices library. Obtain separate approval for additional dubbed languages.
 - [ui-ux](references/production/ui-ux.md) — Navigation, controls, and accessibility

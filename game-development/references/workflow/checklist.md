@@ -4,6 +4,12 @@ At setup, after scope changes and before handoff, refresh the project dashboard.
 
 ## Select the inventory
 
+Review [spatial audio relevance and evidence](../audio/spatial-audio-records.md) independently of the storefront or multiplayer scope. Resolve the A/B decision, in-game cues, output accessibility, applicable integration and fairness checks, and each target budget.
+
+Record the [multiplayer scope](../multiplayer/records.md) separately from genre and service dependencies. Use the Multiplayer page to review applicable modes, real group feedback, platform and package evidence. The mp.* rows come from local multiplayer records. Do not override them in checklist.md.
+
+Only adopted [Sketchfab assets](../assets/sketchfab.md) create required Sketchfab rows. Resolve model identity, acquisition, component rights, adaptation cost, runtime evidence and standard provenance together. A shortlist or a viewer preview cannot close an import check.
+
 Record [genre priority and stage](genre-priorities.md) in discovery.json. Later is a calculated display status for unfinished formal design and showcase work. It reduces the current denominator only. It never waives a release or community prerequisite.
 
 Use the [showcase registry](../design-system/showcase.md) for shared UI and effects. Reconcile registry coverage against actual game code and verify package exclusion on each candidate. Only a small game with no shared elements can skip with a documented reason.

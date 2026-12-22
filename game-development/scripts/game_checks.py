@@ -11,6 +11,8 @@ import candidate
 import principles
 import discovery
 import genre_priority
+import multiplayer
+import spatial_audio
 import design_system
 import showcase
 from evidence import read, assess
@@ -75,7 +77,7 @@ def audit_result(root, item, answer):
     return status, note
 
 
-def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None, cards=None):
+def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None, cards=None, shared=None, spatial=None):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -92,7 +94,16 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
     yield from readiness.rows(root, review, quality, extra, evaluate)
     yield from principles.checks(root, principles.load(root) if experiments is None else experiments, evaluate)
     plan = discovery.load(root)
-    yield from discovery.checks(root, plan)
+    shared = shared or multiplayer.inspect(root)
+    yield from shared.rows
+    spatial = spatial or spatial_audio.inspect(root, review.scope, shared, extra, evaluate)
+    yield from spatial.rows
+    for row in discovery.checks(root, plan):
+        if (shared.human_pending and row[1] in ("discovery.prototype", "discovery.direction")
+                and plan.get("verdict") == "advance" and row[3] == "Verified"):
+            yield (*row[:3], "Needs verification", "Complete mp.human before confirming the core experience.")
+        else:
+            yield row
     yield from genre_priority.checks(plan)
     if standards is None:
         standards = design_system.inspect(root, stale)
@@ -111,7 +122,10 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
     if (root / "asset-library.json").exists():
         for entry, _, status in asset_library.load(root, stale=stale):
             if asset_sources.field(entry):
-                yield (entry["origin"], entry["source"], entry["name"], status, entry["origin_reason"])
+                task = entry["name"]
+                if entry["origin"] == "Sketchfab":
+                    task += " · Check model UID, usage rights and in-engine result"
+                yield (entry["origin"], entry["source"], task, status, entry["origin_reason"])
             elif entry.get("planned"):
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 
@@ -146,19 +160,21 @@ def badge(status, count=""):
     return f'<b style="color:{color}">● {status} {count}</b>'
 
 
-def panel(root, stale=False, preview=None, community=None, items=None, standards=None, cards=None):
+def panel(root, stale=False, preview=None, community=None, items=None, standards=None, cards=None, shared=None):
     groups = {}
     counts = Counter()
     try:
         quality = quality_review.load(root)
         review = readiness.inspect(root)
         experiments = principles.load(root)
+        shared = shared or multiplayer.inspect(root)
+        spatial = spatial_audio.inspect(root, review.scope, shared, records(root / "checklist.md"), evaluate)
         if standards is None:
             standards = design_system.inspect(root, stale)
         if cards is None:
             cards = showcase.inspect(root, standards, quality, records(root / "checklist.md"), evaluate, stale)
         standards, cards = genre_priority.schedule(discovery.load(root), quality, standards, cards)
-        rows = list(inventory(root, stale, quality, review, experiments, standards, cards))
+        rows = list(inventory(root, stale, quality, review, experiments, standards, cards, shared, spatial))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>'
@@ -182,6 +198,7 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
     if preview:
         result += title_screen.panel(root, records(root / "checklist.md"), evaluate, badge, preview)
         result += quality_review.panel(root, quality, preview)
+        result += spatial_audio.panel(root, spatial, badge, preview)
         result += readiness.panel(review, rows, badge)
         result += principles.panel(experiments, rows, badge)
         result += candidate.panel(root, quality, review.scope, required - counts["Verified"], badge)

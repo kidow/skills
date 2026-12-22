@@ -151,9 +151,12 @@ def focus(root, data, fields):
     return escape(action) if meaningful(action) else "Review the milestone evidence and agreed next step before advancing."
 
 
-def panel(root, data, fields):
+def panel(root, data, fields, human_pending=False):
     title = '<section id="priority"><h2>What to build next</h2>'
     lead = focus(root, data, fields)
+    if human_pending:
+        notice = '<p class="flag"><a href="multiplayer.html#checks">Play together</a> before confirming the core experience.</p>'
+        lead = notice if data and data.get("verdict") == "advance" and "override" not in data else lead + notice
     if data is None:
         return title + lead + "</section>"
     due = [task for _, _, task, status, _ in (*checks(root, data), *genre_priority.checks(data))

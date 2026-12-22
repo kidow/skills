@@ -11,6 +11,8 @@ import player_support
 import game_checks
 import discovery
 import genre_priority
+import multiplayer
+import multiplayer_page
 import discord_community
 import asset_library
 import design_system
@@ -258,6 +260,7 @@ def render(body, items, documents="", media="", support=("", ""), checks="", pri
             ("systems", "Systems"), ("content-review", "Game data"),
             ("playtest-insights", "Playtest Insights"), ("balance-lab", "Balance Lab"),
             ("principles", "Design principles"),
+            ("spatial-audio", "Spatial Audio"),
             ("publishing", "Publishing"), ("marketing", "Marketing"),
             ("operations", "Live operations"), ("candidate", "Release candidate"))
         if f'id="{anchor}"' in checks)
@@ -273,6 +276,15 @@ pre b{{color:#075b50}}a{{color:#075b50}}
 #priority{{margin:16px 0;border-left:4px solid #07614e}}#priority table{{width:100%;table-layout:fixed;border-collapse:collapse}}
 #priority th,#priority td{{padding:8px;text-align:left;border:1px solid #dae2e5}}#priority th{{background:#f3f5f7}}
 #title-screen .grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#spatial-audio{{margin:16px 0}}
+#spatial-audio table{{width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0}}
+#spatial-audio th,#spatial-audio td{{text-align:right;padding:6px;border-bottom:1px solid #dae2e5}}
+#spatial-audio th:first-child{{width:38%;text-align:left}}
+#spatial-audio caption{{text-align:left;font-weight:600}}
+#spatial-audio h3{{font-size:16px;margin:0}}
+#swap-audio{{font:inherit;background:#075b50;color:white;border:0;border-radius:5px;padding:8px 12px;cursor:pointer}}
+#spatial-audio .compare{{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){{#spatial-audio .compare{{grid-template-columns:minmax(0,1fr)}}}}
 @media(max-width:620px){{#title-screen .grid{{grid-template-columns:minmax(0,1fr)}}}}
 .compare>div{{min-width:0}}figure{{margin:8px 0;padding:10px;background:#eef2f4;border-radius:8px}}
 figure img,figure video{{display:block;width:100%;height:clamp(150px,26vw,340px);object-fit:contain;background:#dbe3e7}}
@@ -284,7 +296,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections">{'<a href="#priority">What to build next</a>' if priority else ''}<a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
-<a href="asset-library.html">Asset Library</a><a href="design-system.html">Design System</a><a href="design-system.html#showcase">Components</a>{support[0]}<a href="#library">Documents</a>
+<a href="asset-library.html">Asset Library</a><a href="design-system.html">Design System</a><a href="design-system.html#showcase">Components</a><a href="multiplayer.html">Multiplayer</a>{support[0]}<a href="#library">Documents</a>
 {'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}
 {development}{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
 {priority}
@@ -344,6 +356,7 @@ def generate(root, stale=False):
     support = player_support.panels(root, progress_fields(body))
     link, page = asset_library.render(root, items, stale, STYLE, preview)
     standards = design_system.inspect(root, stale)
+    shared = multiplayer.inspect(root)
     try:
         cards = showcase.inspect(root, standards, game_checks.quality_review.load(root),
                                  game_checks.records(root / "checklist.md"), game_checks.evaluate, stale)
@@ -355,16 +368,17 @@ def generate(root, stale=False):
         link += " · " + notice
     try:
         plan = discovery.load(root)
-        priority = discovery.panel(root, plan, progress_fields(body))
+        priority = discovery.panel(root, plan, progress_fields(body), shared.human_pending)
     except ValueError as exc:
         priority = f'<section id="priority"><h2>Check discovery.json</h2>{escape(str(exc))}</section>'
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
-                  support, game_checks.panel(root, stale, preview, discord_community.panel, items, standards, cards), priority)
+                  support, game_checks.panel(root, stale, preview, discord_community.panel, items, standards, cards, shared), priority)
     try:
         standards, cards = genre_priority.schedule(discovery.load(root), game_checks.quality_review.load(root), standards, cards)
     except ValueError:
         pass  # Keep raw evidence visible when planning records need repair.
     showcase_html = showcase.render(cards, launch_card)
+    publish(root / "multiplayer.html", multiplayer_page.render(shared, STYLE, game_checks.badge), multiplayer_page.MARKER)
     publish(root / "design-system.html", design_system.render(root, standards, STYLE, preview, showcase_html), design_system.MARKER)
     publish(root / "asset-library.html", page, asset_library.MARKER)
     if stale:

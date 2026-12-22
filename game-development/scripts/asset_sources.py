@@ -19,7 +19,18 @@ def valid_url(value):
         return False
 
 
+MODEL_FIELDS = {
+    "uid": "Model UID", "format": "Downloaded format", "acquisition": "Official channel",
+    "comparison": "Style and quality vs direct build", "effort": "Adaptation vs build cost",
+    "rights_review": "Model and component rights", "engine_review": "Runtime observations",
+}
+
+
 def provider(data):
+    url = data.get("url")
+    if ((valid_url(url) and urlsplit(url).hostname in ("sketchfab.com", "www.sketchfab.com"))
+            or str(data.get("provider", "")).strip().casefold() == "sketchfab"):
+        return "Sketchfab"
     if meaningful(data.get("provider")):
         return data["provider"].strip()
     if valid_url(data.get("url")) and urlsplit(data["url"]).hostname in ("opengameart.org", "www.opengameart.org"):
@@ -47,7 +58,10 @@ def shortlist(root):
 
 def snapshot(root, data):
     result = {"record": data, "files": {}}
-    for key in ("original", "notice", "credits"):
+    files = ("original", "notice", "credits")
+    if provider(data) == "Sketchfab":
+        files += ("engine_evidence",)
+    for key in files:
         name = data.get(key)
         if not isinstance(name, str):
             continue
@@ -59,6 +73,29 @@ def snapshot(root, data):
                     sha.update(part)
             result["files"][key] = sha.hexdigest()
     return result
+
+
+def model_checks(data):
+    uid = data.get("uid")
+    url = data.get("url")
+    if (not isinstance(uid, str) or not re.fullmatch("[0-9a-f]{32}", uid)
+            or not valid_url(url) or urlsplit(url).hostname not in ("sketchfab.com", "www.sketchfab.com")
+            or not re.fullmatch(r"/3d-models/(?:[^/]+-)?" + uid + "/?", urlsplit(url).path)):
+        yield "Sketchfab model page matching UID"
+    if data.get("acquisition") not in ("website", "api"):
+        yield "official Sketchfab download"
+    if data.get("rights_cleared") is not True:
+        yield "third-party rights clearance"
+    if data.get("engine_passed") is not True:
+        yield "engine acceptance"
+    for key in ("format", "comparison", "effort", "rights_review", "engine_review"):
+        if not meaningful(data.get(key)):
+            yield MODEL_FIELDS[key]
+    if data.get("acquisition") == "api" and str(data.get("format")).lower() not in ("glb", "gltf", "usdz"):
+        yield "API delivery format"
+    if data.get("license") != "CC0-1.0" and not re.fullmatch(
+            r"CC-BY(?:-SA|-ND)?-[1-4]\.0|CC-BY(?:-SA|-ND)?-2\.5", str(data.get("license"))):
+        yield "confirmed commercial CC license ID"
 
 
 def assess(root, entry, review, status):
@@ -74,6 +111,9 @@ def assess(root, entry, review, status):
     if data.get("commercial") is not True:
         missing.append("commercial use clearance")
     required = ["original", "notice"]
+    if provider(data) == "Sketchfab":
+        missing.extend(model_checks(data))
+        required.append("engine_evidence")
     if key == "provenance":
         if provider(data) == "Unknown":
             missing.append("provider")
@@ -127,6 +167,18 @@ def assess(root, entry, review, status):
 def panel(root, data, preview, candidate=False):
     url = data.get("url")
     parts = ['<div class="oga">']
+    if provider(data) == "Sketchfab":
+        parts.append("<h3>Sketchfab model</h3>")
+        for key, title in MODEL_FIELDS.items():
+            if meaningful(data.get(key)):
+                parts.append(f'<div><b>{title}</b> · {escape(data[key])}</div>')
+        if not candidate:
+            for key, title in (("rights_cleared", "Rights"), ("engine_passed", "Engine test")):
+                label = "Confirmed" if data.get(key) is True else "Review required"
+                parts.append(f'<div>{title} · {label}</div>')
+            proof = data.get("engine_evidence")
+            if isinstance(proof, str) and local_file(root, proof):
+                parts.append(f'<div>Engine evidence · {escape(proof)}</div>' + preview(root, proof))
     if valid_url(url):
         parts.append(f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(provider(data))} source ↗</a>')
     if not candidate:

@@ -4,6 +4,8 @@ Start with one promising direction. Compare two or three playable alternatives o
 
 ## Design a cheap, decisive experiment
 
+For [multiplayer](../multiplayer/testing.md), automate routine repetitions and play together with real people at least once before accepting the core experience. Keep an unavailable group session open and continue independent work. Record the result in [mp.human](../multiplayer/records.md).
+
 - Name a prediction and what would disprove it. Set a stopping point appropriate to the risk. A paper turn, a timing sandbox or a network spike can reduce uncertainty before implementation. These cannot replace direct play of the promised loop.
 - Follow the [first playable](prototyping.md). Keep only the feedback essential to the question. A rhythm game needs accurate sound and input. A tactics game can use tokens. A game about cooperation needs a real interaction between players.
 - Compare the same starting state, controls, goal and representative device. Vary a single rule when possible. For competing directions, state the different hypotheses and shared evaluation criterion. Avoid giving one option a presentation advantage.

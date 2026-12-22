@@ -12,6 +12,8 @@ Include [OpenGameArt](opengameart.md) when relevant. Keep original work and veri
 
 ## Shortlist
 
+For new 3D work compare [Sketchfab](sketchfab.md) against direct production. Store the model page and comparison in the same shortlist. Preserve the standard provenance fields on adoption.
+
 Keep only credible comparisons in docs/game/asset-candidates.json. Use an array, for example
 
     [

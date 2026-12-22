@@ -4,6 +4,7 @@ Use the existing [art workflow](../production/art-production.md) and [consistenc
 
 | Need | Route |
 |---|---|
+| Source or build a new 3D asset | Compare [Sketchfab candidates](../assets/sketchfab.md) with the applicable production route below |
 | New asset family or changed target | [Specification](specification.md) and [reference views](reference-to-3d.md) |
 | Buildings, mechanical shapes and repeatable props | [Sculta to Blender](procedural-modeling.md) and [environment kits](environments.md) |
 | Organic forms, faces and clothing | [Direct Blender modeling](characters.md) from approved designs |

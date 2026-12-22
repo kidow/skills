@@ -177,6 +177,14 @@ Group music, effects, animation and graphics by review family. Include approved 
 
 Media links are local and relative to the dashboard. Keep the project tree together. Run review-sync before regeneration, since status reflects the last recorded review. Missing or unsupported sources cannot establish visual or audio approval.
 
+## Spatial Audio
+
+Maintain [spatial-audio.json](../references/audio/spatial-audio-records.md). Refresh the dashboard and open Spatial Audio for the matched engine and Steam Audio captures, performance differences, owner choice and per-target checks. The panel uses local recordings only. The utility does not install a plugin, capture audio or measure game performance.
+
+## Multiplayer
+
+Select Multiplayer from the dashboard or open `docs/game/multiplayer.html`. Maintain [multiplayer.json and multiplayer-tests.json](../references/multiplayer/records.md). Refresh after each relevant test. The local page and generated mp.* checklist read those records directly. A dashboard refresh never launches clients, starts a service or contacts other players.
+
 ## Design System
 
 Record [genre and presentation priorities](../references/workflow/genre-priorities.md) in discovery.json. On refresh the priority panel compares applicable genres with the chosen experiment. Later checks stay outside the displayed denominator but remain required for release and Discord readiness.
@@ -186,6 +194,8 @@ Choose **Components** on the dashboard to open `design-system.html#showcase`. Ma
 Open `docs/game/design-system.html` from the project dashboard. New projects start with temporary [design records](../references/design-system/records.md). Add the same record to existing projects before release. Refresh the dashboard after sample, implementation or evidence changes. The page works offline and shares its audit with the release checklist.
 
 ## Asset Library
+
+Filter by Sketchfab to compare [model records](../references/assets/sketchfab.md) and inspect the local engine evidence. Refresh after changes to the original, derivative, evidence or rights. No network or account access occurs during refresh.
 
 Follow [asset sourcing and record formats](../references/assets/sourcing.md). Filter by Origin and Provider to compare candidates, adopted imports and other assets. Only adopted imports create provenance checks. Dashboard refresh updates the [local notices draft](../references/assets/distribution.md) while preserving manual edits. Remote previews are never fetched.
 

@@ -91,6 +91,51 @@ class Imports(unittest.TestCase):
     def state(self):
         return next(r[3] for r in game_checks.inventory(self.root) if r[0] == "Studio")
 
+    def test_sketchfab_import(self):
+        self.external()
+        uid = "a" * 32
+        self.data.update(provider="Sketchfab", url="https://sketchfab.com/3d-models/prop-" + uid,
+                         uid=uid, acquisition="website", format="GLB", rights_cleared=True,
+                         rights_review="Original materials and mesh", engine_passed=True,
+                         engine_review="LOD and collision passed", comparison="Matches <village>",
+                         effort="Two hours vs six", engine_evidence="run.png")
+        self.entry["category"] = "3D Models"
+        def state():
+            return next(r[3] for r in game_checks.inventory(self.root) if r[0] == "Sketchfab")
+        self.approve()
+        self.assertEqual(state(), "Missing")
+        Path("run.png").write_bytes(b"fixture")
+        self.approve()
+        self.assertEqual(state(), "Verified")
+        (self.root / "progress.md").write_text("# Project")
+        dashboard.generate(self.root)
+        html = (self.root / "asset-library.html").read_text()
+        for phrase in (uid, "Matches &lt;village&gt;", "Engine evidence", "Two hours vs six"):
+            self.assertIn(phrase, html)
+        Path("run.png").write_bytes(b"replacement")
+        self.assertEqual(state(), "Needs verification")
+        for key, value in (("uid", "b" * 32), ("url", "https://example.com/3d-models/" + uid),
+                           ("rights_cleared", False), ("engine_passed", False),
+                           ("license", "CC-BY-NC-4.0"), ("acquisition", "viewer")):
+            with self.subTest(key=key):
+                old = self.data[key]
+                self.data[key] = value
+                self.approve()
+                self.assertEqual(state(), "Missing")
+                self.data[key] = old
+
+    def test_sketchfab_candidate_only(self):
+        uid = "c" * 32
+        row = dict(name="Inn", reason="Compare roof", uid=uid,
+                   url="https://sketchfab.com/3d-models/inn-" + uid)
+        (self.root / "asset-candidates.json").write_text(json.dumps([row]))
+        (self.root / "progress.md").write_text("# Project")
+        dashboard.generate(self.root)
+        html = (self.root / "asset-library.html").read_text()
+        self.assertIn('data-provider="Sketchfab"', html)
+        self.assertFalse(any(r[0] == "Sketchfab" for r in game_checks.inventory(self.root)))
+        self.assertFalse((self.root / "THIRD_PARTY_NOTICES.draft.md").exists())
+
     def test_private_and_modified(self):
         self.external()
         self.assertEqual(self.state(), "Verified")

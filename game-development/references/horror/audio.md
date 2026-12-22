@@ -1,5 +1,7 @@
 # Horror sound and music
 
+When a threat depends on acoustic direction or separation, compare [spatial rendering](../audio/steam-audio.md) through a moving door, around a corner and across floors. Preserve uncertainty without concealing the only actionable warning.
+
 Build a cue sheet with event ID, source, listener, spatial behavior, priority, alternatives, repeat rule, mix state and quiet-mode behavior. Coordinate production with [sound creation](../audio/sound-generation.md). Document ownership and licensing for each recording.
 
 | Layer | Purpose | Implementation check |

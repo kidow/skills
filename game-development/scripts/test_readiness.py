@@ -267,6 +267,17 @@ class ReleaseTests(Project):
         verified_system(self.root)
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
+        self.write("multiplayer", dict(play="local", players=[2, 2], modes=["local-multiplayer"],
+                                      voice="off", steam=False, spectators=False,
+                                      rules="Shared targets", flow="One round and replay",
+                                      communication="Point to a target"))
+        self.assertIn("mp.human", run().stderr)
+        self.write("multiplayer", dict(play="solo", reason="Single player target practice"))
+        self.assertEqual(run().returncode, 0)
+        self.write("spatial-audio", dict(mode="pending"))
+        self.assertIn("spatial.scope", run().stderr)
+        self.write("spatial-audio", dict(mode="excluded", reason="Only menu cues and score confirmations"))
+        self.assertEqual(run().returncode, 0)
         self.progress.write_text("- Genre: action\n- Version: v3")
         self.assertNotEqual(run().returncode, 0)
         self.progress.write_text("- Genre: action\n- Version: v2")

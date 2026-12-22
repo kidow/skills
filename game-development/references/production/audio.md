@@ -2,6 +2,8 @@
 
 ## Plan the cues
 
+Identify cues whose direction, distance, obstruction or room response changes play. Run the [spatial audio comparison](../audio/steam-audio.md) independently of storefront, music and voice casting.
+
 Start from a playable sequence. List the sounds that explain a decision, confirm an action or establish a place. Leave room for silence. For each cue record its ID, trigger, start and stop conditions, intended feeling, duration, loop policy, priority, voice limit, source, license evidence, runtime path and review status. Reuse the project's existing audio tools and assets when suitable.
 
 ## Choose the musical direction

@@ -1,5 +1,7 @@
 # Cooperative horror
 
+Combine [cooperative play](../../multiplayer/modes/cooperative.md) with [extraction](../../multiplayer/modes/extraction.md) when returning with loot matters. For distance-limited speech test [voice channels](../../multiplayer/voice-chat.md) across room, radio, death and rejoin boundaries.
+
 Create complementary knowledge and a reason to communicate. Keep play possible for groups using text or pings.
 
 ## First playable experiment

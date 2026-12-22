@@ -40,6 +40,8 @@ Only when a cue requires exact pitch or timing may a deliberately synthesized fi
 
 ## Verify and hand off
 
+When spatial cues influence a decision, use the [engine versus Steam Audio comparison](steam-audio.md) on the same in-game route. Keep source approval separate from runtime rendering.
+
 Publish the master, named variants, isolated layers and trigger notes in [Asset Library](../../scripts/usage.md#sound-effect-comparisons). Include a gameplay recording when timing matters. Add planned entries only at the owner's explicit request.
 
 For the shared art and sound audit, listen alone and in the busiest relevant mix. Exercise rapid repetition, interruption, surface changes, camera motion, muted play and scene reloads as applicable. Check clipping, masking, fatigue, loop seams and redundant cues. Compare with approved references on headphones and small speakers when available. Record observed results and proof. If listening or device playback was unavailable, leave that check unverified. Reopen affected checks after source, trigger, mix or reference changes.
