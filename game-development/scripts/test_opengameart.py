@@ -136,6 +136,51 @@ class Imports(unittest.TestCase):
         self.assertFalse(any(r[0] == "Sketchfab" for r in game_checks.inventory(self.root)))
         self.assertFalse((self.root / "THIRD_PARTY_NOTICES.draft.md").exists())
 
+    def test_market_shortlist(self):
+        row = dict(name="Tiles", reason="Compare ground", tier="free", contents="Tiles <16>",
+                   url="https://www.gamedevmarket.net/asset/tiles", original="old.png")
+        (self.root / "asset-candidates.json").write_text(json.dumps([row]))
+        (self.root / "progress.md").write_text("# Project")
+        dashboard.generate(self.root)
+        html = (self.root / "asset-library.html").read_text()
+        for label in ('data-provider="GameDev Market"', 'Tiles &lt;16&gt;', 'approval before download'):
+            self.assertIn(label, html)
+        self.assertNotIn("old.png", html)
+        self.assertFalse(any(r[0] == "GameDev Market" for r in game_checks.inventory(self.root)))
+        self.assertFalse((self.root / "THIRD_PARTY_NOTICES.draft.md").exists())
+
+    def test_market_import(self):
+        self.external()
+        Path("build.txt").write_text("Checked web release")
+        self.data.update(url="https://gamedevmarket.net/asset/ui-pack", tier="free",
+                         license="GameDev Market Pro Licence", obligations="Embedded use only",
+                         alternative="No fitting CC0 pack", approval="Decision 4",
+                         restore="Licensed account", private_check="Checked index and restore",
+                         role="supporting", format="PNG", contents="Nine buttons", gaps="Missing hover",
+                         effort="One hour vs three", rights_review="Embedded UI, no marks",
+                         rights_cleared=True, export_passed=True, export_review="Reviewed packaged UI",
+                         export_evidence="build.txt", redistribution=False, public_repository=False)
+
+        def status():
+            return next(r[3] for r in game_checks.inventory(self.root) if r[0] == "GameDev Market")
+
+        self.approve()
+        self.assertEqual(status(), "Verified")
+        Path("build.txt").write_text("Changed build")
+        self.assertEqual(status(), "Needs verification")
+        for key, value in dict(license="CC0-1.0", approval="", redistribution=True,
+                               public_repository=True, role="signature", tier="paid",
+                               export_passed=False, export_evidence="missing.txt").items():
+            old = self.data[key]
+            self.data[key] = value
+            self.approve()
+            self.assertEqual(status(), "Missing", key)
+            self.data[key] = old
+        self.data.update(role="signature", identity_approval="Exception 8", tier="paid",
+                         purchase_approval="Budget 2")
+        self.approve()
+        self.assertEqual(status(), "Verified")
+
     def test_private_and_modified(self):
         self.external()
         self.assertEqual(self.state(), "Verified")

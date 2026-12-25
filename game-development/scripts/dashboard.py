@@ -8,6 +8,7 @@ from urllib.parse import quote, urlsplit
 import os
 from tempfile import NamedTemporaryFile
 import player_support
+import highlights
 import game_checks
 import discovery
 import genre_priority
@@ -296,7 +297,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections">{'<a href="#priority">What to build next</a>' if priority else ''}<a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
-<a href="asset-library.html">Asset Library</a><a href="design-system.html">Design System</a><a href="design-system.html#showcase">Components</a><a href="multiplayer.html">Multiplayer</a>{support[0]}<a href="#library">Documents</a>
+<a href="asset-library.html">Asset Library</a><a href="highlights.html">Highlights</a><a href="design-system.html">Design System</a><a href="design-system.html#showcase">Components</a><a href="multiplayer.html">Multiplayer</a>{support[0]}<a href="#library">Documents</a>
 {'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}
 {development}{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
 {priority}
@@ -381,6 +382,7 @@ def generate(root, stale=False):
     publish(root / "multiplayer.html", multiplayer_page.render(shared, STYLE, game_checks.badge), multiplayer_page.MARKER)
     publish(root / "design-system.html", design_system.render(root, standards, STYLE, preview, showcase_html), design_system.MARKER)
     publish(root / "asset-library.html", page, asset_library.MARKER)
+    publish(root / "highlights.html", highlights.render(root, stale, STYLE, game_checks.badge, preview), highlights.MARKER)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)
     publish(target, html, MARKER)

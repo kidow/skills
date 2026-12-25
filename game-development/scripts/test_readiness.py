@@ -265,6 +265,8 @@ class ReleaseTests(Project):
                                   cwd=self.project, capture_output=True, text=True, timeout=15)
         from test_design_system import verified_system
         verified_system(self.root)
+        from test_highlights import selection
+        self.write("highlights", selection())
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
         self.write("multiplayer", dict(play="local", players=[2, 2], modes=["local-multiplayer"],

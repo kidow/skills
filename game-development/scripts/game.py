@@ -63,6 +63,7 @@ def init(write):
         records["showcase.json"] = '{"mode":"pending","components":[]}\n'
         records["multiplayer.json"] = '{"play":"pending"}\n'
         records["spatial-audio.json"] = '{"mode":"pending"}\n'
+        records["highlights.json"] = '{"candidates":[],"decision":"","cuts":[]}\n'
     for name, body in records.items():
         path = ROOT / name
         if path.exists() or path.is_symlink():

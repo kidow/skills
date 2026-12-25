@@ -28,8 +28,46 @@ MODEL_FIELDS = {
 }
 
 
+MARKET_FIELDS = {
+    "tier": "Edition", "format": "File formats", "contents": "Included assets and animations",
+    "gaps": "Edition limits", "effort": "Adaptation vs direct creation",
+    "role": "Design role", "identity_approval": "Representative design exception",
+    "purchase_approval": "Spending approval", "rights_review": "Rights and intended use",
+    "export_review": "Distribution test",
+}
+
+
+def market_url(url):
+    return valid_url(url) and urlsplit(url).hostname in ("gamedevmarket.net", "www.gamedevmarket.net")
+
+
+def market_checks(data):
+    url = data.get("url")
+    if not market_url(url) or not re.fullmatch(r"/asset/[^/]+/?", urlsplit(url).path):
+        yield "GameDev Market product page"
+    if data.get("license") != "GameDev Market Pro Licence":
+        yield "verify the standard GameDev Market Pro Licence"
+    if data.get("redistribution") is not False or data.get("public_repository") is not False:
+        yield "keep originals and derivatives private"
+    if data.get("tier") not in ("free", "paid"):
+        yield "free or paid edition"
+    elif data["tier"] == "paid" and not meaningful(data.get("purchase_approval")):
+        yield "spending approval"
+    if data.get("role") not in ("supporting", "signature"):
+        yield "supporting or signature role (no logo or trademark)"
+    elif data["role"] == "signature" and not meaningful(data.get("identity_approval")):
+        yield "representative design exception"
+    for key in ("format", "contents", "gaps", "effort", "rights_review", "export_review"):
+        if not meaningful(data.get(key)):
+            yield MARKET_FIELDS[key]
+    if data.get("rights_cleared") is not True or data.get("export_passed") is not True:
+        yield "confirm permitted use and packaged build checks"
+
+
 def provider(data):
     url = data.get("url")
+    if market_url(url) or str(data.get("provider", "")).strip().casefold() in ("gamedev market", "gamedevmarket"):
+        return "GameDev Market"
     if ((valid_url(url) and urlsplit(url).hostname in ("sketchfab.com", "www.sketchfab.com"))
             or str(data.get("provider", "")).strip().casefold() == "sketchfab"):
         return "Sketchfab"
@@ -61,6 +99,8 @@ def shortlist(root):
 def snapshot(root, data):
     result = {"record": data, "files": {}}
     files = ("original", "notice", "credits")
+    if provider(data) == "GameDev Market":
+        files += ("export_evidence",)
     if provider(data) == "Sketchfab":
         files += ("engine_evidence",)
     paths = {key: data.get(key) for key in files}
@@ -116,6 +156,9 @@ def assess(root, entry, review, status):
     if data.get("commercial") is not True:
         missing.append("commercial use clearance")
     required = ["original", "notice"]
+    if provider(data) == "GameDev Market":
+        missing.extend(market_checks(data))
+        required.append("export_evidence")
     if godot_assets.applies(data):
         missing.extend(godot_assets.checks(root, data, current["files"]))
     if provider(data) == "Sketchfab":
@@ -174,6 +217,21 @@ def assess(root, entry, review, status):
 def panel(root, data, preview, candidate=False):
     url = data.get("url")
     parts = ['<div class="oga">']
+    market = provider(data) == "GameDev Market"
+    if market:
+        parts.append("<h3>GameDev Market</h3>")
+        for key, title in MARKET_FIELDS.items():
+            if meaningful(data.get(key)):
+                parts.append(f'<div><b>{title}</b> · {escape(data[key])}</div>')
+        if candidate:
+            parts.append("<p>Public listing only · Owner approval before download</p>")
+        else:
+            for key, title in (("rights_cleared", "Rights"), ("export_passed", "Packaged build")):
+                label = "Confirmed" if data.get(key) is True else "Review required"
+                parts.append(f'<div>{title} · {label}</div>')
+            proof = data.get("export_evidence")
+            if isinstance(proof, str) and local_file(root, proof):
+                parts.append(f'<div>Export evidence · {escape(proof)}</div>')
     parts.append(godot_assets.panel(root, data, preview, candidate))
     if provider(data) == "Sketchfab":
         parts.append("<h3>Sketchfab model</h3>")
@@ -189,7 +247,7 @@ def panel(root, data, preview, candidate=False):
                 parts.append(f'<div>Engine evidence · {escape(proof)}</div>' + preview(root, proof))
     if valid_url(url):
         parts.append(f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(provider(data))} source ↗</a>')
-    if not candidate:
+    if not candidate or market:
         label = {True: "Cleared", False: "Blocked"}.get(data.get("commercial")) if type(data.get("commercial")) is bool else "Unconfirmed"
         parts.append(f'<p>Commercial use · {label}</p>')
     for key in ("modification", "modified", "redistribution", "public_repository", "attribution"):
@@ -200,7 +258,7 @@ def panel(root, data, preview, candidate=False):
                 "alternative", "private_check", "restore", "credit_check"):
         if isinstance(data.get(key), str):
             parts.append(f'<div><b>{key.replace("_", " ").title()}</b> · {escape(data[key])}</div>')
-    for key in ("original", "notice", "credits"):
+    for key in (() if market else ("original", "notice", "credits")):
         name = data.get(key)
         if isinstance(name, str) and local_file(root, name):
             parts.append(f'<div>{key.title()} · {escape(name)}</div>')

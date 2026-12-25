@@ -82,6 +82,9 @@ def load(root, items=None, stale=False):
             status, reason = asset_sources.assess(root, entry, row, status)
             entry = dict(entry, origin_reason=reason, origin=asset_sources.provider(entry[field]))
         if audio_cues.record(entry) is not None:
+            if "pixel_ab" in entry.get("sfx", {}):
+                hashes = audio_cues.audition_hashes(entry["sfx"], lambda name: local(root, name))
+                entry = dict(entry, audition_hashes=hashes)
             status, note = audio_cues.assess(entry, row, status)
             entry = dict(entry, audio_note=note)
         yield entry, row, status
@@ -147,6 +150,8 @@ def sound_panel(root, cue, preview):
         if not isinstance(tracks, dict):
             raise ValueError(f"Expected named SFX {key}")
         if tracks:
+            if key == "variants" and "pixel_ab" in cue:
+                title = "Compare Earshot and Jsfxr"
             parts.append(f"<details><summary>{title} ({len(tracks)})</summary>")
             for label, path in tracks.items():
                 if not label.strip():

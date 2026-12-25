@@ -21,14 +21,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 29)
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 31)
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn("Missing 73", html)
+        self.assertIn("Missing 75", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -51,7 +51,7 @@ class ChecklistTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checks.require(self.root)
         self.extra.write_text(records + "- story | N/A | Abstract target practice")
-        with self.assertRaisesRegex(ValueError, "12 unresolved"):
+        with self.assertRaisesRegex(ValueError, "14 unresolved"):
             checks.require(self.root)
         for name in ("a.png", "b.png"):
             (self.base / name).write_bytes(b"fixture")
@@ -71,9 +71,11 @@ class ChecklistTests(unittest.TestCase):
         self.extra.write_text(records + "- story | N/A | Abstract target practice\n" + test_quality_review.answers())
         from test_design_system import verified_system
         verified_system(self.root)
+        from test_highlights import selection
+        (self.root / "highlights.json").write_text(json.dumps(selection()))
         checks.require(self.root)
         html = checks.panel(self.root)
-        self.assertIn("56 / 56", html)
+        self.assertIn("57 / 57", html)
         self.assertEqual(html.count("Abstract target practice"), 6)
 
     def test_scoped_recheck(self):

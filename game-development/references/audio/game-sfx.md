@@ -23,9 +23,15 @@ Default to [Earshot](https://github.com/Leonxlnx/earshot) for game effects, Fole
 
 If Earshot cannot run after setup or recovery, use Web Audio API placeholders only. Route a short oscillator or filtered noise burst through a gain envelope, ramp down to zero and stop the source. Start browser playback after user interaction. For native games export a temporary WAV via OfflineAudioContext or keep a separate browser mock. Label the cue temporary in the inventory, keep its review pending and replace it with an Earshot take before release. For a catalogue gap, show the closest result and explain the gap before switching tools.
 
-Only when a cue requires exact pitch or timing may a deliberately synthesized final take replace Earshot. For example, schedule a fixed interval for a reward sequence, render at the target sample rate and verify onset and tuning after import. Document the constraint and review the result against the same standards. Tool unavailability alone never qualifies.
+For pixel art games, run the [Earshot Chip and Jsfxr listening comparison](jsfxr.md) before committing to a sound family. Use Jsfxr for the families the owner selects. Keep Earshot elsewhere.
+
+Outside that choice, use direct synthesis for final takes only when exact pitch or timing requires it. For example, schedule a fixed interval for a reward sequence, render at the target sample rate and verify onset and tuning after import. Document the constraint and review the result against the same standards. Tool unavailability alone never qualifies.
 
 ## Build the event
+
+Deliver a pre-rendered WAV master by default for both Earshot and Jsfxr. Preserve the recipe separately and let the engine handle target compression. Try a few WAV variants and engine pitch, gain or playback-rate controls first. Rising coin pitches alone rarely warrant a synthesizer.
+
+Only [propose runtime synthesis](jsfxr.md#choose-playback) separately when a concrete gameplay benefit survives that comparison. Keep WAV playback until the owner agrees. An approved sound does not authorize adding a runtime dependency.
 
 - **Layers.** Separate anticipation, contact, body and decay where useful. For a sword, bind the swish to the swing and metal impact to confirmed contact. A miss must not trigger impact. Align transients and check phase in mono. Bake fixed layers together. Keep conditional parts separate.
 - **Variation.** For frequent events compare several matched takes, avoid immediate repeats where possible and limit pitch and gain variation to preserve identity. Use deterministic selection during repro tests. Keep recognition-critical warnings stable.

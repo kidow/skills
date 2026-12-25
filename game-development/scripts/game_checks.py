@@ -3,6 +3,7 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 import asset_library
+import highlights
 import audio_cues
 import godot_assets
 import godot_demos
@@ -95,6 +96,8 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
     yield from quality_review.rows(root, quality, extra, evaluate)
     review = review or readiness.inspect(root)
     yield from readiness.rows(root, review, quality, extra, evaluate)
+    for row in highlights.inspect(root, stale, review.scope, quality)[0]:
+        yield "Highlights", *row
     yield from principles.checks(root, principles.load(root) if experiments is None else experiments, evaluate)
     plan = discovery.load(root)
     shared = shared or multiplayer.inspect(root)
@@ -130,11 +133,16 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
         for entry, _, status in asset_library.load(root, stale=stale):
             sound = audio_cues.labels(entry)
             if sound:
-                audio_note = " · ".join(filter(None, (sound["tool"], entry["audio_note"])))
+                cue = entry.get("sfx", {})
+                comparison = "Earshot / Jsfxr audition" if "pixel_ab" in cue else ""
+                audio_note = " · ".join(filter(None, (comparison, sound["tool"], sound["delivery"],
+                                                     entry["audio_note"])))
             if asset_sources.field(entry):
                 task = entry["name"]
                 if entry["origin"] == "Sketchfab":
                     task += " · Check model UID, usage rights and in-engine result"
+                if entry["origin"] == "GameDev Market":
+                    task += " · Check edition, approval, private files and packaged build"
                 note = entry["origin_reason"]
                 kind = godot_assets.label(entry[asset_sources.field(entry)])
                 if kind:

@@ -223,6 +223,8 @@ For Godot projects use the [Godot import records](#godot-imports). The Godot typ
 
 Filter by Sketchfab to compare [model records](../references/assets/sketchfab.md) and inspect the local engine evidence. Refresh after changes to the original, derivative, evidence or rights. No network or account access occurs during refresh.
 
+Filter by GameDev Market for [public comparisons and licensed imports](../references/assets/gamedev-market.md). Keep shortlist records metadata-only. Only approved imports enter the checklist. Preserve the private original, licence record and export evidence outside public files. Regenerate locally after a change. Never publish the generated library with restricted previews.
+
 Follow [asset sourcing and record formats](../references/assets/sourcing.md). Filter by Origin and Provider to compare candidates, adopted imports and other assets. Only adopted imports create provenance checks. Dashboard refresh updates the [local notices draft](../references/assets/distribution.md) while preserving manual edits. Remote previews are never fetched.
 
 Open Asset Library in the dashboard gallery or open docs/game/asset-library.html directly. The dashboard command rebuilds both pages. Keep the generated page, like the dashboard, out of review source folders and shipping builds. It embeds geometry and internal notes. Keep media at their project-relative paths. No server, CDN or package install is required.
@@ -251,6 +253,36 @@ Example with an existing monster, one explicitly requested effect and an existin
 - Use actual game timings and names. Clips use zero-based row-major frames on a uniform, unpadded image grid. The viewer supports motion selection, looping, speed and single-frame steps. For packed atlases, variable durations, particles and skeletal animation provide rendered proof instead. Related audio plays independently. Use a recorded clip to judge synchronization.
 - Use an OBJ source or a separate static OBJ preview (up to 1 MB, 8,000 vertices and 5,000 faces). Rotation, zoom and wireframe show approximate geometry only. Include a rendered turntable for lighting, materials, rigging and motion. Review the original in-engine. Add related media to the review record as proof when used for verification.
 - After updates open the local page, check search, category and status filters, confirm missing counts against designated targets, inspect representative previews and confirm the dashboard link back. A stale review cannot show green in the library. Resolve review-sync errors before sign-off.
+
+### Highlights
+
+Dashboard refresh generates highlights.html from docs/game/highlights.json. Add the record manually for an existing project. Every game needs a reviewed candidate and decision for `highlights.selection`. Keep the candidate even if rejected and explain why. No footage is required for a private project. Public status comes from delivery.json. An unknown scope leaves `highlights.intro` open. See [moment selection](../references/marketing/viral-moments.md).
+
+    {
+      "candidates": [{
+        "id": "rescue", "system": "Shared tether",
+        "scenario": "A missed jump pulls the rescuer over the edge.",
+        "reproduce": "Bridge save, two local seats. Jump late and reel in at the ledge.",
+        "reason": "Both players can see who caused the reversal.",
+        "source": "Local playtest, bridge checkpoint",
+        "shot_review": "Keep both silhouettes visible against the sky."
+      }],
+      "decision": "Choose rescue over a solo jump because it shows shared risk.",
+      "cuts": [{
+        "primary": true, "scene": "rescue", "channel": "Shorts", "format": "9:16",
+        "duration": "12s to show both attempts", "build": "0.4", "capture": "scripted",
+        "storyboard": "0–3s tether, 3–8s miss, 8–12s reversal and title",
+        "claim": "One rope connects both players.", "video": "promo/rescue.mp4",
+        "rights": "Original visuals and cleared effects, no voice chat.",
+        "review": "At 8s both falls read on phone, muted and with effects."
+      }]
+    }
+
+Use nonempty text fields and unique scene IDs. Begin with an empty cuts array. Public games need exactly one primary cut linked to a candidate. Use live or scripted per [capture definitions](../references/marketing/capture-provenance.md). Record the actual source build and a local project-relative MP4, WebM or MOV. Optionally include thumbnail, publication status and aggregate metrics. Never store credentials. Additional cuts have separate review states and cannot replace the primary by accident.
+
+Review the encoded video, rights and claim. After explicit owner approval only, record the decision reference in `approval` and copy the page's review token into `approved_token`. The token binds the file, claim, channel, scene ID, build and capture type. It cannot verify who approved, decode a movie or prove rights. Never auto-approve. Approval is separate from publishing.
+
+Match progress.md Version and quality.json current.build. When they advance, replay the scenario and check the mechanics, UI, sound and promise against the current build. If unchanged, record `compared_build`, `comparison` with specific evidence, `unchanged` true and `compared_token` matching the reviewed cut. Keep the original build. If changed, mark unchanged false and reshoot or revise, then obtain new approval. Use [performance notes](../references/marketing/video-performance.md) only when available. Dashboard refresh never records or uploads.
 
 ### Official Godot demos
 
@@ -348,6 +380,10 @@ For a wordless cue, use the same speaker name as any related dialogue or name th
 Within one card starting a track pauses the previous audio. Listen to isolated layers for defects and use the rendered mix to judge synchronization. Omit unused groups. Include all shipped variants in review sources and supporting stems in proof where applicable.
 
 ### Game audio checklist
+
+Default to WAV masters. For Jsfxr, `sfx.jsfxr.mode` defaults to `wav`. Use `runtime` only after [separate approval](../references/audio/jsfxr.md#choose-playback). The library then labels the source as a WAV preview. Its checklist requires the benefit, runtime approval, mapping and playback evidence in addition to the listening decision.
+
+For [pixel art listening decisions](../references/audio/jsfxr.md), use one Audio row per representative trigger. Put both local WAV paths under `sfx.variants` with the exact keys `Earshot` and `Jsfxr`. Start with `sfx.pixel_ab: {}`. After listening, record `choice` and `approval` inside that object and set `tool` to the actual master generator. Keep the audition files outside shipped and reviewed source globs. The Game audio check stays open for missing pairs, pending choices or mismatched masters. The library displays the decision and both players. Jsfxr masters also need a reason and a reproducible `sfx.jsfxr` record. Changes to the decision or recipe reopen the cue.
 
 - Use one of sfx or voice per source. Set tool to the actual source, normally Earshot for effect or reaction and Mirli for dialogue. Store revision, seed and reproducible settings in production records. Add a reason for alternatives, including licensed or recorded sources. An explanation never substitutes for required permission. Retain external provenance and rights checks.
 - The library can filter by type, tool and speaker across both categories. Existing sfx records without kind mean effect. Missing tool names appear as Unrecorded. Recover the original source before verification. Never infer the generator from a filename. Plain Audio entries such as music keep their existing workflow.

@@ -2,6 +2,8 @@
 
 For a public game pair the listing with an [audience and acquisition plan](../delivery/acquisition.md). Use its demo and outreach steps only when appropriate.
 
+Review [gameplay moments](viral-moments.md) in every project. For public release produce one owner-approved primary introduction using [capture provenance](capture-provenance.md). Propose the scene, duration and framing based on the audience and platform. Add alternative cuts only for a specific need. Compare each new build against the clip and record the result in [Highlights](../../scripts/usage.md#highlights). Retain approval only for unchanged footage and claims that still represent the game.
+
 ## Choose a title and logo
 
 When the title is undecided, use the agreed premise, player experience and audience to propose ten distinct names. For each, explain the connection to the game and assess pronunciation, recall, searchability and potential confusion in intended markets. Compare exact and similar names on relevant storefronts and the web. Record dated links, scope and unresolved checks. A search cannot establish trademark clearance. Do not claim availability from missing results.

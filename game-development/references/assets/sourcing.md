@@ -12,6 +12,8 @@ Include [OpenGameArt](opengameart.md) when relevant. Keep original work and veri
 
 ## Shortlist
 
+For missing 2D, 3D, UI or audio assets, compare relevant [GameDev Market free listings](gamedev-market.md) alongside other sources. Prioritize approved reuse, original work and verified CC0. Record the public search, exact free-tier coverage and gaps in the existing sourcing review even when no pack fits. Seek approval before downloading a specific pack through an existing account. A paid upgrade requires its own spending decision.
+
 For Godot, compare the [engine catalog](catalogs/godot.md) with the category sources above. Follow [Godot import review](../engines/godot-imports.md) for assets, runnable code and game systems. The documented low-risk code exception below applies only to qualifying Godot imports.
 
 For new 3D work compare [Sketchfab](sketchfab.md) against direct production. Store the model page and comparison in the same shortlist. Preserve the standard provenance fields on adoption.

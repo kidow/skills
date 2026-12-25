@@ -181,6 +181,72 @@ class AssetTests(unittest.TestCase):
         Path("gasp.wav").unlink()
         self.assertEqual(results()["gasp.wav"], "Missing")
 
+    def test_pixel_audition_and_master(self):
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(self.project)
+        for name in ("master.wav", "a.wav", "b.wav"):
+            Path(name).write_bytes(name.encode())
+        pair = {"Earshot": "a.wav", "Jsfxr": "b.wav"}
+        decision = {}
+        cue = dict(trigger="Jump", tool="Earshot", variants=pair, pixel_ab=decision)
+        entry = dict(category="Audio", name="Jump", source="master.wav", sfx=cue)
+        Path("rules.md").write_text("Jump direction")
+        groups = {"Audio": dict(sources=["master.wav"], references=["rules.md"])}
+
+        def check(refresh=True):
+            (self.root / "asset-library.json").write_text(json.dumps([entry]))
+            if refresh:
+                snap = game.review_snapshot(groups)["master.wav"]
+                items = {"master.wav": dict(snapshot=snap, status="Verified")}
+                (self.root / "review.json").write_text(json.dumps(dict(items=items)))
+            rows = [r for r in game_checks.inventory(self.root) if r[0] == "Game audio"]
+            self.assertEqual(len(rows), 1)
+            return rows[0][3]
+
+        self.assertEqual(check(), "Needs verification")
+        decision.update(choice="Earshot", approval="Owner chose A")
+        self.assertEqual(check(), "Verified")
+        decision.update(choice="Jsfxr", approval="Owner chose B <jump>")
+        self.assertEqual(check(), "Needs verification")
+        cue.update(tool="jsfxr", reason="Shorter pitch sweep")
+        self.assertEqual(check(), "Needs verification")
+        params = dict(wave_type=1, p_base_freq=.5, p_env_attack=0, p_env_sustain=.1, p_env_decay=.2)
+        cue["jsfxr"] = dict(version="1.4.1", preset="jump", mode="wav", params=params)
+        self.assertEqual(check(), "Verified")
+        dashboard.generate(self.root)
+        html = (self.root / "asset-library.html").read_text()
+        for label in ('data-tool="Jsfxr"', "Compare Earshot and Jsfxr", "p_base_freq",
+                      "a.wav", "b.wav", "Owner chose B &lt;jump&gt;"):
+            self.assertIn(label, html)
+        self.assertIn("WAV master", html)
+        recipe = cue["jsfxr"]
+        del recipe["mode"]
+        self.assertEqual(check(), "Verified")
+        recipe["mode"] = "auto"
+        self.assertEqual(check(), "Needs verification")
+        recipe["mode"] = "runtime"
+        for field, value in (("benefit", "Continuous timbre changes"),
+                             ("mapping", "Charge 0 to 1 controls duty cycle"),
+                             ("playback", "Checked rapid charge releases on device"),
+                             ("runtime_approval", "Owner approved live charge synthesis")):
+            self.assertEqual(check(), "Needs verification")
+            recipe[field] = value
+        self.assertEqual(check(), "Verified")
+        dashboard.generate(self.root)
+        self.assertIn("Runtime synthesis · WAV preview", (self.root / "asset-library.html").read_text())
+        recipe["mapping"] = "Charge controls decay"
+        self.assertEqual(check(False), "Needs verification")
+        self.assertEqual(check(), "Verified")
+        params["p_base_freq"] = .6
+        self.assertEqual(check(False), "Needs verification")
+        self.assertEqual(check(), "Verified")
+        Path("b.wav").write_bytes(b"replacement")
+        self.assertEqual(check(False), "Needs verification")
+        Path("b.wav").write_bytes(b"a.wav")
+        self.assertEqual(check(), "Needs verification")
+        Path("b.wav").unlink()
+        self.assertEqual(check(), "Needs verification")
+
     def test_audio_production_issues_survive_verified_rows(self):
         source = "sound.wav"
         (self.project / source).write_bytes(b"fixture")

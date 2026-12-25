@@ -1,5 +1,7 @@
 # Pixel art production
 
+For sound effects, include a [paired Earshot and Jsfxr audition](../audio/jsfxr.md) in the initial review. Keep the visual and sound decisions independent.
+
 Enter here for pixel-based characters, tiles, backgrounds, animation or effects. For a narrow edit use the matching task below and its adjacent checks. Keep the current project's conventions. Do not install a tool or load every guide just because it is listed.
 
 ## Direction and approval
