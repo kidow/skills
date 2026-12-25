@@ -1,6 +1,6 @@
 # Title sound and handoff
 
-Use the approved [music direction](../../production/audio.md) and [Mirli effects](../../audio/game-sfx.md). Describe a short sonic promise for each concept. A separate title design vote does not reopen an approved soundtrack.
+Use the approved [music direction](../../production/audio.md) and [Earshot effects](../../audio/game-sfx.md). Route spoken introductions to [Mirli](../../audio/character-voices.md). Describe a short sonic promise for each concept. A separate title design vote does not reopen an approved soundtrack.
 
 Map logo sting, ambience, theme intro and loop, focus, confirm, cancel, error and start cues to exact events. Record which buses own them. Apply saved mute and levels before any sting. Keep narration intelligible and provide silent equivalents. Do not play spurious hover sounds when focus restores.
 

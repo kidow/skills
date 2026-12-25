@@ -7,7 +7,7 @@ Record each adopted file in docs/game/asset-library.json. Use the [sourcing exam
 - Record commercial clearance for the actual game and targets. Confirm embed or synchronization rights including browser delivery. Do not adopt if clearance is unknown.
 - Set modification to whether changes are allowed, and modified to whether this copy was changed. If modification is prohibited, use only an authorized unaltered version. Check format conversion explicitly.
 - Set redistribution for permission to redistribute the raw asset under the recorded conditions. Set public_repository for permission to put the actual files in the public project. A public copy requires both. Check the chosen repository license and preserve separate notices.
-- Set attribution for required public credit. Always record credit text internally. For non-CC0 grants record obligations and an owner approval reference. Include full license text and other materials where required. A permission flag alone cannot prove compliance.
+- Set attribution for required public credit. Always record credit text internally. For non-CC0 grants record obligations and an owner approval reference or the [delegated Godot code review](../engines/godot-imports.md#notice-only-code). Include full license text and other materials where required. A permission flag alone cannot prove compliance.
 
 ## Restricted originals
 

@@ -22,6 +22,8 @@ Present the scene and labeled samples together, plus a short list of measurable 
 
 ## Make small differences visible
 
+For a persistent visual issue consider the [bounded creative review loop](../workflow/agent-setup.md#bounded-creative-review). Keep the original approval gate and the ability to recover an earlier candidate.
+
 Record approved values or ranges from the samples. Do not invent a tolerance when the reference is exact. Use explicit variants for intentional changes such as night lighting, selected controls or alternate costumes.
 
 | Scope | Compare against the reference |

@@ -3,6 +3,9 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 import asset_library
+import audio_cues
+import godot_assets
+import godot_demos
 import asset_sources
 import title_screen
 import quality_review
@@ -119,13 +122,41 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
             answer = "N/A", "Story — " + parent[1]
         yield "Story", key, task, *answer
 
+    if ((root.parent.parent / "project.godot").is_file()
+            or re.search(r"(?im)^- Engine:[ \t]*Godot\b", read(root / "progress.md"))):
+        yield ("Godot", "godot.reuse", "Compare native features, direct implementation and reuse",
+               *evaluate(root, extra.get("godot.reuse", empty)))
     if (root / "asset-library.json").exists():
         for entry, _, status in asset_library.load(root, stale=stale):
+            sound = audio_cues.labels(entry)
+            if sound:
+                audio_note = " · ".join(filter(None, (sound["tool"], entry["audio_note"])))
             if asset_sources.field(entry):
                 task = entry["name"]
                 if entry["origin"] == "Sketchfab":
                     task += " · Check model UID, usage rights and in-engine result"
-                yield (entry["origin"], entry["source"], task, status, entry["origin_reason"])
+                note = entry["origin_reason"]
+                kind = godot_assets.label(entry[asset_sources.field(entry)])
+                if kind:
+                    task += " · Godot " + kind + " · Verify compatibility, export and rollback"
+                data = entry[asset_sources.field(entry)]
+                if godot_demos.official(data):
+                    task += " · Official demo · " + (godot_demos.demo_id(data) or "Identify project")
+                    task += " · Verify pinned source, reused files and licenses"
+                    task += " · Verify input, visible feedback and boundary result in this build"
+                    demo = godot_demos.demo_id(data)
+                    if demo:
+                        play = godot_demos.playtests()[demo]
+                        note += " · Reference screen check only · " + godot_demos.PLAY_MODES[play["mode"]]
+                        if play["mode"] != "input":
+                            note += " · " + play["result"]
+                        note += " · Suggested project test: " + godot_demos.trials()[demo]["test"]
+                if sound:
+                    note += " · " + sound["kind"] + " · " + audio_note
+                yield (entry["origin"], entry["source"], task, status, note)
+            elif sound:
+                yield ("Game audio", entry["source"], entry["name"] + " · " + sound["kind"],
+                       status, audio_note)
             elif entry.get("planned"):
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 

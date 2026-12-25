@@ -2,6 +2,9 @@
 import json
 import math
 import asset_sources
+import audio_cues
+import godot_assets
+import godot_demos
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -58,6 +61,7 @@ def load(root, items=None, stale=False):
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
         if exists or entry.get("planned") or asset_sources.field(entry):
+            audio_cues.validate(entry)
             if "voice" in entry:
                 key = validate_voice(entry)
                 if key in lines:
@@ -77,6 +81,9 @@ def load(root, items=None, stale=False):
         if field:
             status, reason = asset_sources.assess(root, entry, row, status)
             entry = dict(entry, origin_reason=reason, origin=asset_sources.provider(entry[field]))
+        if audio_cues.record(entry) is not None:
+            status, note = audio_cues.assess(entry, row, status)
+            entry = dict(entry, audio_note=note)
         yield entry, row, status
 
 
@@ -196,6 +203,9 @@ def card(root, entry, row, status, preview):
                       '<label>Zoom <input type="range" min="25" max="250" value="100"></label>'
                       '<label><input type="checkbox"> Wireframe</label></div></div>'
                       if geometry else '<p class="flag">OBJ preview unavailable. Check export limits.</p>')
+    audio = audio_cues.labels(entry)
+    if audio:
+        candidate += audio_cues.panel(entry)
     if "sfx" in entry:
         candidate += sound_panel(root, entry["sfx"], preview)
     voice = entry.get("voice", {})
@@ -221,8 +231,12 @@ def card(root, entry, row, status, preview):
     if local(root, source):
         label = f'<a href="../../{quote(source)}">{label}</a>'
     return f"""<section data-origin="{origin}" data-category="{category}" data-status="{status}"
-    data-provider="{escape(entry.get('origin', ''))}"
-    data-speaker="{escape(voice.get('speaker', ''))}" data-locale="{escape(voice.get('locale', ''))}">
+    data-provider="{escape(entry.get('origin', ''))}" data-godot="{godot_assets.label(entry[field]) if field else ''}"
+    data-demo="{escape(godot_demos.topic(entry[field])) if field else ''}"
+    data-trial="{godot_demos.mode(entry[field]) if field else ''}"
+    data-play="{godot_demos.play_mode(entry[field]) if field else ''}"
+    data-kind="{escape(audio.get('kind', ''))}" data-tool="{escape(audio.get('tool', ''))}"
+    data-speaker="{escape(audio.get('speaker', ''))}" data-locale="{escape(voice.get('locale', ''))}">
     <small>{category} · {family}</small><h2>{name}</h2><b>● {status}</b>
     <p>{note}</p>{candidate}<small>{label}</small></section>"""
 
@@ -242,10 +256,32 @@ def render(root, items, stale, style, preview):
                    '<option>Adopted</option><option>Shortlist</option><option>Other</option></select>'
                    '<select data-field="provider" aria-label="Provider"><option value="">All providers</option>'
                    + "".join(f'<option>{escape(p)}</option>' for p in sorted(providers)) + "</select>")
-    for key, label in (("speaker", "speakers"), ("locale", "languages")):
-        values = sorted({e["voice"][key] for e, _, _ in rows if "voice" in e})
+    kinds = {godot_assets.label(r) for r in options_list}
+    kinds.update(godot_assets.label(e[asset_sources.field(e)]) for e, _, _ in rows if asset_sources.field(e))
+    if any(kinds):
+        filters += ('<select data-field="godot" aria-label="Godot type"><option value="">All Godot types</option>'
+                    + "".join(f"<option>{kind}</option>" for kind in sorted(kinds) if kind) + "</select>")
+    topics = {godot_demos.topic(r) for r in options_list}
+    topics.update(godot_demos.topic(e[asset_sources.field(e)]) for e, _, _ in rows if asset_sources.field(e))
+    if any(topics):
+        filters += ('<select data-field="demo" aria-label="Official Godot demo topic"><option value="">All demo topics</option>'
+                    + "".join(f'<option value="{escape(t)}">{escape(t.title())}</option>'
+                              for t in sorted(topics) if t) + "</select>")
+    sources = [*options_list, *(e[asset_sources.field(e)] for e, _, _ in rows if asset_sources.field(e))]
+    for field, label, getter, labels in (
+            ("play", "Screen checks", godot_demos.play_mode, godot_demos.PLAY_MODES),
+            ("trial", "Reference trials", godot_demos.mode, godot_demos.MODES)):
+        modes = {getter(source) for source in sources}
+        if any(modes):
+            filters += (f'<select data-field="{field}" aria-label="{label}"><option value="">All {label.lower()}</option>'
+                        + "".join(f'<option value="{k}">{title}</option>'
+                                  for k, title in labels.items() if k in modes) + "</select>")
+    sounds = [audio_cues.labels(e) for e, _, _ in rows]
+    for key, label in (("kind", "audio types"), ("tool", "audio tools"),
+                       ("speaker", "speakers"), ("locale", "languages")):
+        values = sorted({s[key] for s in sounds if s.get(key)})
         if values:
-            filters += (f'<select data-field="{key}" aria-label="Voice {key}">'
+            filters += (f'<select data-field="{key}" aria-label="Filter by {label}">'
                         f'<option value="">All {label}</option>'
                         + "".join(f'<option value="{escape(v)}">{escape(v)}</option>' for v in values)
                         + "</select>")
@@ -263,6 +299,7 @@ b,a{{color:#145aab}}figure{{margin:8px 0}}figcaption{{font-size:12px}}
 video,img,canvas,audio{{width:100%;max-height:310px;object-fit:contain}}
 canvas,img,video{{background:#eef2f4;border-radius:6px}}.sprite canvas{{height:240px;image-rendering:pixelated}}
 .grid{{align-items:start}}summary{{font-weight:600}}
+section[data-trial]:not([data-trial=""]) details{{overflow-wrap:anywhere}}
 </style><main><header><a href="dashboard.html#gallery">← Dashboard</a><h1>Asset Library</h1>
 {'<p class="flag">Review sync failed. Refresh before relying on status.</p>' if stale else ''}
 <div class="tools"><input type="search" aria-label="Search assets" placeholder="Search assets">

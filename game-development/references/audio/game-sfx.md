@@ -1,34 +1,29 @@
-# Game sound design with Mirli Soundbox
+# Game sound design with Earshot
 
-Use Mirli for original effects, Foley, interface feedback and ambience. Keep the generator outside the shipped game. For music follow [audio production](../production/audio.md). For spoken lines and character reactions use [character voices](character-voices.md).
+Default to [Earshot](https://github.com/Leonxlnx/earshot) for game effects, Foley, interface feedback, ambience and wordless reactions. A gasp, pant, monster growl or dialogue blip belongs here. Route intelligible character and NPC lines, even a single shouted word, to [Mirli dialogue production](character-voices.md). For a gasp followed by a line, keep the two cues separate and audition them together. For music follow [audio production](../production/audio.md).
 
 ## Set up once
 
-1. Look for an existing Mirli or Soundbox installation and launch it. Check the local service at `http://127.0.0.1:17494/api/health` or the configured loopback address. Confirm the app identity, version, device and queue before posting jobs. An occupied port alone is insufficient.
-2. If absent, prioritize installing [Mirli Desktop](https://mirli.app/download/) for the host architecture. See [official releases](https://github.com/mirli-ai/soundbox/releases) and [agent setup](https://github.com/mirli-ai/soundbox/blob/main/docs/INSTALL-AGENT.md). Follow existing permissions. Ask for outstanding installation, download or agreement decisions individually. Never assume another project's acceptance.
-3. Inspect `GET /api/models`. Prefer Stable Audio 3 Small SFX via audio.cpp, ID `audiocpp-stable-audio-3-sfx`. Reuse installed or loaded models. Confirm available storage, runtime support, [current terms](https://stability.ai/license) and commercial eligibility. Record the actual model and license separately from the application in the [rights ledger](../compliance/review.md).
-4. Install only the SFX model and required runtime through the app or its documented download endpoint. For the local API use `POST /api/models/{id}/download` with the required Soundbox header. Poll the returned job with bounded waits. Recheck the existing job before retrying a stalled download. Avoid duplicate jobs, paid providers, unrelated models and global MCP configuration.
+1. Check the existing installation with `earshot make --help` and `earshot sounds`. Reuse a working installation. If absent, follow the [official installation instructions](https://github.com/Leonxlnx/earshot#readme) under existing permissions. A local tool environment can use `uv tool install --from "git+https://github.com/Leonxlnx/earshot.git@<reviewed-commit>" earshot` after replacing the placeholder. Record the version and revision. Keep the generator outside the shipped game.
+2. Start with the local catalogue. Basic `make` rendering needs no audio model. Leave optional analysis models, external recordings and remote services out of the initial setup. Check tool terms, source recordings, additional layers and output rights separately in the [rights ledger](../compliance/review.md). Resolve new downloads, agreements, costs or external sharing under existing permissions before proceeding.
 
 ## Prepare one representative sound
 
 - Start from a gameplay event. Record a stable ID, listener, purpose, trigger and cancellation rules, priority, bus, onset, tail and loop requirements. Decide which information must also be visible or tactile.
 - Match the approved sound family. Specify texture, realism, frequency balance, distance, room, dynamics and intentional silence. Present a representative in-context cue with the existing initial approval set. Reuse approved references. Ask only for unresolved choices or material changes.
-- Use the [SFX controls](https://github.com/mirli-ai/soundbox/blob/main/docs/GENERATING-SFX.md) or local API. For example, send this JSON to `POST /api/generate` with application/json.
+- Choose a design in `earshot sounds`. The following examples use Earshot 1.0.0. Render only the needed cue in a fresh working directory to preserve earlier takes.
 
-      {
-        "model": "audiocpp-stable-audio-3-sfx",
-        "prompt": "Single heavy oak door slams shut, close dry wooden thud, brief iron latch rattle, isolated game effect",
-        "duration_s": 3
-      }
+      earshot make --sound step/pebbles --events 1 --seed 4185 -o step_gravel_01.wav
+      earshot make --sound gasp/breath --seed 4186 -o guard_gasp_01.wav
 
-- Poll `GET /api/jobs/{job_id}` until done or failure. Resolve each result.sounds ID via `GET /api/sounds/{id}`. Inspect the returned file metadata and use the app's export action if necessary. Never hardcode a home directory. Verify that the actual file decodes. Measure its duration, channels, sample rate, peaks and silence. Requested lengths can differ from the export.
-- Export lossless masters to the project. Retain the cue ID, model revision, prompt, seed if available, take, edits and source rights. Listen before batching. For input-specific tests see [generation examples](sound-generation.md#example-briefs-and-acceptance-tests).
+- Listen for the requested material, event count and character. Earshot can return a nearby match for an unsupported request. Check its reported selection and [limits](https://github.com/Leonxlnx/earshot/blob/main/docs/LIMITS.md). Try a more precise ID or layer a [recipe](https://github.com/Leonxlnx/earshot/blob/main/docs/MAKE.md) with controlled offsets, gains and fades. `earshot recipe --example` shows the format. Save the recipe and render with `earshot make --recipe burst.json --seed 4187 -o burst_01.wav`.
+- Decode the exported WAV. Measure its actual duration, channels, sample rate, peaks and silence. Check the attack and tail before batching. Keep lossless masters, cue IDs, tool revision, design IDs or recipe, seed, arguments, takes, edits and source rights. See [generation examples](sound-generation.md#example-briefs-and-acceptance-tests).
 
 ## Exceptions
 
-If Mirli cannot run after setup or recovery, use Web Audio API placeholders only. Route a short oscillator or filtered noise burst through a gain envelope, ramp down to zero and stop the source. Start browser playback after user interaction. For native games export a temporary WAV via OfflineAudioContext or keep a separate browser mock. Label the cue temporary in the inventory, keep its review pending and replace it with a Mirli take before release.
+If Earshot cannot run after setup or recovery, use Web Audio API placeholders only. Route a short oscillator or filtered noise burst through a gain envelope, ramp down to zero and stop the source. Start browser playback after user interaction. For native games export a temporary WAV via OfflineAudioContext or keep a separate browser mock. Label the cue temporary in the inventory, keep its review pending and replace it with an Earshot take before release. For a catalogue gap, show the closest result and explain the gap before switching tools.
 
-Only when a cue requires exact pitch or timing may a deliberately synthesized final take replace Mirli. For example, schedule a fixed interval for a reward sequence, render at the target sample rate and verify onset and tuning after import. Document the constraint and review the result against the same standards. Tool unavailability alone never qualifies.
+Only when a cue requires exact pitch or timing may a deliberately synthesized final take replace Earshot. For example, schedule a fixed interval for a reward sequence, render at the target sample rate and verify onset and tuning after import. Document the constraint and review the result against the same standards. Tool unavailability alone never qualifies.
 
 ## Build the event
 

@@ -19,12 +19,13 @@ Record the chosen clip, instrumentation, mood, tempo, meter, motifs and producti
 | Task | Preferred starting point | When to change course |
 |---|---|---|
 | Instrumental background music | [Stable Audio 3 Small-Music](https://huggingface.co/stabilityai/stable-audio-3-small-music) for a short theme or loop candidate | For a structured theme or vocals, use music-production with [ACE Music v1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash). Keep the ABC score for variations. Consider ACE-Step 1.5 for repainting a section. A prompt alone is not an audio asset. |
-| Game effects, environmental beds and UI cues | [Mirli Soundbox](../audio/game-sfx.md) with Stable Audio 3 Small SFX via audio.cpp | Follow the sound design guide for exceptions, Foley timing and fallback decisions. |
+| Effects, Foley, environmental beds, UI and wordless reactions | [Earshot](../audio/game-sfx.md) with a catalogue design or layered recipe | Check the selected sound, character fit, timing and tail. Follow the sound design guide for exceptions. |
+| Character and NPC speech, including short spoken calls | [Mirli Soundbox](../audio/character-voices.md) with the approved voice and language | Preserve scripts and subtitles if synthesis fails. Keep wordless cues separate when a scene includes both. |
 | Editing and delivery | [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html) for trimming, fades, level analysis, resampling and encoding | Use an audio editor for manual loop points or repairs that require listening and waveform inspection. |
 
 Check available tools, checkpoint access and [current license terms](https://stability.ai/license) for the intended use. Render one representative cue locally before batching. Record the model revision, prompt, seed when supported and processing steps.
 
-If a model is unavailable, use original procedural cues, cleared assets or clearly labeled placeholders. Do not silently switch to a paid API, transmit private material or accept model agreements. Keep generators and model weights out of the shipped game unless runtime generation is an explicit requirement.
+For unavailable effects or speech tools follow the corresponding guide above. For unavailable music models consider original procedural music, cleared tracks or clearly labeled placeholders. Do not silently switch to a paid API, transmit private material or accept model agreements. Keep generators and model weights out of the shipped game unless runtime generation is an explicit requirement.
 
 ## Build and verify the mix
 

@@ -1,6 +1,6 @@
 # Control generation costs
 
-Use installed local tools and a cheap proxy first. Identify one visible or audible problem, an acceptance test and a baseline. Keep Mirli and existing production routes. No external service, account, subscription, upload or spending is implied by a reference.
+Use installed local tools and a cheap proxy first. Identify one visible or audible problem, an acceptance test and a baseline. Count local Earshot effects and wordless reactions separately from Mirli dialogue. Use the actual tool or model and revision in the local job record. No external service, account, subscription, upload or spending is implied by a reference.
 
 Before external work follow [costs and approvals](../templates/records.md#costs-and-approvals). Verify source rights, disclosure scope, current provider terms, unit prices, inputs, variants, output sizes, taxes, retries and caps. Obtain specific authorization. Unknown price or headroom means pause that job.
 

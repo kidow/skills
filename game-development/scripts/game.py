@@ -2,6 +2,7 @@
 import argparse
 import asset_library
 import asset_sources
+import audio_cues
 import game_checks
 import candidate
 from evidence import meaningful
@@ -29,9 +30,27 @@ def checklist(title, rows):
         f"- {item} | Open | PENDING\n" for item in rows)
 
 
+def init_rules(write):
+    rules = Path("AGENTS.md")
+    if rules.exists() or rules.is_symlink():
+        print("Preserved AGENTS.md. Suggest only missing guidance after review.")
+    elif any(p.name not in {".git", ".gitignore", ".gitattributes", ".DS_Store"}
+             for p in Path.cwd().iterdir()):
+        print("Existing files detected. Suggest AGENTS.md without creating it.")
+    elif write:
+        template = AUDIT.parents[1] / "templates/game-agent-rules.md"
+        body = template.read_text(encoding="utf8")
+        with rules.open("x", encoding="utf8") as handle:
+            handle.write(body)
+        print("Created", rules)
+    else:
+        print("Would create", rules)
+
+
 def init(write):
     if ROOT.is_symlink() or ROOT.parent.is_symlink():
         raise ValueError("Use a real local docs/game directory.")
+    init_rules(write)
     records = {
         "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Version:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
         "audit.md": checklist("# Project audit", prompts()),
@@ -175,10 +194,14 @@ def review_snapshot(groups):
         field = asset_sources.field(entry)
         if key in snapshot and field:
             snapshot[key][field] = asset_sources.snapshot(ROOT, entry[field])
-        if key not in snapshot or "voice" not in entry:
+        if key not in snapshot:
+            continue
+        if "sfx" in entry:
+            snapshot[key]["sfx"] = audio_cues.snapshot(entry)
+        if "voice" not in entry:
             continue
         voice = entry["voice"]
-        snapshot[key]["voice"] = {k: v for k, v in voice.items() if k != "takes"}
+        snapshot[key]["voice"] = audio_cues.snapshot(entry)
         if voice.get("reference"):
             ref = voice["reference"]
             snapshot[key]["references"] = {**snapshot[key]["references"],
@@ -303,6 +326,11 @@ def main():
     init_cli = sub.add_parser("init-project")
     init_cli.add_argument("--write", action="store_true")
     sub.add_parser("check-progress")
+    tests = sub.add_parser("test-plan", help="Print a tier, optionally run a reviewed project adapter")
+    tests.add_argument("paths", nargs="*")
+    tests.add_argument("--all", action="store_true")
+    tests.add_argument("--combat", action="store_true")
+    tests.add_argument("--runner", type=Path)
     dashboard = sub.add_parser("dashboard")
     for command in (init_cli, dashboard):
         command.add_argument("--open", action="store_true")
@@ -336,6 +364,9 @@ def main():
         index = update(args.forget, forget=True)
         if args.open:
             launch(index)
+    elif args.task == "test-plan":
+        import test_plan
+        test_plan.plan(args)
     elif args.task == "check-progress":
         progress((ROOT / "progress.md").read_text(encoding="utf8"))
     elif args.task == "discord-check":

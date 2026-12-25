@@ -34,6 +34,8 @@
 
 ### 5. Art, sound, and feel
 
+In the sound review, compare the in-game cue list with the [Asset Library](../../scripts/usage.md#sound-effect-comparisons). Check [Earshot effects and wordless reactions](../audio/game-sfx.md) for timing, repetition and character fit. Check [Mirli dialogue](../audio/character-voices.md) against the approved speaker, script, language and subtitles. Record any exceptions and playback evidence. Keep intentionally silent scenes silent.
+
 - [ ] Define visual hierarchy, scale, palette, silhouettes, animation states, environment readability, and asset budgets.
 - [ ] Pair important actions with anticipation, response, and recovery. Tune input latency, camera motion, effects, sound, and optional haptics together.
 - [ ] Plan music transitions, sound priorities, mixing, mute behavior, and equivalent cues when playing silently.

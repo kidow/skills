@@ -2,6 +2,8 @@
 
 ## Cadence
 
+Use the [change-based test selector](../../scripts/usage.md#change-based-tests) or equivalent project commands. P0 protects basic playability. P1 adds broad regressions, including [encounter simulations](automated-play.md#combat-coverage) when relevant. Explicitly run the complete applicable set at major milestones. Classify by actual impact and raise the tier when path hints miss a dependency.
+
 Use [change impact and temporary state](targeted.md) to narrow each change check. Generate the smallest starting state on demand. Keep the short runtime check and the full milestone cadence below.
 
 Before implementation, identify the player-visible result, an observable failure, a neighboring path and the smallest repeatable fixture. Check the current baseline when available.

@@ -131,6 +131,107 @@ class AssetTests(unittest.TestCase):
         self.assertNotEqual(last["audio/a.wav"], second["audio/a.wav"])
         self.assertEqual(first["audio/b.wav"], last["audio/b.wav"])
 
+    def test_audio_filters_and_checklist(self):
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(self.project)
+        entries = [
+            dict(name="Door", source="door.wav", category="Audio",
+                 sfx=dict(trigger="Close", tool="Earshot", design="door/shut")),
+            dict(name="Gasp", source="gasp.wav", category="Audio", planned=True,
+                 sfx=dict(trigger="Alarm", kind="reaction", tool="Earshot",
+                          speaker="Guard <1>", emotion="Startled", design="gasp/breath")),
+            dict(name="Run", source="run.wav", category="Voices",
+                 voice=dict(tool="Mirli", speaker="Guard <1>", line="guard.run",
+                            emotion="Alarmed", text="Run!", locale="en")),
+            dict(name="Theme", source="theme.wav", category="Audio")]
+        for item in entries:
+            Path(item["source"]).write_bytes(b"fixture")
+        Path("rules.md").write_text("Listen in play")
+        library = self.root / "asset-library.json"
+        library.write_text(json.dumps(entries))
+        groups = {"Audio": dict(sources=[e["source"] for e in entries], references=["rules.md"])}
+        snapshots = game.review_snapshot(groups)
+        items = {k: dict(snapshot=v, status="Verified") for k, v in snapshots.items()}
+        (self.root / "review.json").write_text(json.dumps(dict(items=items)))
+        dashboard.generate(self.root)
+        html = (self.root / "asset-library.html").read_text()
+        for label in ('data-field="kind"', 'data-field="tool"', 'data-kind="Wordless reaction"',
+                      'data-tool="Mirli"', 'data-tool="Earshot"', 'gasp/breath', 'Guard &lt;1&gt;'):
+            self.assertIn(label, html)
+        self.assertNotIn("Guard <1>", html)
+        self.assertEqual(html.count('data-speaker="Guard &lt;1&gt;"'), 2)
+        self.assertIn("Game audio", (self.root / "dashboard.html").read_text())
+
+        def results():
+            rows = [r for r in game_checks.inventory(self.root) if r[0] == "Game audio"]
+            self.assertEqual(len(rows), 3)
+            return {r[1]: r[3] for r in rows}
+
+        expected = dict.fromkeys(("door.wav", "gasp.wav", "run.wav"), "Verified")
+        self.assertEqual(results(), expected)
+        entries[1]["sfx"]["layers"] = {"Test": "proof/extra.wav"}
+        library.write_text(json.dumps(entries))
+        self.assertEqual(game.review_snapshot(groups), snapshots)
+        entries[1]["sfx"]["emotion"] = "Exhausted"
+        library.write_text(json.dumps(entries))
+        expected["gasp.wav"] = "Needs verification"
+        self.assertEqual(results(), expected)
+        changed = game.reconcile(game.review_snapshot(groups), items)
+        self.assertEqual([k for k, v in changed.items() if v["status"] == "Pending"], ["gasp.wav"])
+        Path("gasp.wav").unlink()
+        self.assertEqual(results()["gasp.wav"], "Missing")
+
+    def test_audio_production_issues_survive_verified_rows(self):
+        source = "sound.wav"
+        (self.project / source).write_bytes(b"fixture")
+        def result(**fields):
+            cue = dict(trigger="On entry", **fields)
+            entry = dict(name="Alert", source=source, category="Audio", sfx=cue)
+            (self.root / "asset-library.json").write_text(json.dumps([entry]))
+            items = {source: dict(status="Verified", snapshot=dict(sfx=cue))}
+            row, _, status = next(asset_library.load(self.root, items))
+            return status, row["audio_note"]
+
+        for values in ({}, dict(tool="Earshot", temporary=True), dict(tool="Foley", reason="TBD"),
+                       dict(tool="Earshot", kind="reaction", speaker="Scout")):
+            status, note = result(**values)
+            self.assertEqual(status, "Needs verification")
+            self.assertTrue(note)
+        self.assertEqual(result(tool="Foley", reason="Approved existing stage recording")[0], "Verified")
+        for values in (dict(kind="speech"), dict(temporary="false"), dict(tool=12)):
+            with self.assertRaises(ValueError):
+                result(**values)
+
+    def test_unrecorded_source_is_not_assigned_the_default_tool(self):
+        source = "sigh.wav"
+        (self.project / source).write_bytes(b"fixture")
+        entry = dict(name="Sigh", source=source, category="Audio", sfx=dict(trigger="Rest"))
+        (self.root / "asset-library.json").write_text(json.dumps([entry]))
+        dashboard.generate(self.root)
+        page = (self.root / "asset-library.html").read_text()
+        self.assertIn('data-tool="Unrecorded"', page)
+        self.assertNotIn('data-tool="Earshot"', page)
+        self.assertIn("Default for new work: Earshot", page)
+        row = next(r for r in game_checks.inventory(self.root) if r[0] == "Game audio")
+        self.assertEqual(row[3], "Needs verification")
+        self.assertIn("Default for new work: Earshot", row[4])
+
+    def test_no_earshot_dialogue_or_mixed_records(self):
+        source = "speech.wav"
+        (self.project / source).write_bytes(b"fixture")
+        voice = dict(tool="Earshot", speaker="Mage", line="call", text="Go!", locale="en",
+                     emotion="Loud", reason="Requested voice")
+        record = dict(name="Call", source=source, category="Voices", voice=voice)
+        path = self.root / "asset-library.json"
+        path.write_text(json.dumps([record]))
+        items = {source: dict(status="Verified", snapshot=dict(voice=voice))}
+        entry, _, status = next(asset_library.load(self.root, items))
+        self.assertEqual(status, "Needs verification")
+        self.assertIn("speech", entry["audio_note"])
+        path.write_text(json.dumps([dict(record, sfx=dict(trigger="Start"))]))
+        with self.assertRaisesRegex(ValueError, "separate records"):
+            list(asset_library.load(self.root))
+
     def test_bad_geometry(self):
         obj = self.project / "coin.obj"
         obj.write_text("v nan 0 1\nf 1 2 3\n")

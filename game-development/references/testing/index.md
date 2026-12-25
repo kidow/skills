@@ -4,6 +4,8 @@ Start with the [test strategy](strategy.md). Select only the guides that cover t
 
 ## Select checks by risk
 
+- [Change-based P0, P1 and full runs](../../scripts/usage.md#change-based-tests)
+
 - [Change impact, temporary state and retention](targeted.md)
 - [Rules and boundary tests](unit.md)
 - [Subsystem boundaries](integration.md)

@@ -1,0 +1,1193 @@
+{
+  "repository": "https://github.com/godotengine/godot-demo-projects",
+  "revision": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+  "web_root": "https://godotengine.github.io/godot-demo-projects/",
+  "topics": {
+    "combat": {
+      "name": "Combat and spawning",
+      "check": "Replay one spawn wave and compare entity counts, contact events and cleanup."
+    },
+    "movement": {
+      "name": "Movement and physics",
+      "check": "Compare collisions, state transitions and recovery at two tick rates."
+    },
+    "maps": {
+      "name": "Maps and navigation",
+      "check": "Edit a boundary and test reachability, collision and regeneration."
+    },
+    "animation": {
+      "name": "Animation and feedback",
+      "check": "Replay a transition and interruption at game scale. Check pose, timing and cancellation."
+    },
+    "rendering": {
+      "name": "Lighting, shaders and drawing",
+      "check": "Compare the same scene on target renderers. Check visual fallback and shader cost."
+    },
+    "performance": {
+      "name": "Rendering performance",
+      "check": "Measure presented frame times in a matched native build and inspect quality transitions."
+    },
+    "interface": {
+      "name": "Interface and settings",
+      "check": "Exercise focus, scaling, state restoration and text clipping at target sizes."
+    },
+    "localization": {
+      "name": "Localization and accessibility",
+      "check": "Check a long string, missing glyph, mirrored layout and accessible equivalent."
+    },
+    "audio": {
+      "name": "Audio and rhythm",
+      "check": "Measure synchronization, pause and latency on the target device. Respect recording permissions."
+    },
+    "input": {
+      "name": "Controls and devices",
+      "check": "Switch devices mid-action and verify remapping, cancellation and reconnect."
+    },
+    "progress": {
+      "name": "RPG and persistence",
+      "check": "Save, restore, then test interrupted writes and compatibility with earlier data."
+    },
+    "loading": {
+      "name": "Scene flow and threading",
+      "check": "Repeat scene changes, cancel loading and verify pause and teardown."
+    },
+    "platform": {
+      "name": "Platform integration",
+      "check": "Check permissions and release packaging. Keep test services separate from live accounts."
+    },
+    "multiplayer": {
+      "name": "Network multiplayer",
+      "check": "Use isolated peers and test authority, disconnects and reconnects under delay."
+    },
+    "viewports": {
+      "name": "Cameras, viewports and transforms",
+      "check": "Verify coordinates, focus and player input ownership across views at two aspect ratios."
+    },
+    "xr": {
+      "name": "XR interaction",
+      "check": "Test tracking loss, recentering, comfort and unsupported-device behavior on hardware."
+    }
+  },
+  "demos": {
+    "2d/bullet_shower": {
+      "title": "Bullet Shower",
+      "topic": "combat",
+      "keywords": "bullets projectile servers stress",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/custom_drawing": {
+      "title": "Custom drawing in 2D",
+      "topic": "rendering",
+      "keywords": "canvas primitives",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "2d/dodge_the_creeps": {
+      "title": "Dodge the Creeps",
+      "topic": "combat",
+      "keywords": "survival arcade spawning",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/drawable_textures": {
+      "title": "Drawable Textures",
+      "topic": "rendering",
+      "keywords": "paint pixels",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/dynamic_tilemap_layers": {
+      "title": "Dynamic TileMap Layers",
+      "topic": "maps",
+      "keywords": "tilemaplayer terrain runtime",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/finite_state_machine": {
+      "title": "Hierarchical Finite State Machine",
+      "topic": "movement",
+      "keywords": "player AI state stack",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/glow": {
+      "title": "Glow for 2D",
+      "topic": "rendering",
+      "keywords": "bloom HDR",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "2d/hexagonal_map": {
+      "title": "Hexagonal Game",
+      "topic": "maps",
+      "keywords": "hex grid strategy",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/instancing": {
+      "title": "Instancing Demo",
+      "topic": "combat",
+      "keywords": "spawn scenes",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/isometric": {
+      "title": "Isometric Game",
+      "topic": "maps",
+      "keywords": "diamond grid",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/kinematic_character": {
+      "title": "Kinematic Character 2D",
+      "topic": "movement",
+      "keywords": "slide movement",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/light2d_as_mask": {
+      "title": "2D Lights as Mask",
+      "topic": "rendering",
+      "keywords": "light masking",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/lights_and_shadows": {
+      "title": "2D Lights and Shadows",
+      "topic": "rendering",
+      "keywords": "occlusion shadows",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/navigation": {
+      "title": "Navigation Polygon 2D",
+      "topic": "maps",
+      "keywords": "pathfinding polygon",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/navigation_astar": {
+      "title": "Grid-based Navigation with AStarGrid2D",
+      "topic": "maps",
+      "keywords": "pathfinding tile grid",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/navigation_mesh_chunks": {
+      "title": "Navigation Mesh Chunks 2D",
+      "topic": "maps",
+      "keywords": "pathfinding streaming seams",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/particles": {
+      "title": "2D Particles",
+      "topic": "animation",
+      "keywords": "vfx emitter",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "2d/physics_platformer": {
+      "title": "Physics Platformer",
+      "topic": "movement",
+      "keywords": "jump rigidbody",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/physics_tests": {
+      "title": "2D Physics Tests",
+      "topic": "movement",
+      "keywords": "collision regression",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "2d/platformer": {
+      "title": "2D Platformer",
+      "topic": "movement",
+      "keywords": "jump character",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/polygons_lines": {
+      "title": "2D Polygons and Lines",
+      "topic": "rendering",
+      "keywords": "geometry shapes",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "2d/pong": {
+      "title": "Pong with GDScript",
+      "topic": "movement",
+      "keywords": "arcade local ball",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/role_playing_game": {
+      "title": "Role Playing Game",
+      "topic": "progress",
+      "keywords": "JRPG grid dialogue battle",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/screen_space_shaders": {
+      "title": "Screen Space Shaders",
+      "topic": "rendering",
+      "keywords": "post processing",
+      "web": true,
+      "language": "Godot shader language",
+      "renderer": "Compatibility"
+    },
+    "2d/skeleton": {
+      "title": "Skeleton2D Demo",
+      "topic": "animation",
+      "keywords": "bones rig",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "2d/sprite_shaders": {
+      "title": "Sprite Shaders",
+      "topic": "rendering",
+      "keywords": "outline material",
+      "web": true,
+      "language": "Godot shader language",
+      "renderer": "Compatibility"
+    },
+    "2d/tween": {
+      "title": "Tween Interpolation",
+      "topic": "animation",
+      "keywords": "easing transitions",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "3d/antialiasing": {
+      "title": "3D Anti-Aliasing",
+      "topic": "rendering",
+      "keywords": "edges quality",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/csg": {
+      "title": "Constructive Solid Geometry (CSG)",
+      "topic": "maps",
+      "keywords": "blockout boolean",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/decals": {
+      "title": "Decals",
+      "topic": "rendering",
+      "keywords": "impact marks",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/global_illumination": {
+      "title": "Global Illumination",
+      "topic": "rendering",
+      "keywords": "indirect light",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/graphics_settings": {
+      "title": "3D Graphics Settings",
+      "topic": "interface",
+      "keywords": "options video restart resolution",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/ik": {
+      "title": "3D Inverse Kinematics",
+      "topic": "animation",
+      "keywords": "bones limbs",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/kinematic_character": {
+      "title": "Kinematic Character 3D",
+      "topic": "movement",
+      "keywords": "slide movement",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/labels_and_texts": {
+      "title": "3D Labels and Texts",
+      "topic": "interface",
+      "keywords": "world space text",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/lights_and_shadows": {
+      "title": "3D Lights and Shadows",
+      "topic": "rendering",
+      "keywords": "shadow quality",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/material_testers": {
+      "title": "Material Testers",
+      "topic": "rendering",
+      "keywords": "surface preview",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/navigation": {
+      "title": "3D Navigation",
+      "topic": "maps",
+      "keywords": "pathfinding agents",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "3d/navigation_mesh_chunks": {
+      "title": "Navigation Mesh Chunks 3D",
+      "topic": "maps",
+      "keywords": "pathfinding streaming seams",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "3d/occlusion_culling_mesh_lod": {
+      "title": "Occlusion Culling and Mesh LOD",
+      "topic": "performance",
+      "keywords": "culling optimization",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/particles": {
+      "title": "3D Particles",
+      "topic": "animation",
+      "keywords": "vfx emitter",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/physical_light_camera_units": {
+      "title": "Physical Light and Camera Units",
+      "topic": "rendering",
+      "keywords": "exposure intensity",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/physics_interpolation": {
+      "title": "Physics Interpolation",
+      "topic": "movement",
+      "keywords": "tick smoothing",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "3d/physics_tests": {
+      "title": "3D Physics Tests",
+      "topic": "movement",
+      "keywords": "collision regression",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/platformer": {
+      "title": "Platformer 3D",
+      "topic": "movement",
+      "keywords": "jump camera",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/procedural_materials": {
+      "title": "Procedural Materials",
+      "topic": "rendering",
+      "keywords": "surface generation",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/ragdoll_physics": {
+      "title": "Ragdoll Physics",
+      "topic": "movement",
+      "keywords": "bones collision",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/rigidbody_character": {
+      "title": "RigidBody Character 3D",
+      "topic": "movement",
+      "keywords": "force control",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/sky_shaders": {
+      "title": "3D Sky Shaders",
+      "topic": "rendering",
+      "keywords": "sky environment",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/soft_body_physics": {
+      "title": "3D Soft Body Physics",
+      "topic": "movement",
+      "keywords": "deformation cloth",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/sprites": {
+      "title": "3D Sprites and Animated Sprites",
+      "topic": "animation",
+      "keywords": "billboard sprite",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/squash_the_creeps": {
+      "title": "Squash the Creeps (3D)",
+      "topic": "combat",
+      "keywords": "enemy stomp spawn",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/tonemap_color_correction": {
+      "title": "Tonemapping and Color Correction",
+      "topic": "rendering",
+      "keywords": "exposure grading",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/trails": {
+      "title": "3D Trails",
+      "topic": "animation",
+      "keywords": "motion streaks",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/truck_town": {
+      "title": "Truck Town",
+      "topic": "movement",
+      "keywords": "vehicles driving",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/variable_rate_shading": {
+      "title": "Variable Rate Shading",
+      "topic": "performance",
+      "keywords": "VRS GPU",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/visibility_ranges": {
+      "title": "Visibility Ranges (HLOD)",
+      "topic": "performance",
+      "keywords": "distance optimization",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/volumetric_fog": {
+      "title": "Volumetric Fog",
+      "topic": "rendering",
+      "keywords": "atmosphere",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/voxel": {
+      "title": "Voxel Game",
+      "topic": "maps",
+      "keywords": "blocks terrain",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "3d/waypoints": {
+      "title": "3D Waypoints",
+      "topic": "interface",
+      "keywords": "world marker projection",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "audio/audio_effects": {
+      "title": "Audio Effects demo",
+      "topic": "audio",
+      "keywords": "bus filters",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/bpm_sync": {
+      "title": "Audio BPM Sync",
+      "topic": "audio",
+      "keywords": "beat timing",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/device_changer": {
+      "title": "Audio Device Changer",
+      "topic": "audio",
+      "keywords": "output switching",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/generator": {
+      "title": "Audio Generator",
+      "topic": "audio",
+      "keywords": "waveform synthesis",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/mic_record": {
+      "title": "Audio Mic Record",
+      "topic": "audio",
+      "keywords": "microphone capture",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/midi_piano": {
+      "title": "MIDI Piano",
+      "topic": "audio",
+      "keywords": "instrument input",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/rhythm_game": {
+      "title": "Rhythm Game",
+      "topic": "audio",
+      "keywords": "latency synchronization",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/spectrum": {
+      "title": "Audio Spectrum",
+      "topic": "audio",
+      "keywords": "frequency visualization",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "audio/text_to_speech": {
+      "title": "Text-to-Speech Demo",
+      "topic": "localization",
+      "keywords": "screen reader speech",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "compute/heightmap": {
+      "title": "Compute Shader Heightmap",
+      "topic": "rendering",
+      "keywords": "terrain GPU",
+      "web": false,
+      "language": "Unspecified",
+      "renderer": "Mobile"
+    },
+    "compute/post_shader": {
+      "title": "Compositor Effects (Post-Processing)",
+      "topic": "rendering",
+      "keywords": "post processing GPU",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "compute/texture": {
+      "title": "Compute Texture",
+      "topic": "rendering",
+      "keywords": "GPU image",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "gui/accessibility": {
+      "title": "UI Accessibility",
+      "topic": "localization",
+      "keywords": "screen reader focus",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/bidi_and_font_features": {
+      "title": "BiDI and Font Features Demo",
+      "topic": "localization",
+      "keywords": "rtl typography",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/control_gallery": {
+      "title": "Control Gallery",
+      "topic": "interface",
+      "keywords": "widgets menu",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/custom_splash_screen": {
+      "title": "Custom Splash Screen",
+      "topic": "interface",
+      "keywords": "boot startup",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/drag_and_drop": {
+      "title": "Drag and Drop (GUI)",
+      "topic": "interface",
+      "keywords": "inventory slots",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/gd_paint": {
+      "title": "GD Paint",
+      "topic": "interface",
+      "keywords": "drawing canvas",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/input_mapping": {
+      "title": "GUI Input Mapping",
+      "topic": "input",
+      "keywords": "rebind keys persistence",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/msdf_font": {
+      "title": "Multi-channel Signed Distance Field Font Demo",
+      "topic": "localization",
+      "keywords": "typography scale",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/multiple_resolutions": {
+      "title": "Multiple Resolutions and Aspect Ratios",
+      "topic": "interface",
+      "keywords": "responsive layout",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/pseudolocalization": {
+      "title": "Pseudolocalization Demo",
+      "topic": "localization",
+      "keywords": "expansion translation",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/regex": {
+      "title": "RegEx (Regular Expressions)",
+      "topic": "interface",
+      "keywords": "text parsing",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/rich_text_bbcode": {
+      "title": "Rich Text Label with BBCode",
+      "topic": "interface",
+      "keywords": "markup formatting",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/theming_override": {
+      "title": "GUI Theming Override",
+      "topic": "interface",
+      "keywords": "style theme",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/translation": {
+      "title": "GUI Translation Demo",
+      "topic": "localization",
+      "keywords": "language locale",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "gui/ui_mirroring": {
+      "title": "UI Mirroring Demo",
+      "topic": "localization",
+      "keywords": "rtl layout",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "loading/autoload": {
+      "title": "Autoload Demo",
+      "topic": "progress",
+      "keywords": "global singleton state",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "loading/load_threaded": {
+      "title": "Threaded Loading",
+      "topic": "loading",
+      "keywords": "background progress",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "loading/runtime_save_load": {
+      "title": "Run-time File Saving and Loading",
+      "topic": "progress",
+      "keywords": "external files zip",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "loading/scene_changer": {
+      "title": "Scene Changer",
+      "topic": "loading",
+      "keywords": "transition scene",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "loading/serialization": {
+      "title": "Saving and Loading (Serialization)",
+      "topic": "progress",
+      "keywords": "save game config data",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "loading/threads": {
+      "title": "Loading with Threads",
+      "topic": "loading",
+      "keywords": "worker thread",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "misc/2.5d": {
+      "title": "2.5D Demo Project with GDScript",
+      "topic": "viewports",
+      "keywords": "hybrid camera",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/custom_logging": {
+      "title": "Custom Logging",
+      "topic": "platform",
+      "keywords": "debug logs",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/graphics_tablet_input": {
+      "title": "Graphics Tablet Input",
+      "topic": "input",
+      "keywords": "stylus pressure",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "misc/hdr_output": {
+      "title": "HDR Output",
+      "topic": "rendering",
+      "keywords": "display luminance",
+      "web": false,
+      "language": "Unspecified",
+      "renderer": "Mobile"
+    },
+    "misc/joypads": {
+      "title": "Joypads Demo",
+      "topic": "input",
+      "keywords": "controller gamepad",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/large_world_coordinates": {
+      "title": "Large World Coordinates",
+      "topic": "maps",
+      "keywords": "precision coordinates",
+      "web": false,
+      "language": "Unspecified",
+      "renderer": "Mobile"
+    },
+    "misc/matrix_transform": {
+      "title": "Matrix Transform",
+      "topic": "viewports",
+      "keywords": "geometry transform",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/multiple_windows": {
+      "title": "Window Management",
+      "topic": "platform",
+      "keywords": "multiwindow",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/noise_viewer": {
+      "title": "Noise Viewer",
+      "topic": "rendering",
+      "keywords": "procedural preview",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/os_test": {
+      "title": "Operating System Testing",
+      "topic": "platform",
+      "keywords": "system information",
+      "web": true,
+      "language": "GDScript + C#",
+      "renderer": "Compatibility"
+    },
+    "misc/pause": {
+      "title": "Pause Demo",
+      "topic": "loading",
+      "keywords": "pause menu",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "misc/window_management": {
+      "title": "Window Management",
+      "topic": "platform",
+      "keywords": "window modes",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "mobile/android_iap": {
+      "title": "Godot Google Play Billing Demo",
+      "topic": "platform",
+      "keywords": "purchase billing",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "mobile/multitouch_cubes": {
+      "title": "Multitouch Cubes Demo",
+      "topic": "input",
+      "keywords": "touch interaction",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "mobile/multitouch_view": {
+      "title": "Multitouch View with GDScript",
+      "topic": "input",
+      "keywords": "touch gestures",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "mobile/sensors": {
+      "title": "Mobile Sensors Demo",
+      "topic": "input",
+      "keywords": "accelerometer gyroscope",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Mobile"
+    },
+    "mono/2.5d": {
+      "title": "2.5D Demo Project with C#",
+      "topic": "viewports",
+      "keywords": "hybrid camera",
+      "web": false,
+      "language": "C#",
+      "renderer": "Compatibility"
+    },
+    "mono/android_iap": {
+      "title": "Android IAP with C#",
+      "topic": "platform",
+      "keywords": "purchase billing",
+      "web": false,
+      "language": "C#",
+      "renderer": "Compatibility"
+    },
+    "mono/dodge_the_creeps": {
+      "title": "Dodge the Creeps with C#",
+      "topic": "combat",
+      "keywords": "survival arcade spawning",
+      "web": false,
+      "language": "C#",
+      "renderer": "Compatibility"
+    },
+    "mono/multiplayer_pong": {
+      "title": "Pong Multiplayer with C#",
+      "topic": "multiplayer",
+      "keywords": "host client ball",
+      "web": false,
+      "language": "C#",
+      "renderer": "Compatibility"
+    },
+    "mono/pong": {
+      "title": "Pong with C#",
+      "topic": "movement",
+      "keywords": "arcade local ball",
+      "web": false,
+      "language": "C#",
+      "renderer": "Compatibility"
+    },
+    "mono/squash_the_creeps": {
+      "title": "Squash the Creeps (3D)",
+      "topic": "combat",
+      "keywords": "enemy stomp spawn",
+      "web": false,
+      "language": "C#",
+      "renderer": "Forward+"
+    },
+    "networking/multiplayer_bomber": {
+      "title": "Multiplayer Bomber",
+      "topic": "multiplayer",
+      "keywords": "host join bomb",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "networking/multiplayer_pong": {
+      "title": "Pong Multiplayer",
+      "topic": "multiplayer",
+      "keywords": "host client ball",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "networking/webrtc_minimal": {
+      "title": "WebRTC Minimal",
+      "topic": "multiplayer",
+      "keywords": "peer connection",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "networking/webrtc_signaling": {
+      "title": "WebSocket signaling server/client for WebRTC",
+      "topic": "multiplayer",
+      "keywords": "peer negotiation",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "networking/websocket_chat": {
+      "title": "WebSocket Chat",
+      "topic": "multiplayer",
+      "keywords": "chat messages",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "networking/websocket_minimal": {
+      "title": "WebSocket Minimal",
+      "topic": "multiplayer",
+      "keywords": "socket connection",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "networking/websocket_multiplayer": {
+      "title": "WebSocket Multiplayer",
+      "topic": "multiplayer",
+      "keywords": "socket peers",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "plugins": {
+      "title": "Plugin Demos",
+      "topic": "platform",
+      "keywords": "editor extensions",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "viewport/2d_in_3d": {
+      "title": "2D in 3D",
+      "topic": "viewports",
+      "keywords": "embedded surface",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "viewport/3d_in_2d": {
+      "title": "3D in 2D",
+      "topic": "viewports",
+      "keywords": "embedded world",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "viewport/3d_scaling": {
+      "title": "3D Resolution Scaling",
+      "topic": "performance",
+      "keywords": "resolution optimization",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Forward+"
+    },
+    "viewport/dynamic_split_screen": {
+      "title": "Dynamic Split Screen",
+      "topic": "viewports",
+      "keywords": "local multiplayer camera",
+      "web": true,
+      "language": "Godot shader language",
+      "renderer": "Compatibility"
+    },
+    "viewport/gui_in_3d": {
+      "title": "GUI in 3D",
+      "topic": "viewports",
+      "keywords": "interface surface",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "viewport/screen_capture": {
+      "title": "Screen Capture",
+      "topic": "viewports",
+      "keywords": "screenshot capture",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "viewport/split_screen_input": {
+      "title": "Split Screen Input",
+      "topic": "viewports",
+      "keywords": "local multiplayer controls",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/mobile_vr_interface_demo": {
+      "title": "Mobile VR Interface Demo",
+      "topic": "xr",
+      "keywords": "mobile headset",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility, Mobile, Forward+"
+    },
+    "xr/openxr_binding_modifier_demo": {
+      "title": "XR Binding Modifier demo",
+      "topic": "xr",
+      "keywords": "controller actions",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_character_centric_movement": {
+      "title": "XR Character Body Centric Movement demo",
+      "topic": "xr",
+      "keywords": "locomotion character",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_composition_layers": {
+      "title": "OpenXR compositor layer demo",
+      "topic": "xr",
+      "keywords": "layers overlay",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_hand_tracking_demo": {
+      "title": "XR Hand Tracking Demo",
+      "topic": "xr",
+      "keywords": "hands gestures",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_origin_centric_movement": {
+      "title": "XR Origin Centric Movement demo",
+      "topic": "xr",
+      "keywords": "locomotion origin",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_passthrough": {
+      "title": "OpenXR Passthrough Demo",
+      "topic": "xr",
+      "keywords": "mixed reality",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_render_models": {
+      "title": "OpenXR Render models demo",
+      "topic": "xr",
+      "keywords": "device models",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    },
+    "xr/openxr_spectator_view": {
+      "title": "XR spectator view demo",
+      "topic": "xr",
+      "keywords": "spectator camera",
+      "web": false,
+      "language": "GDScript",
+      "renderer": "Compatibility, Mobile"
+    },
+    "xr/webxr": {
+      "title": "WebXR demo",
+      "topic": "xr",
+      "keywords": "browser headset",
+      "web": true,
+      "language": "GDScript",
+      "renderer": "Compatibility"
+    }
+  }
+}

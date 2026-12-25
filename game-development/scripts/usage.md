@@ -1,5 +1,7 @@
 # Optional local helpers
 
+For a new game run initialization before scaffolding. In an empty root (Git metadata and .DS_Store are ignored), --write creates only AGENTS.md as the project instruction file. Other content triggers suggestion mode for rules. The usual game records still initialize. Follow [project agent setup](../references/workflow/agent-setup.md) when starting from notes or reviewing an existing game. No CLAUDE.md is generated.
+
 The [pixel export checker](../references/pixel-art/validation.md) additionally requires Pillow. It reads static PNGs and a family profile without editing assets. The project helpers below use only the standard library.
 
 Use Python 3.9+ with the standard library. Run from the game root with the actual absolute path to this skill in place of SKILL_DIR. Inspect existing records first. The dashboard command writes HTML. Initialization and review-sync write only with --write. Avoid writes during read-only review. Initialization preserves existing files and refuses symlinked record directories.
@@ -16,6 +18,27 @@ Use Python 3.9+ with the standard library. Run from the game root with the actua
     python3 SKILL_DIR/scripts/game.py release-check dist/
     python3 SKILL_DIR/scripts/game.py review-sync --write
     python3 SKILL_DIR/scripts/game.py digest docs/game/proof/menu.png
+
+## Change-based tests
+
+Run from the game root. The first command only prints a selection. Without paths, the helper reads staged, unstaged and untracked non-ignored files at the Git root. Use explicit changed paths for committed changes, nested games or non-Git projects. No detected changes is not a pass.
+
+    python3 SKILL_DIR/scripts/game.py test-plan
+    python3 SKILL_DIR/scripts/game.py test-plan sprites/player.png
+    python3 SKILL_DIR/scripts/game.py test-plan --combat scripts/physics.gd
+    python3 SKILL_DIR/scripts/game.py test-plan --runner tools/game-tests scripts/boss.gd
+    python3 SKILL_DIR/scripts/game.py test-plan --all --runner tools/game-tests
+
+Use existing test commands where possible. For a new game with runnable tests implement a thin project adapter in its own tooling. Supply --runner only after reviewing that executable and confirming the scope. It receives one positional tier and optionally --combat. The helper invokes it directly, propagates failures and never installs tools. Without an adapter run the equivalent reviewed commands yourself. Record commands, test counts and outcomes. A printed tier or a runner discovering zero tests provides no passing evidence.
+
+| Argument | Adapter responsibility |
+|---|---|
+| p0 | Boot, start a session, accept input, complete one core action and recover. Add relevant asset or document checks. |
+| p1 | Include P0 and broad system regressions. Use for shared code, scenes, rules, imports, configuration and unknown changes. |
+| --combat | Include [seeded input-only encounter trials](../references/testing/automated-play.md#combat-coverage). Forward the flag explicitly for indirect dependencies. |
+| all | Run every applicable suite including encounter coverage. Request explicitly for major milestones and releases. Report unavailable environments separately. |
+
+The selector treats Markdown, reStructuredText and common still images as P0. Other paths raise the selection to P1. Combat names in gameplay paths add the combat flag. For gameplay-bearing images, atlas layout or shared dependency changes include the affected game paths explicitly. Always add the [targeted check](../references/testing/targeted.md) and the short actual playthrough. Keep long-running platform checks separate where needed.
 
 ## Local dashboard
 
@@ -111,7 +134,8 @@ Use the following shape, replacing all example values with observations. Omit un
       "recovery":{"build":"b12","input":"Push, back up, E","expected":"Block then open","observed":"Passed after retry","passed":true,"origin":"Live gameplay","timestamp":"00:15","media":["proof/run.mp4"]},
       "issues":[{"build":"b12","symptom":"Door blocks after opening","cause":"Collider used old pivot","change":"Shared hinge","result":"Crossed from both sides","passed":true,"origin":"Scripted gameplay","media":["proof/before.png","proof/after.png"]}],
       "jobs":[
-        {"kind":"local","model":"Mirli SFX","count":4,"accepted":2,"rejected":2},
+        {"kind":"local","model":"Earshot 1.0.0","count":4,"accepted":2,"rejected":2},
+        {"kind":"local","model":"Mirli Qwen3-TTS Base","count":2,"accepted":1,"rejected":1},
         {"kind":"paid","id":"art-01","model":"Example","count":1,"accepted":0,"rejected":0,"currency":"USD","amount":"0.25","state":"reserved"}
       ]
     }
@@ -195,6 +219,8 @@ Open `docs/game/design-system.html` from the project dashboard. New projects sta
 
 ## Asset Library
 
+For Godot projects use the [Godot import records](#godot-imports). The Godot type filter works together with provider, origin, status and search. Keep the actual provider even when an add-on is listed on multiple sites.
+
 Filter by Sketchfab to compare [model records](../references/assets/sketchfab.md) and inspect the local engine evidence. Refresh after changes to the original, derivative, evidence or rights. No network or account access occurs during refresh.
 
 Follow [asset sourcing and record formats](../references/assets/sourcing.md). Filter by Origin and Provider to compare candidates, adopted imports and other assets. Only adopted imports create provenance checks. Dashboard refresh updates the [local notices draft](../references/assets/distribution.md) while preserving manual edits. Remote previews are never fetched.
@@ -226,14 +252,64 @@ Example with an existing monster, one explicitly requested effect and an existin
 - Use an OBJ source or a separate static OBJ preview (up to 1 MB, 8,000 vertices and 5,000 faces). Rotation, zoom and wireframe show approximate geometry only. Include a rendered turntable for lighting, materials, rigging and motion. Review the original in-engine. Add related media to the review record as proof when used for verification.
 - After updates open the local page, check search, category and status filters, confirm missing counts against designated targets, inspect representative previews and confirm the dashboard link back. A stale review cannot show green in the library. Resolve review-sync errors before sign-off.
 
+### Official Godot demos
+
+The Asset Library adds independent **Screen checks** and **Reference trials** filters when indexed demos are present. Expand the first disclosure for the visible result, input method and design takeaway. Expand the second for the earlier engine or web trial, source files and an edge test. Search covers both. A visible response applies only to the described action. A revision warning means the source links and observation describe a different snapshot. Live web exports can also differ from the catalog.
+
+Use the [demo workflow](../references/engines/godot-demo-workflow.md) to select relevant examples. Filter by demo topic alongside origin, provider and Godot type. Cards show source, catalog language and renderer, the suggested test and a live link only where listed. No dashboard network access is needed to read the records.
+
+Example candidate in docs/game/asset-candidates.json:
+
+    {
+      "name": "Key rebinding", "provider": "Godot demos",
+      "url": "https://github.com/godotengine/godot-demo-projects/tree/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/gui/input_mapping",
+      "reason": "Compare saved bindings after restarting with another controller.",
+      "godot": {"demo": "gui/input_mapping", "kind": "system"}
+    }
+
+For actual reuse follow [Godot imports](#godot-imports). Keep provider and url in provenance and extend provenance.godot with demo (exact catalog path), components (which upstream files were reused and where) and rights_review (observed terms per component). Set revision to the full lowercase commit hash actually used. The URL must match the official repository's /tree/REVISION/DEMO path. The snapshot revision is only a discovery default. Verify the chosen tree separately. Use the existing changes and proof fields for the modifications and game evidence. Missing or mismatched provenance keeps the same adopted checklist row open.
+
+For adopted demos keep one checklist row. Supply three distinct observations in `provenance.godot`. For example, a game that supports rebinding might record the following after testing.
+
+    {
+      "behavior": "Remapped jump to F, restarted and pressed F. The character jumped.",
+      "play_check": "Desktop export, keyboard. Applying the binding changed the tutorial prompt from Space to F.",
+      "edge_case": "Assigned the reserved menu key to jump. Cancel restored the prior binding and prompt."
+    }
+
+Use actual game results. Record the normal action in `behavior`, the build, input path and visible feedback in `play_check`, and a failure or boundary with observed recovery in `edge_case`. For editor-only or invisible systems, describe why a player action does not apply and give the observed editor or exported artifact change. A missing device for a required player path is still unverified. Keep a short record in the existing proof file and retain visual evidence for failures and milestones. Keep `passed` false until these checks and the export check succeed. The validator rejects placeholders, repeated outcomes and direct copies of the matching reference. Review the proof for accuracy. Earlier adopted entries need the additional screen check on review. Candidates and unrelated Godot assets have no new requirements.
+
+### Godot imports
+
+Follow [Godot adoption and export](../references/engines/godot-imports.md). A root project.godot or a progress.md line such as `- Engine: Godot 4.6` activates `godot.reuse` in checklist.md. Record the comparison and decision even if direct work wins. Use N/A only with a genuine scope reason. No file should be planned just to complete this check.
+
+Add a godot object at the top level of a shortlist candidate, or **inside provenance** on an adopted asset-library.json entry. Use an actual project-relative source such as the entry scene, plugin.cfg or extension descriptor. Keep the existing [provider, license and distribution fields](../references/assets/sourcing.md). Use Other for code or systems and the matching existing category for art. One adopted record supplies one provider checklist row. For example, the nested object for a runtime helper might look like this after verification. Replace all example evidence with real observations.
+
+    {
+      "kind": "runtime", "engine": "4.6.1 standard", "revision": "v1.2.3",
+      "target": "Linux x86_64, Compatibility", "impact": "local",
+      "comparison": "Reuses tested focus navigation across three grids without owning input settings.",
+      "inspection": "Read all scripts at the tag. No autoload, binary, network or persistence.",
+      "trial": "Clean project passed keyboard navigation, cancel and scene reload.",
+      "export_check": "Export launched without editor. Controller focus returned to the same item.",
+      "rollback": "Removed helper and restored the previous focus handler. Reload passed.",
+      "proof": "proof/focus-export.txt", "passed": true,
+      "code_only": true, "notice_only": true, "license_file": "licenses/focus-MIT.txt",
+      "notice_review": "Reviewed the complete MIT grant and copyright. No bundled media."
+    }
+
+Use kind asset, shader, template, editor, runtime, system or native. For candidates keep only known fields. Adopted imports need the example fields through passed, plus the normal review and evidence. Store and AssetLib links trigger checks even if the object is missing. Set godot explicitly for other sources. For native dependencies use native and include binary_review with the verified binary origin and tested platforms. Use impact local, architecture, save or both. For the last three store the decision in provenance.approval, even on CC0. For save or both, include godot.migration with old-save and restoration results. For editor tools prove exported output works without the tool. For pure art document the clean import and removal test.
+
+The final two lines apply to [notice-only code](../references/engines/godot-imports.md#notice-only-code). Store the actual complete UTF-8 license locally. The draft is for review. Shipped code requires provenance.credits pointing to the real packaged notice and credit_check recording the comparison. Keep that file separate from the draft. Add the installed package files to review sources, and the exact project settings, lock information and test artifacts to relevant references or proof. Refresh after changes. A missing, altered or failed test cannot count as a verified import.
+
 ### Character voices
 
-Follow [casting and recording](../references/audio/character-voices.md). Add one Voices entry per recorded line and locale. Filter by speaker, language and status. Search the original, script, emotion or scene. Playing a voice pauses other dialogue tracks. For an audition use a separate casting line ID, label the source as candidate A and list B, C and D under takes. Keep casting files out of shipping bundles. Include only dashboard-safe reference clips.
+Follow [Mirli casting and recording](../references/audio/character-voices.md). Add one Voices entry per spoken line and locale, including single-word calls. Use [Audio](#sound-effect-comparisons) for wordless reactions. Filter by speaker, language, audio type, tool and status. Search the original, script, emotion or scene. Playing a voice pauses other dialogue tracks. For an audition use a separate casting line ID, label the source as candidate A and list B, C and D under takes. Keep casting files out of shipping bundles. Include only dashboard-safe reference clips.
 
     {
       "name": "Arrival greeting", "category": "Voices", "source": "audio/en/inn/welcome.wav",
       "voice": {
-        "line": "inn.welcome", "speaker": "Innkeeper", "locale": "en",
+        "tool": "Mirli", "line": "inn.welcome", "speaker": "Innkeeper", "locale": "en",
         "profile": "host-v1", "emotion": "Warm, relieved",
         "context": "First meeting after the storm", "text": "Come in and warm up.",
         "reference": "refs/host-en.wav", "takes": {"Softer": "proof/soft.wav"}
@@ -244,11 +320,12 @@ Require line, speaker, locale, text and emotion. Add original for translated lin
 
 ### Sound effect comparisons
 
-Follow [game sound design](../references/audio/game-sfx.md). Use the playable final mix as source. Add an optional sfx object to the same library entry. Use project-relative audio exports and descriptive labels. Keep one master per source. Example:
+Follow [Earshot sound design](../references/audio/game-sfx.md). Use the playable final mix as source. Add an sfx object to each effect or wordless reaction in asset-library.json. Keep music separate. Use project-relative audio exports and descriptive labels. Keep one master per source.
 
     {
       "name": "Oak door", "category": "Audio", "source": "audio/door.wav",
       "sfx": {
+        "kind": "effect", "tool": "Earshot", "design": "door/shut",
         "trigger": "Door.Close on frame of contact, once per completed swing",
         "behavior": "World emitter at latch. Skip previous variation. Stop on unload.",
         "variants": {"Heavy": "audio/door-heavy.wav", "Light": "audio/door-light.wav"},
@@ -256,7 +333,26 @@ Follow [game sound design](../references/audio/game-sfx.md). Use the playable fi
       }
     }
 
-Within one card starting a track pauses the previous audio. Listen to isolated layers for defects and use the rendered mix to judge synchronization. Omit unused groups. Include all shipped variants in review sources and supporting stems in proof where applicable. Library metadata alone never verifies playback or adds a planned item.
+For a wordless cue, use the same speaker name as any related dialogue or name the creature group. Include the intended emotion. Do not add a dummy transcript, locale or dubbing requirement.
+
+    {
+      "name": "Startled gasp", "category": "Audio", "source": "audio/inn/gasp.wav",
+      "sfx": {
+        "kind": "reaction", "tool": "Earshot", "design": "gasp/breath",
+        "speaker": "Innkeeper", "emotion": "Startled, catching breath",
+        "trigger": "Window breaks while the innkeeper is awake",
+        "behavior": "Play once before the spoken warning. Cancel on scene exit."
+      }
+    }
+
+Within one card starting a track pauses the previous audio. Listen to isolated layers for defects and use the rendered mix to judge synchronization. Omit unused groups. Include all shipped variants in review sources and supporting stems in proof where applicable.
+
+### Game audio checklist
+
+- Use one of sfx or voice per source. Set tool to the actual source, normally Earshot for effect or reaction and Mirli for dialogue. Store revision, seed and reproducible settings in production records. Add a reason for alternatives, including licensed or recorded sources. An explanation never substitutes for required permission. Retain external provenance and rights checks.
+- The library can filter by type, tool and speaker across both categories. Existing sfx records without kind mean effect. Missing tool names appear as Unrecorded. Recover the original source before verification. Never infer the generator from a filename. Plain Audio entries such as music keep their existing workflow.
+- Each recorded cue contributes one automatic check. An adopted cue retains its provider row with the same audio requirements. Only set planned for owner-designated targets. Never add missing cues for a silent game, a rejected audition or an unrequested dub. Mark temporary renders with "temporary": true and replace them before sign-off.
+- Check triggers, cancellation, repetition and mix in gameplay. Compare reactions with the character's approved voice where available. Check actual dialogue against the script, speaker, locale and subtitle timing. Record the observed results and proof in review.json. Missing metadata, temporary renders and unverified playback remain open. Refresh after source, direction, tool, reference or trigger changes. Comparison-only variants, layers and alternate takes do not change the master's review. Track any shipped alternatives separately.
 
 ## Agent-managed consistency checks
 

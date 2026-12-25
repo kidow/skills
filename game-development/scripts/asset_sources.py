@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 from html import escape
 
 from evidence import meaningful, local_file, read
+import godot_assets
+import godot_demos
 
 
 def valid_url(value):
@@ -61,8 +63,11 @@ def snapshot(root, data):
     files = ("original", "notice", "credits")
     if provider(data) == "Sketchfab":
         files += ("engine_evidence",)
-    for key in files:
-        name = data.get(key)
+    paths = {key: data.get(key) for key in files}
+    if "godot" in data:
+        paths.update({"godot." + key: godot_assets.details(data).get(key)
+                      for key in ("proof", "license_file")})
+    for key, name in paths.items():
         if not isinstance(name, str):
             continue
         path = local_file(root, name)
@@ -111,6 +116,8 @@ def assess(root, entry, review, status):
     if data.get("commercial") is not True:
         missing.append("commercial use clearance")
     required = ["original", "notice"]
+    if godot_assets.applies(data):
+        missing.extend(godot_assets.checks(root, data, current["files"]))
     if provider(data) == "Sketchfab":
         missing.extend(model_checks(data))
         required.append("engine_evidence")
@@ -150,7 +157,7 @@ def assess(root, entry, review, status):
             if " ".join(data["credit"].split()) not in " ".join(text.split()):
                 missing.append("credit line in shipped text")
     if data.get("license") != "CC0-1.0":
-        if not meaningful(data.get("approval")):
+        if not meaningful(data.get("approval")) and not (key == "provenance" and godot_assets.notice_route(data)):
             missing.append("owner approval reference")
         if not meaningful(data.get("obligations")):
             missing.append("license obligations")
@@ -167,6 +174,7 @@ def assess(root, entry, review, status):
 def panel(root, data, preview, candidate=False):
     url = data.get("url")
     parts = ['<div class="oga">']
+    parts.append(godot_assets.panel(root, data, preview, candidate))
     if provider(data) == "Sketchfab":
         parts.append("<h3>Sketchfab model</h3>")
         for key, title in MODEL_FIELDS.items():
@@ -204,7 +212,7 @@ def panel(root, data, preview, candidate=False):
 def candidates(root, preview, rows):
     cards = []
     for row in rows:
-        cards.append(f'<section data-status="Candidate" data-origin="Shortlist" data-provider="{escape(provider(row))}"><small>Comparison only</small>'
+        cards.append(f'<section data-status="Candidate" data-origin="Shortlist" data-provider="{escape(provider(row))}" data-godot="{godot_assets.label(row)}" data-demo="{escape(godot_demos.topic(row))}" data-trial="{godot_demos.mode(row)}" data-play="{godot_demos.play_mode(row)}"><small>Comparison only</small>'
                      f'<h2>{escape(row["name"])}</h2><p>{escape(row["reason"])}</p>'
                      + panel(root, row, preview, True) + "</section>")
     if not cards:
@@ -229,7 +237,11 @@ def notices(root, rows, publish):
                   data.get("url") if valid_url(data.get("url")) else None, data.get("credit"),
                   data.get("changes"), status]
         lines = [" ".join(v.split()) if meaningful(v) else "[check]" for v in fields]
-        blocks.append("\n".join("    " + line for line in lines))
+        block = "\n".join("    " + line for line in lines)
+        if godot_assets.notice_route(data):
+            license_text = godot_assets.notice_text(root, data) or "[missing license text]"
+            block += "\n\n" + "\n".join("    " + line for line in license_text.splitlines())
+        blocks.append(block)
     if not blocks and not path.exists():
         return ""
     def marker(body):

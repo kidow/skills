@@ -11,4 +11,4 @@ Read the [OpenGameArt FAQ](https://opengameart.org/content/faq), submission note
 
 When a work explicitly offers alternative licenses, document the chosen one. Reconcile separate obligations for mixed packs. Stop adoption if ownership, terms, commercial use or distribution compatibility remain uncertain. Owner approval cannot supply missing rights.
 
-Explain the obligations and obtain the owner's decision before adopting non-CC0 assets. Verify credit text in the actual shipped credits or notice file and inspect the exported package. Check the [compliance review](../compliance/review.md) again for platform or distribution changes. Record evidence using the [library fields](sourcing.md).
+Explain the obligations and obtain the owner's decision before adopting non-CC0 assets unless the [Godot notice-only code exception](../engines/godot-imports.md#notice-only-code) applies. Verify credit text in the actual shipped credits or notice file and inspect the exported package. Check the [compliance review](../compliance/review.md) again for platform or distribution changes. Record evidence using the [library fields](sourcing.md).

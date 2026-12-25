@@ -22,6 +22,8 @@ Inspect the target directory, including hidden project markers and nested projec
 
 ## Manage the work
 
+Use the [project agent setup](references/workflow/agent-setup.md) when starting a game or coordinating sessions. Keep durable rules in one place, separate manual edits from generated work, and verify handoffs independently. For changes, select [test tiers](scripts/usage.md#change-based-tests) and add player-input simulations where relevant. Reserve bounded review loops for ambiguous creative work.
+
 After each game change, run relevant automated checks and a short playthrough in the running game. At major milestones run the full in-scope journey and regression tests. Use the [testing routes](references/testing/index.md) to select checks and [test strategy](references/testing/strategy.md) for evidence and missing environments. Keep required unverified checks open while continuing independent work.
 
 For decisions not covered by an existing agreement or a specific approval rule, use the following boundary throughout development:
@@ -122,6 +124,7 @@ Use the same neutral dashboard layout and fixed light palette across projects. K
 - [Character design](references/characters/actors.md) — Present four visual options per lead or key NPC for individual selection. Use the approved style for supporting characters without a separate design vote.
 
 - [Library selection](references/engineering/architecture.md) — Check existing capabilities and evaluate proven open-source libraries before writing a custom solution. Implement directly when no candidate fits.
+- [Godot assets and reusable systems](references/engines/godot.md) — Find relevant [official demos](references/engines/godot-demo-workflow.md). Compare screen checks with engine trials, inspect the source and replay the interaction before adapting it. Compare direct work with isolated, version-matched imports. Ask before architecture or save changes. For adopted files record notices, actual game input, visible feedback and boundary results in the Asset Library.
 
 For every game, including a small prototype, manage the [consistency record](references/production/consistency.md) across sessions. Present one initial approval set covering only relevant visual, audio, character voice and interface writing samples. Track files, rule changes and review evidence with [review tools](scripts/usage.md). Do not require the user to maintain the inventory.
 
@@ -241,8 +244,8 @@ Select the narrowest match for the current question. Read the shared genre guide
 - [art](references/production/art.md) — Visual direction, sprites, and models
 - [Audio production](references/production/audio.md) — When choosing a new score, present four playable 15–30 second samples for the owner to hear and select before producing the soundtrack. Reuse the selected direction for later cues.
 - [Spatial audio](references/audio/steam-audio.md) — Across storefronts, compare engine audio and Steam Audio when direction, distance, barriers or room response affects play. Present matched sound and performance evidence for owner choice. Preserve critical cues and verify fallbacks per target in the [Spatial Audio dashboard](references/audio/spatial-audio-records.md).
-- [Game sound design](references/audio/game-sfx.md) — Default to local Mirli Soundbox for game effects, UI cues and ambience. Plan triggers, layers, variants and spatial behavior. Keep playable comparisons in the Asset Library and verify in the game. Keep score and dialogue workflows separate.
-- [Character and NPC voices](references/audio/character-voices.md) — Recommend coverage before recording and let the owner choose. Default to Mirli Soundbox. Audition four voices per lead or minor role group, reuse approved profiles and maintain the Voices library. Obtain separate approval for additional dubbed languages.
+- [Game sound design](references/audio/game-sfx.md) — Default to local Earshot for effects, UI, Foley, ambience and wordless reactions. Record the actual tool and cue type in the [Asset Library](scripts/usage.md#sound-effect-comparisons). Compare variants and verify triggers, mix and character fit in play.
+- [Character and NPC dialogue](references/audio/character-voices.md) — Default to Mirli Soundbox for spoken lines, including single words. Let the owner choose coverage. Audition four voices per lead or minor role group, reuse approved profiles and maintain the Voices library. Obtain separate approval for additional dubbed languages.
 - [ui-ux](references/production/ui-ux.md) — Navigation, controls, and accessibility
 - [Optimization](references/optimization/index.md) — Research target hardware and comparable games during planning. Obtain owner approval of minimum specs and core performance targets. Profile measured bottlenecks and verify regressions against matched builds.
 

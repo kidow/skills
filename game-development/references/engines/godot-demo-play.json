@@ -1,0 +1,995 @@
+{
+  "revision": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+  "methods": {
+    "desktop": "Godot 4.8 · desktop viewport",
+    "managed": "Godot .NET 4.7 · desktop viewport",
+    "cursor": "Godot 4.8 · remote cursor substituted for OS coordinates",
+    "web": "Official web export · revision unknown",
+    "mixed": "Godot 4.8 and official web export · web revision unknown",
+    "local": "Godot 4.8 · loopback only",
+    "managed_local": "Godot .NET 4.7 · loopback only",
+    "rtc": "Godot 4.8 · WebRTC native 1.2.2 · local peers only"
+  },
+  "projects": {
+    "2d/bullet_shower": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Sweep through the bullet field",
+      "result": "The face followed the pointer and turned red among white shots.",
+      "apply": "Keep hit feedback on the player when projectile density obscures individual collisions."
+    },
+    "2d/custom_drawing": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Select Polygons, then Animation",
+      "result": "The line examples gave way to filled triangles and then animated segments.",
+      "apply": "Compare static and animated drawing with the same stroke settings."
+    },
+    "2d/dodge_the_creeps": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Start, steer, lose, restart and move left",
+      "result": "The start screen returned at score 2. Restart cleared the score and accepted new movement.",
+      "apply": "Reset score and input together and confirm stale enemies disappear."
+    },
+    "2d/drawable_textures": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drag diagonally over the canvas, switch from cube to sphere and draw again",
+      "result": "Red dots appeared on the canvas and cube. Marks remained visible on the sphere after switching.",
+      "apply": "Check stroke continuity and persistence across mesh changes."
+    },
+    "2d/dynamic_tilemap_layers": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Walk under the central tiles and out to the right",
+      "result": "Lower tiles faded around the square, then became solid-looking again behind it.",
+      "apply": "Test entry and exit separately before using the trick for secret rooms."
+    },
+    "2d/finite_state_machine": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move right, attack and trigger damage",
+      "result": "A sword appeared in Attack. Damage turned the body red and displayed Stagger over Idle.",
+      "apply": "Expose the interrupted and current states together when diagnosing combat."
+    },
+    "2d/glow": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drag the cave and toggle G",
+      "result": "The opening moved from the right edge into view and the bright beach changed intensity.",
+      "apply": "Keep the camera fixed when comparing glow settings."
+    },
+    "2d/hexagonal_map": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move southeast, then west around trees",
+      "result": "The map scrolled under the centered figure and nearby rocks moved relative to it.",
+      "apply": "Check diagonals against the grid and use landmarks to judge scrolling."
+    },
+    "2d/instancing": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Click above the basin several times",
+      "result": "Blue balls fell toward the sloped floor and piled up in the low points.",
+      "apply": "Space out spawns and test accumulation where the floor traps bodies."
+    },
+    "2d/isometric": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Walk down and right through the dungeon, then left",
+      "result": "The room shifted around the centered character. Masonry occluded the character near a corner.",
+      "apply": "Check return movement near occluding corners and keep the player locatable."
+    },
+    "2d/kinematic_character": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move off the upper platform and reverse at the bottom",
+      "result": "The square fell past moving ledges and reached the lower slope.",
+      "apply": "Check missed jumps and recovery routes as well as successful jumps."
+    },
+    "2d/light2d_as_mask": {
+      "mode": "observed",
+      "method": "desktop",
+      "input": "Drag over the mask scene and watch",
+      "result": "Separate patches revealed the building and street as they moved. Drag control was not established.",
+      "apply": "Treat it as a reveal effect and test mask boundaries over adjacent sprites."
+    },
+    "2d/lights_and_shadows": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Toggle direction and point lights separately",
+      "result": "Colored pools vanished while long parallel shadows remained. Point lights restored color.",
+      "apply": "Keep the important silhouettes readable even with one light group off."
+    },
+    "2d/navigation": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Click the lower right corridor and then near the top",
+      "result": "A red route traced bends and the moving marker advanced along it.",
+      "apply": "Show the route while traveling and check retargeting before arrival."
+    },
+    "2d/navigation_astar": {
+      "mode": "input",
+      "method": "web",
+      "input": "Click a clear destination, an asteroid and a new clear cell in the official web build",
+      "result": "The ship followed a marked route around rocks and arrived. The asteroid produced no move and a new valid route appeared on the next click.",
+      "apply": "Distinguish a blocked destination from an unresponsive command."
+    },
+    "2d/navigation_mesh_chunks": {
+      "mode": "input",
+      "method": "cursor",
+      "input": "Drag to set the start, then point toward the lower right and back up",
+      "result": "Three paths extended from the new start and shortened when retargeted. The yellow path took wider bends.",
+      "apply": "Compare corner cutting at the same cursor targets before choosing smoothing."
+    },
+    "2d/particles": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Toggle trails, lengthen them, pause and resume",
+      "result": "Long turquoise ribbons appeared on the right and the particle field stopped and resumed.",
+      "apply": "Freeze a frame for comparing trail silhouettes against the background."
+    },
+    "2d/physics_platformer": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Run right, jump, fire and cross the ledge",
+      "result": "The camera followed the character down to a lower path beside a red enemy. A projectile hit was not confirmed.",
+      "apply": "Keep an escape route visible below blind drops."
+    },
+    "2d/physics_tests": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Choose Functional Tests and Box Stack, pause and step",
+      "result": "A vertical stack of outlines appeared with a Paused label and frame counter.",
+      "apply": "Keep test selection and paused stepping available together."
+    },
+    "2d/platformer": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Collect coins, pause, switch to two players and move apart",
+      "result": "The HUD showed 3 coins. The pause menu opened two independent views with blue and pink avatars.",
+      "apply": "Show the cost of switching modes if progress will reset."
+    },
+    "2d/polygons_lines": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Select 8× in the MSAA menu",
+      "result": "The label changed from Disabled to 8× while the same shapes remained visible.",
+      "apply": "Use native-size comparisons before judging edge quality."
+    },
+    "2d/pong": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drive the left paddle down and the right paddle up",
+      "result": "The cyan and magenta paddles moved in opposite directions while the ball crossed the center.",
+      "apply": "Give players distinguishable colors and test simultaneous key rollover separately."
+    },
+    "2d/role_playing_game": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Walk around the hedge, inspect the key, approach the opponent, attack and flee",
+      "result": "The key prompted dialogue and remained visible. Combat dimmed the map, both health bars fell on attack and fleeing restored the adjacent map positions.",
+      "apply": "Separate inspection from collection and protect against immediate retrigger after fleeing."
+    },
+    "2d/screen_space_shaders": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Choose Negative from the FX menu",
+      "result": "Canal colors inverted while the effect menu remained legible.",
+      "apply": "Keep essential UI outside gameplay color filters."
+    },
+    "2d/skeleton": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move left to the ledge, jump and reverse right",
+      "result": "The skeleton spread its legs in the air and changed pose on reversal.",
+      "apply": "Check limb silhouettes at takeoff and when reversing direction."
+    },
+    "2d/sprite_shaders": {
+      "mode": "observed",
+      "method": "desktop",
+      "input": "Compare both sprite rows",
+      "result": "The same subject showed outlines, glow, stretching and silhouette changes side by side.",
+      "apply": "Use one pose to compare how well status effects preserve identity."
+    },
+    "2d/tween": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Start animation, pause mid-path and resume",
+      "result": "The icon moved down and right, changed tint and stopped between endpoints.",
+      "apply": "Check that resuming preserves intermediate position and tint."
+    },
+    "3d/antialiasing": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance to Thin Lines and open the AA selector",
+      "result": "The thin-line scene offered settings from disabled through 8×. Edge quality needs a native-size view.",
+      "apply": "Use fine geometry for comparison and check text independently."
+    },
+    "3d/csg": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance from Union to Subtraction",
+      "result": "A large curved recess replaced the joined volume on the blue checked cube.",
+      "apply": "Use contrasting surface grids to spot orientation errors at cuts."
+    },
+    "3d/decals": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Press P twice and advance from bullet impacts to paint",
+      "result": "Blue splatter replaced the impact example. Individual hit placement was unclear.",
+      "apply": "Check whether old marks disappear when changing modes."
+    },
+    "3d/global_illumination": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Try Space, R, F and W in the dark room",
+      "result": "The room brightened and its features became visible in the reflective sphere.",
+      "apply": "Compare direct illumination and reflections against the same landmark."
+    },
+    "3d/graphics_settings": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Choose Very Low and then Ultra and inspect the ship",
+      "result": "Shadow resolution changed from minimum to high, contact shadows returned and a green glow spread over the deck.",
+      "apply": "Check presets against both their constituent settings and a visible landmark."
+    },
+    "3d/ik": {
+      "mode": "input",
+      "method": "cursor",
+      "input": "Advance to FABRIK and move from upper right to lower left and back near the shoulder",
+      "result": "The blue target box tracked the pointer across the rig. Full limb alignment was not verified.",
+      "apply": "Check reachable and unreachable targets separately."
+    },
+    "3d/kinematic_character": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance and jump toward the wall, then reset",
+      "result": "The wooden cube approached the wall and returned to a close view after reset.",
+      "apply": "Check camera recovery alongside character reset."
+    },
+    "3d/labels_and_texts": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance from multiline text to two-sided text",
+      "result": "The outlined prompt asked to rotate to the other side. The back face was not checked.",
+      "apply": "Verify legibility from both sides of a sign."
+    },
+    "3d/lights_and_shadows": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance, enable the sun and advance again",
+      "result": "The dim omni example gave way to a bright shadowed scene and soft shadows.",
+      "apply": "Inspect player silhouettes at the darkest setting."
+    },
+    "3d/material_testers": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Cycle from White Plastic through Mirror to Dark Wood",
+      "result": "The environment was prominent on the mirror and subdued on the other samples.",
+      "apply": "Judge materials against a shared environment and angle."
+    },
+    "3d/navigation": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Click the lower left of the terrain, then above the ramp",
+      "result": "The robot moved left and the white route changed toward the ramp.",
+      "apply": "Check retargeting while the agent is still moving."
+    },
+    "3d/navigation_mesh_chunks": {
+      "mode": "input",
+      "method": "cursor",
+      "input": "Set a start left of the red block, point across it and then toward the near edge",
+      "result": "The three paths bent around the block. Moving the target nearer gave a much straighter route.",
+      "apply": "Inspect projected targets on both sides of the obstacle and compare corner clearance."
+    },
+    "3d/occlusion_culling_mesh_lod": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move and toggle O, L and Space",
+      "result": "Diagnostics showed disabled culling and LOD, revealing extra rows of spheres behind the wall.",
+      "apply": "Compare hidden geometry while holding the viewpoint fixed."
+    },
+    "3d/particles": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Switch from CPU force field to CPU explosion",
+      "result": "The white plume changed into a spreading gold burst with a shadow.",
+      "apply": "Check burst readability against both floor and sky."
+    },
+    "3d/physical_light_camera_units": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drag the clock from afternoon to 00:34 and back to 16:34",
+      "result": "The room went dark before sunlight formed a very bright patch on the table.",
+      "apply": "Check exposure transitions where important objects cross sunlight."
+    },
+    "3d/physics_interpolation": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move, use Tab and T and click",
+      "result": "The first-person view changed to an overhead look at the capsule and cube. Timing was not measured.",
+      "apply": "Compare camera modes using a fixed movement sequence."
+    },
+    "3d/physics_tests": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Select Functional Tests and Box Pyramid, pause and step",
+      "result": "A yellow wireframe pyramid appeared and the pause indicator came on.",
+      "apply": "Step through settling before tuning contact behavior."
+    },
+    "3d/platformer": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move forward, jump and steer right",
+      "result": "The character crossed grass toward the wall and the camera closed in tightly.",
+      "apply": "Check occlusion while jumping near a wall."
+    },
+    "3d/procedural_materials": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance the noise-based material example",
+      "result": "Grass changed to sand across both the sphere and floor.",
+      "apply": "Compare scale on curved and flat surfaces together."
+    },
+    "3d/ragdoll_physics": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Press Space twice and try reset",
+      "result": "Blue figures spilled down the ramp onto the stairs. Reset was unclear.",
+      "apply": "Check that recovery clears earlier bodies."
+    },
+    "3d/rigidbody_character": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move and jump, then reset",
+      "result": "The capsule rose above a ledge and returned beside the yellow boxes.",
+      "apply": "Check respawn relative to movable props."
+    },
+    "3d/sky_shaders": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drag time later and toggle F2",
+      "result": "The sample spheres reappeared dark and glossy under a night sky.",
+      "apply": "Check sky illumination against reference swatches."
+    },
+    "3d/soft_body_physics": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Try C and B, then reset",
+      "result": "Extra cloth draped into the foreground. Reset restored a single cloth over the box.",
+      "apply": "Check that reset removes every added body."
+    },
+    "3d/sprites": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move and advance from Basic to Billboarded Two Sided",
+      "result": "The example changed and some sprites were visible edge-on.",
+      "apply": "Check camera-facing actors during lateral passes."
+    },
+    "3d/squash_the_creeps": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Restart from the defeat prompt, move and jump",
+      "result": "The enemy wave resumed with a zeroed score and an active player.",
+      "apply": "Verify that defeat clears score and returns control."
+    },
+    "3d/tonemap_color_correction": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drag saturation from −2 to +2",
+      "result": "Cyan, magenta and yellow samples changed to strong red, green and blue.",
+      "apply": "Use known swatches to check gameplay color coding."
+    },
+    "3d/trails": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Advance to Local vs Billboard",
+      "result": "White curved ribbons appeared at different angles under the two labels.",
+      "apply": "Compare trail width when the view runs along the path."
+    },
+    "3d/truck_town": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Select the minivan, accelerate, steer and try R",
+      "result": "The vehicle tipped into a narrow depression and stayed at zero speed after the reset attempt.",
+      "apply": "Provide an obvious recovery action for overturned vehicles."
+    },
+    "3d/variable_rate_shading": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Change VRS mode from Texture to Disabled",
+      "result": "The colored inset disappeared while the floating blocks remained. GPU savings were not measured.",
+      "apply": "Check actual shading support and performance separately."
+    },
+    "3d/visibility_ranges": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Fly forward and toggle L and F, then re-enable visibility ranges",
+      "result": "The status changed and tree clusters moved through the foreground.",
+      "apply": "Test transitions against distant landmarks while moving."
+    },
+    "3d/volumetric_fog": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move forward and adjust fog with Left and Space",
+      "result": "The box grew larger while colored light pools remained diffuse through haze. Density changes were hard to isolate.",
+      "apply": "Check silhouette contrast at the intended encounter distance."
+    },
+    "3d/voxel": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Choose Start Game and Flat Grass, walk, jump, click and press Escape",
+      "result": "The grass world opened with a crosshair and the pause menu offered Resume and Main Menu. Block removal was not confirmed.",
+      "apply": "Test terrain edits separately from world loading and pause."
+    },
+    "3d/waypoints": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Walk toward the wall, sidestep and reverse direction",
+      "result": "The green marker moved from the screen edge onto the nearby platform while red and blue labels tracked their targets.",
+      "apply": "Keep edge hints distinct from on-screen destinations."
+    },
+    "audio/audio_effects": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Enable Amplify and Reverb, press Meow and disable Amplify",
+      "result": "The two switches could be changed independently. No listening check.",
+      "apply": "Show active effects and compare dry and processed playback at matched levels."
+    },
+    "audio/bpm_sync": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Start System Clock and switch to Sound Clock",
+      "result": "The active arrow changed and the beat counter restarted. Audible alignment is untested.",
+      "apply": "Check drift over a long track on real output."
+    },
+    "audio/device_changer": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Select Default, set device and press Play Audio",
+      "result": "The control changed to Stop Audio. No second output was available.",
+      "apply": "Keep the current selection and test recovery after unplugging."
+    },
+    "audio/generator": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Drag frequency up and playback volume down",
+      "result": "The readouts diverged from the starting 440 Hz and volume. No pitch check.",
+      "apply": "Expose units and constrain loudness when tuning a generated sound."
+    },
+    "audio/mic_record": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Disable stereo and change 16-bit to 8-bit",
+      "result": "The format label changed while Play stayed disabled. No microphone capture.",
+      "apply": "Gate playback on a successful recording and handle denied access."
+    },
+    "audio/midi_piano": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Try a piano key with the pointer and A and S",
+      "result": "No key highlight appeared. MIDI hardware was unavailable.",
+      "apply": "Verify note release with a connected device."
+    },
+    "audio/rhythm_game": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Tap Space as notes approach, pause and resume with P and change scroll speed",
+      "result": "A pause label appeared. Later taps showed a Miss, a red marker and an early timing offset. Audio sync remains untested.",
+      "apply": "Separate note travel speed from hit windows and expose timing feedback."
+    },
+    "audio/spectrum": {
+      "mode": "observed",
+      "method": "desktop",
+      "input": "Watch the spectrum over several frames",
+      "result": "The relative heights of the blue and purple bars shifted independently with mirrored bars below.",
+      "apply": "Test peaks and silence before driving effects from a frequency band."
+    },
+    "audio/text_to_speech": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Filter voices by en and raise the speech rate",
+      "result": "The voice list changed from Korean to English locales and the rate rose. Speech was not played.",
+      "apply": "Offer a fallback when a requested locale has no matching voice."
+    },
+    "compute/heightmap": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Generate with CPU and GPU using one seed",
+      "result": "Both displayed a noise field and a similarly shaped island mask. No pixel or speed equivalence was measured.",
+      "apply": "Use one seed to check fallback terrain and compare collision separately."
+    },
+    "compute/post_shader": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Toggle G and S, then G again",
+      "result": "A shaded gray cube and sphere gave way to a four-color quadrant display.",
+      "apply": "Separate effect toggles so diagnostics can be tested independently."
+    },
+    "compute/texture": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Enable rotation, increase mouse size and drag over the water",
+      "result": "The water plane turned and circular ripples were visible. Rain also produced ripples.",
+      "apply": "Isolate player splashes from ambient ones when testing impact radius."
+    },
+    "gui/accessibility": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Enter hp in the live-region field and press Set",
+      "result": "The text appeared in the separate live-region display. Screen-reader output was not tested.",
+      "apply": "Check that a status announcement leaves keyboard focus in place."
+    },
+    "gui/bidi_and_font_features": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Switch from line breaking to Variable Fonts and Font Features",
+      "result": "A variable-size sample gave way to side-by-side substitutions and fraction examples.",
+      "apply": "Test localized numerals in the same font used for counters."
+    },
+    "gui/control_gallery": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Change a slider, toggle a switch, choose Tab 4 and open the options menu",
+      "result": "The value bar moved, the selected tab label updated and a menu opened over the panel.",
+      "apply": "Check focus restoration when nested controls close."
+    },
+    "gui/custom_splash_screen": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Wait through the logo and click Restart",
+      "result": "The completion message faded and the logo reappeared.",
+      "apply": "Allow boot transitions to run again without a duplicate menu."
+    },
+    "gui/drag_and_drop": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Drag red onto gray, then onto the center tile",
+      "result": "Both targets became red while the source stayed red.",
+      "apply": "Make copy versus move behavior explicit in inventory drag feedback."
+    },
+    "gui/gd_paint": {
+      "mode": "input",
+      "method": "web",
+      "input": "Draw with Pencil, drag a rectangle across it and undo once",
+      "result": "The rectangle disappeared and the earlier dotted diagonal remained.",
+      "apply": "Record undo by stroke and interpolate gaps during quick drags."
+    },
+    "gui/input_mapping": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Bind Move Left and Move Right to L, then try Escape for Look Up",
+      "result": "Both actions retained L and Escape became a binding.",
+      "apply": "Define duplicate handling and a cancel path before copying this rebinder."
+    },
+    "gui/msdf_font": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Press S, enlarge the outline and switch back",
+      "result": "Traditional and MSDF labels alternated on rotating text. The orange outline grew visibly.",
+      "apply": "Check thick outlines on small punctuation in motion."
+    },
+    "gui/multiple_resolutions": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Increase GUI Margin to 25",
+      "result": "The inner marker and corner icons inset while the outside label stayed near the edge.",
+      "apply": "Keep safe-area content separate from full-bleed decoration."
+    },
+    "gui/pseudolocalization": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Toggle pseudolocalization off and on and process the example",
+      "result": "The title and controls returned to plain text and then expanded accented text. The sample output changed too.",
+      "apply": "Include localized controls and dynamic text in overflow checks."
+    },
+    "gui/regex": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Add z to the start of the expression and remove it",
+      "result": "The capture output cleared and two groups returned when the pattern was restored.",
+      "apply": "Clear obsolete results when the input stops matching."
+    },
+    "gui/rich_text_bbcode": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Use Pause twice and hover over styled text",
+      "result": "The pause control changed appearance and the inline icon remained visible. Tooltip and animation suspension were inconclusive.",
+      "apply": "Check hover targets and pause behavior with a known moving span."
+    },
+    "gui/theming_override": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Click both override buttons and Reset All",
+      "result": "Colored outlines and a tinted heading appeared, then the neutral theme returned.",
+      "apply": "Check that reset clears local overrides as well as inherited colors."
+    },
+    "gui/translation": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Switch to Japanese and then Spanish",
+      "result": "The flag, greeting and button localized together while the explanatory text stayed in English.",
+      "apply": "Audit text and locale-specific images separately."
+    },
+    "gui/ui_mirroring": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Select Swap Locale",
+      "result": "The back controls and text moved to the right. The navigation order changed.",
+      "apply": "Mirror navigation while preserving objects that have a physical direction."
+    },
+    "loading/autoload": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Use Go to Scene B and then Go to Scene A",
+      "result": "The label and return button changed together and the original screen came back.",
+      "apply": "Check which state survives a round trip through the shared loader."
+    },
+    "loading/load_threaded": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Start loading and choose Mona Lisa from the unlocked strip",
+      "result": "The selectors became available and the painting appeared in the empty viewer.",
+      "apply": "Keep selection disabled until the matching resource is usable."
+    },
+    "loading/runtime_save_load": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Enter res://examples/images/godot_icon.bmp and press Enter",
+      "result": "The icon and BMP label appeared. Export was not tested.",
+      "apply": "Validate content before displaying user-supplied files."
+    },
+    "loading/scene_changer": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move from scene A to B and back with the on-screen controls",
+      "result": "The scene name and destination button flipped and then returned.",
+      "apply": "Guard against repeated requests during a switch."
+    },
+    "loading/serialization": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move down, save JSON, walk right and load JSON",
+      "result": "The green avatar returned left to the saved position and the surrounding enemies returned to their earlier layout.",
+      "apply": "Restore related state together and test a damaged save separately."
+    },
+    "loading/threads": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Use Load in Thread and inspect the result after completion",
+      "result": "The empty frame filled with a portrait after the request. Frame pacing was not measured.",
+      "apply": "Show pending state and prevent duplicate load requests."
+    },
+    "misc/2.5d": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Move right, jump, then move up and left",
+      "result": "Blue platforms shifted around the centered figure, leaving gaps at the edges.",
+      "apply": "Use a ground marker to disambiguate depth at platform edges."
+    },
+    "misc/custom_logging": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Print a message and a warning",
+      "result": "The scrolling log appended a plain line and a highlighted warning with context.",
+      "apply": "Preserve severity and avoid disclosing sensitive fields in a debug overlay."
+    },
+    "misc/graphics_tablet_input": {
+      "mode": "limited",
+      "method": "mixed",
+      "input": "Drag on the canvas and turn pressure sensitivity off",
+      "result": "The switch changed but a mouse drag left no sustained ink. No pressure pen was available.",
+      "apply": "Test zero-pressure movement and actual stylus strokes independently."
+    },
+    "misc/hdr_output": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Lower maximum luminance and toggle HDR off",
+      "result": "The white limit fell and the luminance slider disappeared. The streamed view cannot certify HDR output.",
+      "apply": "Check display calibration on an HDR panel and retain an SDR path."
+    },
+    "misc/joypads": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Switch controller ID from zero to one and back",
+      "result": "Both slots reported no controller. No axis or vibration check.",
+      "apply": "Handle disconnect and empty slots before relying on rumble."
+    },
+    "misc/large_world_coordinates": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Stop automatic movement, jump to a large X preset and reset",
+      "result": "The sphere and plane disappeared at the distant coordinate and returned at reset with particles.",
+      "apply": "Keep a return-to-origin control when testing precision loss."
+    },
+    "misc/matrix_transform": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Open the runtime scene and try movement",
+      "result": "The viewport stayed blank. The axes require editor inspection.",
+      "apply": "Inspect parent and child transforms with editor markers."
+    },
+    "misc/multiple_windows": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Choose Show Dialog under Confirmation Dialog",
+      "result": "A centered modal with Cancel and OK appeared over the controls.",
+      "apply": "Check both dismissal routes and restore the invoking focus."
+    },
+    "misc/noise_viewer": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Choose Random Seed twice",
+      "result": "The seed changed and a different grayscale cloud pattern replaced the original.",
+      "apply": "Keep the seed alongside procedural previews for reproduction."
+    },
+    "misc/os_test": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Use Change Window Title",
+      "result": "The control highlighted but the native title bar was outside the viewport.",
+      "apply": "Verify native effects outside the game view and isolate diagnostic actions."
+    },
+    "misc/pause": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Click Pause and open Cube Process Mode",
+      "result": "The cube stopped, Unpause appeared and the process menu still opened.",
+      "apply": "Keep menu processing active while gameplay is frozen."
+    },
+    "misc/window_management": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Toggle Fixed Size",
+      "result": "A fixed-size indicator appeared under the window mode readout. Native resizing remains untested.",
+      "apply": "Expose current window constraints when enabling display options."
+    },
+    "mobile/android_iap": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Continue past billing prerequisites",
+      "result": "The store and purchased tabs opened empty. The billing class was missing and no purchase ran.",
+      "apply": "Provide an unavailable state and test receipts in an Android test track."
+    },
+    "mobile/multitouch_cubes": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Drag across each upper cube",
+      "result": "The first two cubes rotated differently while the lower pair stayed upright. Only a single pointer was simulated.",
+      "apply": "Check pinch and rotation ownership with two real contacts."
+    },
+    "mobile/multitouch_view": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Press, drag and release one simulated contact",
+      "result": "A red marker appeared during the drag and vanished after release. No simultaneous fingers were tested.",
+      "apply": "Test interrupted gestures and out-of-order lifts on a device."
+    },
+    "mobile/sensors": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Inspect the sensor view at runtime",
+      "result": "The cubes and axes were visible but all sensor values stayed zero. No mobile sensor feed.",
+      "apply": "Distinguish a missing sensor from a stationary device."
+    },
+    "mono/2.5d": {
+      "mode": "input",
+      "method": "managed",
+      "input": "Move right, jump and reverse left",
+      "result": "Platforms slid off one side of the centered figure and came back on the opposite side.",
+      "apply": "Check landing readability near the screen edge in the managed build."
+    },
+    "mono/android_iap": {
+      "mode": "blocked",
+      "method": "managed",
+      "input": "Inspect the C# billing screen",
+      "result": "The setup warning reported no billing support. No purchase or consumption was requested.",
+      "apply": "Disable unsupported store actions and test with a configured Android account."
+    },
+    "mono/dodge_the_creeps": {
+      "mode": "input",
+      "method": "managed",
+      "input": "Press Start and weave left, down and right through enemies",
+      "result": "Get Ready gave way to moving enemies and the score increased from zero to eight.",
+      "apply": "Check spawn safety and keep the score visible in narrow layouts."
+    },
+    "mono/multiplayer_pong": {
+      "mode": "input",
+      "method": "managed_local",
+      "input": "Host a local C# match, join from a second process and move both paddles",
+      "result": "Both views showed opposite You markers, matching paddle positions and the same 2–1 score.",
+      "apply": "Identify local ownership and compare both peers after a point."
+    },
+    "mono/pong": {
+      "mode": "input",
+      "method": "managed",
+      "input": "Hold W and then Down",
+      "result": "The cyan paddle rose and the purple paddle dropped while the ball moved across the court.",
+      "apply": "Check opposite key groups and edge limits before adding simultaneous input."
+    },
+    "mono/squash_the_creeps": {
+      "mode": "input",
+      "method": "managed",
+      "input": "Press Enter, move sideways and jump among enemies",
+      "result": "The player appeared with score zero and a collision brought back the retry overlay.",
+      "apply": "Keep the retry action visible and protect the next spawn."
+    },
+    "networking/multiplayer_bomber": {
+      "mode": "input",
+      "method": "local",
+      "input": "Host, join locally, start as host, move both players, plant bombs and retreat",
+      "result": "Bombs appeared in both views. Obstacles disappeared and both showed Host 1 and Guest 5 despite reversed HUD ordering.",
+      "apply": "Compare scores by player identity and verify blast changes on both peers."
+    },
+    "networking/multiplayer_pong": {
+      "mode": "input",
+      "method": "local",
+      "input": "Host a local match, join and move host up and guest down",
+      "result": "The cyan and pink paddles diverged vertically in both views. Each side marked its own paddle.",
+      "apply": "Check local ownership separately from shared ball state."
+    },
+    "networking/webrtc_minimal": {
+      "mode": "observed",
+      "method": "rtc",
+      "input": "Start without the native extension, then relaunch with it",
+      "result": "Initially the peer failed. The installation reminder remained on screen after setup, but both peers logged receipt of the automatic greetings. No manual controls.",
+      "apply": "Show channel state and delivery separately from dependency instructions."
+    },
+    "networking/webrtc_signaling": {
+      "mode": "input",
+      "method": "rtc",
+      "input": "Listen, start two clients, stop the second, rejoin with the first room code, ping from both and stop the guest",
+      "result": "Blank codes created separate rooms. With the same code the peer lists populated, both pings reached both clients and the host showed guest disconnection.",
+      "apply": "Expose a copyable room code and distinguish room membership from an open gameplay channel."
+    },
+    "networking/websocket_chat": {
+      "mode": "input",
+      "method": "local",
+      "input": "Listen locally, connect two clients and send hi from the first",
+      "result": "The server logged receipt and the second client showed the message. The third remained disconnected.",
+      "apply": "Compare the sender echo, receiver and disconnected states separately."
+    },
+    "networking/websocket_minimal": {
+      "mode": "input",
+      "method": "local",
+      "input": "Click Send Ping, Send Pong and Send Ping",
+      "result": "The server displayed two Pings and the client displayed a Pong with timestamps.",
+      "apply": "Keep send and receive history separate when diagnosing directionality."
+    },
+    "networking/websocket_multiplayer": {
+      "mode": "input",
+      "method": "local",
+      "input": "Host in one panel, connect a second and use Do Action",
+      "result": "Both rosters populated and a roll appeared on the opposite panel. The enabled action changed sides.",
+      "apply": "Separate player identifiers from duplicate display names and enforce turn ownership."
+    },
+    "plugins": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Open the runtime and try movement and a click",
+      "result": "A cropped graphic was visible but no usable editor controls appeared.",
+      "apply": "Exercise each plugin in an isolated editor project before enabling it."
+    },
+    "viewport/2d_in_3d": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Press W and Down while facing the in-world monitor",
+      "result": "The cyan paddle rose and purple dropped inside the 3D screen.",
+      "apply": "Scope input to the monitor and check that leaving it restores movement."
+    },
+    "viewport/3d_in_2d": {
+      "mode": "observed",
+      "method": "desktop",
+      "input": "Watch the paired robots during movement-key attempts",
+      "result": "The right robot rotated to profile beside the animated sprite. No input response was isolated.",
+      "apply": "Compare scale, pivot and lighting against neighboring sprites."
+    },
+    "viewport/3d_scaling": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Use Space and Enter twice",
+      "result": "The overlay cycled from bilinear to FSR and FSR 2 while the interface stayed visible.",
+      "apply": "Keep HUD resolution independent of scene scaling."
+    },
+    "viewport/dynamic_split_screen": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Send players apart with A and Right, then back with D and Left",
+      "result": "A diagonal seam separated the views and disappeared when the players regrouped.",
+      "apply": "Check both threshold directions and avoid repeated splits near the boundary."
+    },
+    "viewport/gui_in_3d": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Open the projected menu, focus the text field and type xy",
+      "result": "The menu expanded on the angled panel and xy appeared in the field as the panel turned.",
+      "apply": "Route pointer coordinates and keyboard focus through the same viewport."
+    },
+    "viewport/screen_capture": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Click Capture Screen over the landscape",
+      "result": "A smaller copy appeared over the scene including its own capture button.",
+      "apply": "Hide UI before capture when exporting a clean photo."
+    },
+    "viewport/split_screen_input": {
+      "mode": "input",
+      "method": "desktop",
+      "input": "Try the keyboard groups and change the upper-left selector from WASD to arrows",
+      "result": "The selector changed independently. Simultaneous focus control was not established.",
+      "apply": "Prevent conflicting assignments across active viewports."
+    },
+    "xr/mobile_vr_interface_demo": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Try movement and a pointer sweep in the ramp scene",
+      "result": "The green floor and purple ramps rendered in a single view. Head tracking was unavailable.",
+      "apply": "Check motion and stereo on the target phone."
+    },
+    "xr/openxr_binding_modifier_demo": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start the binding modifier scene",
+      "result": "OpenXR initialization failed before a controller profile appeared.",
+      "apply": "Check trigger thresholds on supported hardware."
+    },
+    "xr/openxr_character_centric_movement": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start character-centric movement",
+      "result": "OpenXR failed to start and no tracked player appeared.",
+      "apply": "Compare head direction with movement direction on a headset."
+    },
+    "xr/openxr_composition_layers": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start the composition layers scene",
+      "result": "OpenXR initialization failed before any overlay could be assessed.",
+      "apply": "Inspect text and occlusion in both eyes."
+    },
+    "xr/openxr_hand_tracking_demo": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start the hand tracking scene",
+      "result": "OpenXR did not start and no tracked hands were available.",
+      "apply": "Test losing and reacquiring a hand while grabbing."
+    },
+    "xr/openxr_origin_centric_movement": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start origin-centric movement",
+      "result": "OpenXR initialization failed and the script also reported an unavailable get_gravity call.",
+      "apply": "Resolve script compatibility before checking recentering."
+    },
+    "xr/openxr_passthrough": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start the passthrough scene",
+      "result": "OpenXR did not start. No passthrough view was evaluated.",
+      "apply": "Test the permission-denied path on a supported headset."
+    },
+    "xr/openxr_render_models": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start the render models scene",
+      "result": "OpenXR did not initialize and no controller models could be checked.",
+      "apply": "Prepare a fallback for unknown devices."
+    },
+    "xr/openxr_spectator_view": {
+      "mode": "blocked",
+      "method": "desktop",
+      "input": "Start spectator view",
+      "result": "OpenXR initialization failed before a tracked viewpoint became available.",
+      "apply": "Compare spectator framing and comfort against the headset view."
+    },
+    "xr/webxr": {
+      "mode": "limited",
+      "method": "desktop",
+      "input": "Click Enter VR in the desktop scene",
+      "result": "The entry button remained over the horizon. No immersive session was established.",
+      "apply": "Test browser capability detection and failed entry on a WebXR device."
+    }
+  }
+}

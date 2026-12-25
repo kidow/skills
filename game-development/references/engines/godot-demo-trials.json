@@ -1,0 +1,2052 @@
+{
+  "revision": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+  "projects": {
+    "2d/bullet_shower": {
+      "mode": "interaction",
+      "scene": "shower.tscn",
+      "scripts": [
+        "bullets.gd",
+        "player.gd"
+      ],
+      "action": "Drag the pointer",
+      "result": "Player followed to (718,568).",
+      "adapt": "Use PhysicsServer2D shapes and a shared bullet update for dense attack waves.",
+      "test": "Sweep through overlapping hits and count balanced exits after despawn.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "drag"
+    },
+    "2d/custom_drawing": {
+      "mode": "interaction",
+      "scene": "custom_drawing.tscn",
+      "scripts": [
+        "polygons.gd",
+        "rectangles.gd"
+      ],
+      "action": "Switch drawing tab and toggle smoothing",
+      "result": "Tab 1 selected and drawing AA enabled.",
+      "adapt": "Draw repeated map markers in one CanvasItem with local transforms.",
+      "test": "Resize a dense map and check thin strokes and redraw cost.",
+      "frames": 2,
+      "environment": "Godot 4.8",
+      "probe": "tab:TabContainer+b:DrawAntialiasing"
+    },
+    "2d/dodge_the_creeps": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd",
+        "player.gd",
+        "hud.gd"
+      ],
+      "action": "Start, wait for mobs, move right then up",
+      "result": "Player appeared, a mob spawned and the player hid during movement.",
+      "adapt": "Separate spawn timer, perimeter sampling and collision-driven game over.",
+      "test": "Restart mid-wave and ensure the old mobs and timers are gone.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:StartButton+wait:150+hold:move_right+hold:move_up+wait:90"
+    },
+    "2d/drawable_textures": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Resize brush and switch to sphere",
+      "result": "Size reached 40 and cube became hidden.",
+      "adapt": "Keep a drawable surface independent of the mesh displaying it.",
+      "test": "Paint across UV seams, change mesh and inspect retained strokes.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "slide:SizeHSlider+drag+b:SphereButton"
+    },
+    "2d/dynamic_tilemap_layers": {
+      "mode": "interaction",
+      "scene": "world.tscn",
+      "scripts": [
+        "level/tile_map.gd",
+        "player/player.gd"
+      ],
+      "action": "Walk right and jump",
+      "result": "Player moved to x177 and jumped from y457 to y419. Wall pass-through remains unproven.",
+      "adapt": "Alter tile data for fake walls without replacing a whole map.",
+      "test": "Enter from both sides and verify collision returns after exit.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump"
+    },
+    "2d/finite_state_machine": {
+      "mode": "interaction",
+      "scene": "Demo.tscn",
+      "scripts": [
+        "state_machine/state_machine.gd",
+        "player/player_state_machine.gd"
+      ],
+      "action": "Move, attack, simulate damage",
+      "result": "Sword input changed and the state stack grew then shrank.",
+      "adapt": "Interrupt a movement state with hit stun and restore the preceding state.",
+      "test": "Take two hits during an attack and check stale attack callbacks.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:attack+hold:simulate_damage"
+    },
+    "2d/glow": {
+      "mode": "interaction",
+      "scene": "beach_cave.tscn",
+      "scripts": [
+        "beach_cave.gd"
+      ],
+      "action": "Switch glow map",
+      "result": "Environment glow intensity became 1.6.",
+      "adapt": "Pair a glow mask with a compensating intensity for cave lighting.",
+      "test": "Compare highlights at both settings and check HUD contrast.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_glow_map"
+    },
+    "2d/hexagonal_map": {
+      "mode": "interaction",
+      "scene": "map.tscn",
+      "scripts": [
+        "troll.gd"
+      ],
+      "action": "Move right then down",
+      "result": "Troll changed from y−39 to y50.",
+      "adapt": "Adapt motion to the hex layout before sliding against map colliders.",
+      "test": "Cross slanted edges and compare diagonal speed to straight movement.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:move_down"
+    },
+    "2d/instancing": {
+      "mode": "interaction",
+      "scene": "scene_instancing.tscn",
+      "scripts": [
+        "ball_factory.gd"
+      ],
+      "action": "Click at two positions",
+      "result": "Tree size rose from 43 to 46 after the second spawn.",
+      "adapt": "Instance a packed ball scene at the transformed pointer position.",
+      "test": "Spawn under a zoomed camera and check cleanup offscreen.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "mouse+mouse:0.4:0.2"
+    },
+    "2d/isometric": {
+      "mode": "interaction",
+      "scene": "dungeon.tscn",
+      "scripts": [
+        "player/goblin.gd"
+      ],
+      "action": "Move right then up",
+      "result": "Goblin moved from (334,−2) to (313,−21).",
+      "adapt": "Separate isometric input projection from sprite depth ordering.",
+      "test": "Pass behind and in front of a tall prop without sorting flicker.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:move_up"
+    },
+    "2d/kinematic_character": {
+      "mode": "interaction",
+      "scene": "world.tscn",
+      "scripts": [
+        "level/princess.gd",
+        "player/player.gd"
+      ],
+      "action": "Move right then jump",
+      "result": "Player and two platforms moved. The jump sample still showed falling.",
+      "adapt": "Drive a kinematic controller with axis acceleration and floor checks.",
+      "test": "Jump on a moving platform and retry just past its edge.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump"
+    },
+    "2d/light2d_as_mask": {
+      "mode": "observation",
+      "scene": "lightmask.tscn",
+      "scripts": [],
+      "action": "Drag during the mask scene",
+      "result": "Light1 moved during the sample. Pointer control was not established.",
+      "adapt": "Use light masks for reveals restricted to selected sprites.",
+      "test": "Move a light across a hidden object and verify unrelated layers remain unchanged.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "drag"
+    },
+    "2d/lights_and_shadows": {
+      "mode": "interaction",
+      "scene": "light_shadows.tscn",
+      "scripts": [
+        "light_shadows.gd"
+      ],
+      "action": "Toggle directional and point lights",
+      "result": "Directional light became visible and red light disappeared.",
+      "adapt": "Control ambient direction and grouped local lights independently.",
+      "test": "Disable each group and inspect occluders and player visibility.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_directional_light+hold:toggle_point_lights"
+    },
+    "2d/navigation": {
+      "mode": "interaction",
+      "scene": "navigation.tscn",
+      "scripts": [
+        "character.gd"
+      ],
+      "action": "Click a target and repeat the action",
+      "result": "Character moved from (194,130) toward (172,115).",
+      "adapt": "Feed click targets to a navigation agent and follow its next point.",
+      "test": "Retarget during movement and try an unreachable island.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "mouse:0.7:0.6+hold:click"
+    },
+    "2d/navigation_astar": {
+      "mode": "partial",
+      "scene": "game.tscn",
+      "scripts": [
+        "pathfind_astar.gd",
+        "character.gd"
+      ],
+      "action": "Teleport then request a path",
+      "result": "Stored click changed to (0,−252). No arrival was observed.",
+      "adapt": "Use AStarGrid2D with tile occupancy and snapped endpoints.",
+      "test": "Try a blocked goal and update the grid after removing a wall.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:teleport_to+hold:move_to"
+    },
+    "2d/navigation_mesh_chunks": {
+      "mode": "interaction",
+      "scene": "navmesh_chunks_demo_2d.tscn",
+      "scripts": [
+        "navmesh_chunks_demo_2d.gd"
+      ],
+      "action": "Set a start point on the chunk map",
+      "result": "Three path visualizers shared the same target (1910,1070).",
+      "adapt": "Bake navigation in chunks and compare path postprocessing on one query.",
+      "test": "Rebake a neighboring chunk and cross the seam in both directions.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "mouse:0.3:0.4+right:0.7:0.6"
+    },
+    "2d/particles": {
+      "mode": "interaction",
+      "scene": "particles.tscn",
+      "scripts": [
+        "pause.gd"
+      ],
+      "action": "Toggle trails then pause",
+      "result": "Fire trails enabled and the scene paused.",
+      "adapt": "Expose particle trail settings for combat readability tests.",
+      "test": "Pause on a trail and resume without a long connecting streak.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_trails+hold:toggle_pause"
+    },
+    "2d/physics_platformer": {
+      "mode": "interaction",
+      "scene": "stage.tscn",
+      "scripts": [
+        "player/player.gd",
+        "enemy/enemy.gd"
+      ],
+      "action": "Move, jump and shoot",
+      "result": "Player rose from y536 to y460 and the tree changed after firing.",
+      "adapt": "Use physics-step velocity and contact data for a momentum-driven platformer.",
+      "test": "Fire while landing on a slope and compare recoil at two tick rates.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump+hold:shoot"
+    },
+    "2d/physics_tests": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "tests.gd",
+        "test.gd"
+      ],
+      "action": "Pause and single-step",
+      "result": "Pause engaged and the frame label advanced to 61.",
+      "adapt": "Turn isolated 2D collision scenes into repeatable regression cases.",
+      "test": "Advance one tick across a one-way platform and assert contact direction.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_pause+hold:step_once"
+    },
+    "2d/platformer": {
+      "mode": "interaction",
+      "scene": "game_singleplayer.tscn",
+      "scripts": [
+        "game.gd",
+        "game_splitscreen.gd"
+      ],
+      "action": "Move right, jump and shoot",
+      "result": "Player rose from y637 to y617 and firing changed node count.",
+      "adapt": "Share a character scene between single-player and split-screen stages.",
+      "test": "Jump and shoot under separate input maps and check one projectile per press.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump+hold:shoot"
+    },
+    "2d/polygons_lines": {
+      "mode": "interaction",
+      "scene": "polygons_lines.tscn",
+      "scripts": [
+        "polygons_lines.gd"
+      ],
+      "action": "Change MSAA option",
+      "result": "Viewport 2D MSAA changed to mode 1.",
+      "adapt": "Offer viewport AA for vector maps and path lines.",
+      "test": "Compare thin diagonal lines and frame cost at native scale.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "opt:OptionButton"
+    },
+    "2d/pong": {
+      "mode": "interaction",
+      "scene": "pong.tscn",
+      "scripts": [
+        "logic/paddle.gd",
+        "logic/ball.gd"
+      ],
+      "action": "Move left paddle down and right paddle up",
+      "result": "Left reached y231 and right y151.",
+      "adapt": "Use independent action sets for two players sharing a keyboard.",
+      "test": "Hold both controls through a goal and check reset positions.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:left_move_down+hold:right_move_up"
+    },
+    "2d/role_playing_game": {
+      "mode": "interaction",
+      "scene": "game.tscn",
+      "scripts": [
+        "game.gd",
+        "combat/combat.gd"
+      ],
+      "action": "Move right then confirm",
+      "result": "Player advanced from x288 to x352. Combat was not reached. The rendering run reported leaks on exit.",
+      "adapt": "Connect dialogue completion to combat entry and return control on battle end.",
+      "test": "Interrupt dialogue and verify one battle and one reward on return.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:ui_accept"
+    },
+    "2d/screen_space_shaders": {
+      "mode": "interaction",
+      "scene": "screen_shaders.tscn",
+      "scripts": [
+        "screen_shaders.gd"
+      ],
+      "action": "Change effect and picture",
+      "result": "Selectors displayed Vignette and Roby.",
+      "adapt": "Keep screen-space effects independent of the background scene.",
+      "test": "Swap the source image and check whether the HUD should be excluded.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "opt:Effect+opt:Picture"
+    },
+    "2d/skeleton": {
+      "mode": "interaction",
+      "scene": "level.tscn",
+      "scripts": [
+        "level/level.gd",
+        "player/player.gd"
+      ],
+      "action": "Move skeletal character and jump",
+      "result": "SkeletalPlayer rose from y194 to y110.",
+      "adapt": "Bind poses to motion states while keeping the collision root independent.",
+      "test": "Reverse facing during a jump and inspect foot placement on landing.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump"
+    },
+    "2d/sprite_shaders": {
+      "mode": "observation",
+      "scene": "sprite_shaders.tscn",
+      "scripts": [
+        "shaders/outline.gdshader"
+      ],
+      "action": "Render and sample after 90 frames",
+      "result": "A static sprite shader sheet rendered with the same small-frame digest.",
+      "adapt": "Use per-sprite materials for selection outlines, hit glows or dissolves.",
+      "test": "Vary modulate and self-modulate separately and inspect atlas borders.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "wait:90"
+    },
+    "2d/tween": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Select movement, change speed and reset",
+      "result": "Speed label reached ×1.85 and reset released the control.",
+      "adapt": "Separate tween duration and easing from the final target value.",
+      "test": "Cancel halfway, restart and assert the final transform only once.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:MoveRight+slide:SpeedSlider+b:Reset"
+    },
+    "3d/antialiasing": {
+      "mode": "interaction",
+      "scene": "anti_aliasing.tscn",
+      "scripts": [
+        "anti_aliasing.gd"
+      ],
+      "action": "Set 2× MSAA then advance",
+      "result": "Mode 1 selected and Thin Lines loaded.",
+      "adapt": "Make AA comparison scenes for thin fences and subpixel geometry.",
+      "test": "Compare edge shimmer and GPU frame time at the same camera speed.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "opt:MultisampleAA+b:Next"
+    },
+    "3d/csg": {
+      "mode": "interaction",
+      "scene": "csg.tscn",
+      "scripts": [
+        "csg.gd"
+      ],
+      "action": "Advance then return",
+      "result": "Tester switched to Subtraction.",
+      "adapt": "Use subtractive CSG for early doorway and tunnel layouts.",
+      "test": "Check baked collision through the opening before replacing the blockout.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:Next+b:Previous"
+    },
+    "3d/decals": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "tester.gd"
+      ],
+      "action": "Cycle filter then place a decal",
+      "result": "The selector reached 16× anisotropy and a decal position was recorded.",
+      "adapt": "Use decals for impacts on arbitrary geometry and expose filtering by tier.",
+      "test": "Fire at grazing angles and cap overlapping marks.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "opt:OptionButton+hold:place_decal"
+    },
+    "3d/global_illumination": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "test.gd",
+        "camera.gd"
+      ],
+      "action": "Cycle GI and SSIL",
+      "result": "Both mode counters reached 1.",
+      "adapt": "Separate diffuse bounce settings from screen-space contributions.",
+      "test": "Turn away from a light source and check offscreen light loss.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:cycle_gi_mode+hold:cycle_ssil_mode"
+    },
+    "3d/graphics_settings": {
+      "mode": "interaction",
+      "scene": "control.tscn",
+      "scripts": [
+        "settings.gd"
+      ],
+      "action": "Apply low then high preset",
+      "result": "High glow quality appeared after the second preset.",
+      "adapt": "Centralize graphics presets with individual overrides.",
+      "test": "Change one option after a preset and verify persistence across restart.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:LowPreset+b:HighPreset"
+    },
+    "3d/ik": {
+      "mode": "interaction",
+      "scene": "look_at_ik.tscn",
+      "scripts": [
+        "target_from_mousepos.gd",
+        "button_change_scene.gd"
+      ],
+      "action": "Next IK scene then previous",
+      "result": "Tree size changed to 41 then back to 20.",
+      "adapt": "Use a movable target and a constrained chain for aiming.",
+      "test": "Sweep behind the joint and beyond reach without snapping.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:ButtonNext+b:ButtonPrev"
+    },
+    "3d/kinematic_character": {
+      "mode": "interaction",
+      "scene": "level.tscn",
+      "scripts": [
+        "player/cubio.gd",
+        "player/follow_camera.gd"
+      ],
+      "action": "Move forward then jump",
+      "result": "Cubio rose from y1.45 to y3.05.",
+      "adapt": "Keep camera following separate from kinematic movement and gravity.",
+      "test": "Turn the camera against a wall while jumping and check direction.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:jump"
+    },
+    "3d/labels_and_texts": {
+      "mode": "interaction",
+      "scene": "3d_labels_and_texts.tscn",
+      "scripts": [
+        "3d_labels_and_texts.gd",
+        "label_3d_layout.gd"
+      ],
+      "action": "Cycle the text sample",
+      "result": "Two Sided Label 3D loaded.",
+      "adapt": "Use two-sided names on signs seen from opposing directions.",
+      "test": "Inspect the back face, occlusion and long translated names.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:Next+b:Previous"
+    },
+    "3d/lights_and_shadows": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "tester.gd",
+        "spin.gd"
+      ],
+      "action": "Enable sun then advance",
+      "result": "Sun became visible and the omni shadow case loaded.",
+      "adapt": "Build a test room for comparing directional and point shadows.",
+      "test": "Inspect seams and frame cost with overlapping lights.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:EnableSun+b:Next"
+    },
+    "3d/material_testers": {
+      "mode": "interaction",
+      "scene": "material_tester.tscn",
+      "scripts": [
+        "tester.gd"
+      ],
+      "action": "Select the next material",
+      "result": "The tester selected Mirror. A longer rendering retry returned four frame samples.",
+      "adapt": "Use fixed material swatches and controlled probes for look development.",
+      "test": "Rotate a reflective prop across probe boundaries in the target renderer.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:Next+b:Previous"
+    },
+    "3d/navigation": {
+      "mode": "interaction",
+      "scene": "navmesh.tscn",
+      "scripts": [
+        "character.gd",
+        "navmesh.gd"
+      ],
+      "action": "Click the navigation surface",
+      "result": "Robot base moved and rotated.",
+      "adapt": "Project a camera ray onto navigation geometry before giving the agent a target.",
+      "test": "Click behind an obstacle and beyond the mesh, then verify arrival.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "mouse:0.6:0.55"
+    },
+    "3d/navigation_mesh_chunks": {
+      "mode": "interaction",
+      "scene": "navmesh_chhunks_demo_3d.tscn",
+      "scripts": [
+        "navmesh_chhunks_demo_3d.gd"
+      ],
+      "action": "Send two map pointer positions",
+      "result": "Three debug paths received the same changing 3D target.",
+      "adapt": "Compare funnel and edge paths across independently baked chunks.",
+      "test": "Unload a boundary chunk mid-path and verify repathing.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "mouse:0.3:0.4+right:0.7:0.6"
+    },
+    "3d/occlusion_culling_mesh_lod": {
+      "mode": "interaction",
+      "scene": "node_3d.tscn",
+      "scripts": [
+        "node_3d.gd",
+        "camera.gd"
+      ],
+      "action": "Move forward and disable occlusion and LOD",
+      "result": "Occlusion turned off and the mesh LOD label reported disabled.",
+      "adapt": "Expose independent culling toggles for a controlled benchmark route.",
+      "test": "Compare drawn objects and GPU time behind walls and in open areas.",
+      "frames": 5,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:toggle_occlusion_culling+hold:toggle_mesh_lod"
+    },
+    "3d/particles": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "tester.gd"
+      ],
+      "action": "Select next particle case",
+      "result": "CPU Particles Explosion loaded.",
+      "adapt": "Keep a CPU explosion variant for limited hardware.",
+      "test": "Trigger overlapping bursts and verify lifetime, cleanup and CPU cost.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:Next+b:Previous"
+    },
+    "3d/physical_light_camera_units": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "options.gd"
+      ],
+      "action": "Adjust the light slider",
+      "result": "Sun rotation changed.",
+      "adapt": "Drive a day cycle with physical light and exposure controls.",
+      "test": "Check indoor to outdoor transitions for clipped targets.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "slide:HSlider"
+    },
+    "3d/physics_interpolation": {
+      "mode": "interaction",
+      "scene": "root.tscn",
+      "scripts": [
+        "player.gd",
+        "bullet.gd"
+      ],
+      "action": "Move, cycle camera and request interpolation",
+      "result": "Player moved along Z and camera mode became 2.",
+      "adapt": "Smooth the rendered camera while preserving fixed-step simulation.",
+      "test": "Record slow pans at a low tick rate and test teleport resets.",
+      "frames": 5,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:cycle_camera_type+hold:toggle_physics_interpolation"
+    },
+    "3d/physics_tests": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "tests.gd",
+        "test.gd"
+      ],
+      "action": "Pause and step the physics test",
+      "result": "Frame counter advanced to 61 while paused.",
+      "adapt": "Use repeatable 3D fixtures for solver and collision regressions.",
+      "test": "Advance one tick through a stack impact and compare penetration.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_pause+hold:step_once"
+    },
+    "3d/platformer": {
+      "mode": "interaction",
+      "scene": "game.tscn",
+      "scripts": [
+        "touch_screen_ui.gd",
+        "player/player.gd"
+      ],
+      "action": "Move, jump and shoot",
+      "result": "Player rose from y−4 to y−0.60 and node count changed on fire.",
+      "adapt": "Align character motion and projectiles to a third-person camera.",
+      "test": "Shoot against a close wall and verify muzzle clearance.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump+hold:shoot"
+    },
+    "3d/procedural_materials": {
+      "mode": "interaction",
+      "scene": "loading.tscn",
+      "scripts": [
+        "loading.gd",
+        "tester.gd"
+      ],
+      "action": "Advance the material tester",
+      "result": "Noise Texture Sand loaded.",
+      "adapt": "Build terrain variants from noise parameters behind a load screen.",
+      "test": "Compare generation time and seams at multiple tile scales.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:Next+b:Previous"
+    },
+    "3d/ragdoll_physics": {
+      "mode": "interaction",
+      "scene": "ragdoll_physics.tscn",
+      "scripts": [
+        "ragdoll_physics.gd",
+        "characters/mannequiny_ragdoll.gd"
+      ],
+      "action": "Place a ragdoll, slow time and reset",
+      "result": "Pelvis tracking changed and physical bone simulators appeared after reset.",
+      "adapt": "Keep physical bones separate from the character animation state.",
+      "test": "Reset during collapse and check for leftover bodies or impulses.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:place_ragdoll+hold:slow_motion+hold:reset_simulation"
+    },
+    "3d/rigidbody_character": {
+      "mode": "interaction",
+      "scene": "level.tscn",
+      "scripts": [
+        "level.gd",
+        "player/cubio.gd"
+      ],
+      "action": "Move forward and jump",
+      "result": "Cubio rose from y1.84 to y3.35.",
+      "adapt": "Use a rigid body for a character that needs physical impulses.",
+      "test": "Compare pushing, friction and slope stability to the kinematic controller.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:jump"
+    },
+    "3d/sky_shaders": {
+      "mode": "interaction",
+      "scene": "Main.tscn",
+      "scripts": [
+        "main.gd",
+        "spheres.gd"
+      ],
+      "action": "Hide reference spheres and widen FOV",
+      "result": "Spheres disappeared and requested FOV reached 70.",
+      "adapt": "Use neutral reference geometry while tuning procedural skies.",
+      "test": "Pan the horizon at wide FOV and inspect exposure changes.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_spheres+hold:increase_camera_fov"
+    },
+    "3d/soft_body_physics": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "tester.gd"
+      ],
+      "action": "Place cloth and heavy box then reset",
+      "result": "Heavy box motion and recreated cloth nodes were recorded.",
+      "adapt": "Keep deformable cloth separate from gameplay collision proxies.",
+      "test": "Drop different masses on the cloth and verify pinned edges after reset.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:place_cloth+hold:place_heavy_box+hold:reset_physics_simulation"
+    },
+    "3d/sprites": {
+      "mode": "interaction",
+      "scene": "3d_sprites.tscn",
+      "scripts": [
+        "scripts/3d_sprites.gd",
+        "scripts/sprite_rotate.gd"
+      ],
+      "action": "Move forward then left",
+      "result": "Player position changed on two axes.",
+      "adapt": "Place sprite characters in a 3D level with camera-relative orientation.",
+      "test": "Orbit behind the sprite and inspect transparency order and shadows.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:move_left"
+    },
+    "3d/squash_the_creeps": {
+      "mode": "interaction",
+      "scene": "Main.tscn",
+      "scripts": [
+        "Main.gd",
+        "ScoreLabel.gd"
+      ],
+      "action": "Run right and jump amid spawning enemies",
+      "result": "Player reached x5.37 as the tree grew from 62 to 73 nodes. A stomp was not established.",
+      "adapt": "Spawn enemies on a perimeter and distinguish top hits from side contact.",
+      "test": "Compare simultaneous stomp and damage and verify a single score increment.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:jump"
+    },
+    "3d/tonemap_color_correction": {
+      "mode": "partial",
+      "scene": "test.tscn",
+      "scripts": [
+        "options.gd",
+        "test_scene.gd"
+      ],
+      "action": "Switch scene and change debanding",
+      "result": "Controls changed, but the rendering run reported an unresolved resource UID.",
+      "adapt": "Compare tone mapping and banding on controlled gradients.",
+      "test": "Resolve the missing resource and inspect dark gradients on target displays.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "opt:SceneOptionButton+b:Debanding"
+    },
+    "3d/trails": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "tester.gd"
+      ],
+      "action": "Advance trail example",
+      "result": "Local versus billboard trail alignment loaded.",
+      "adapt": "Choose orientation per sword arc or projectile streak.",
+      "test": "Rotate the camera and interrupt movement without stretching the trail.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:Next+b:Previous"
+    },
+    "3d/truck_town": {
+      "mode": "interaction",
+      "scene": "car_select/car_select.tscn",
+      "scripts": [
+        "car_select/car_select.gd",
+        "speedometer.gd"
+      ],
+      "action": "Select the minivan, accelerate and cycle camera",
+      "result": "Headless mode stopped at the loading panel. With drawing active the tree grew from 27 to 291 nodes.",
+      "adapt": "Show a loading frame before instancing a vehicle and town.",
+      "test": "Verify wheel movement, camera switching and re-entry without duplicate cars.",
+      "frames": 6,
+      "environment": "Godot 4.8",
+      "probe": "b:MiniVan+wait:40+hold:ui_up+hold:cycle_camera"
+    },
+    "3d/variable_rate_shading": {
+      "mode": "partial",
+      "scene": "vrs.tscn",
+      "scripts": [
+        "vrs.gd",
+        "information.gd"
+      ],
+      "action": "Cycle variable rate shading",
+      "result": "A camera appeared but the rendered pass reported shader errors.",
+      "adapt": "Gate shading-rate maps on actual rendering support.",
+      "test": "Disable VRS on incompatible GPUs and compare edge clarity and timing.",
+      "frames": 1,
+      "environment": "Godot 4.8",
+      "probe": "opt:OptionButton"
+    },
+    "3d/visibility_ranges": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "tree_clusters.gd",
+        "camera.gd"
+      ],
+      "action": "Move toward clusters and toggle ranges and fade",
+      "result": "Visibility ranges became disabled and the fade label switched to hysteresis.",
+      "adapt": "Group distant meshes behind near/far visibility thresholds.",
+      "test": "Walk back and forth across a threshold and inspect popping and overdraw.",
+      "frames": 5,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:toggle_visibility_ranges+hold:toggle_fade_mode"
+    },
+    "3d/volumetric_fog": {
+      "mode": "interaction",
+      "scene": "volumetric_fog.tscn",
+      "scripts": [
+        "camera.gd"
+      ],
+      "action": "Raise fog density and toggle reprojection",
+      "result": "Density label reached 0.06 and temporal status updated.",
+      "adapt": "Tune visibility and temporal accumulation independently.",
+      "test": "Sprint past bright lights and check ghosting and silhouette distance.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:increase_fog_density+hold:toggle_temporal_reprojection"
+    },
+    "3d/voxel": {
+      "mode": "interaction",
+      "scene": "menu/main/main_menu.tscn",
+      "scripts": [
+        "menu/main/main_menu.gd",
+        "menu/main/splash_text.gd"
+      ],
+      "action": "Start a flat grass world, walk and jump",
+      "result": "World loaded, forward position reached z−1.92 and height increased.",
+      "adapt": "Separate generated world setup from the player and block interaction.",
+      "test": "Break and replace a border block and verify neighboring geometry and saves.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:Start+b:FlatGrass+wait:80+hold:move_forward+hold:jump"
+    },
+    "3d/waypoints": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "camera.gd",
+        "main.gd"
+      ],
+      "action": "Move forward and strafe",
+      "result": "Camera changed from z6.74 to x−1.26, z6.59.",
+      "adapt": "Project world objectives into camera-relative indicators.",
+      "test": "Move a target behind the player and verify edge clamping.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_forward+hold:move_left"
+    },
+    "audio/audio_effects": {
+      "mode": "interaction",
+      "scene": "audio_effects.tscn",
+      "scripts": [
+        "audio_effects.gd"
+      ],
+      "action": "Trigger ding and glass",
+      "result": "Both audio players entered playing state on dummy output.",
+      "adapt": "Use separate audition controls feeding a shared effects bus.",
+      "test": "Listen for clipping and level changes when sounds overlap.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "b:DingButton+b:GlassButton"
+    },
+    "audio/bpm_sync": {
+      "mode": "interaction",
+      "scene": "bpm_sync.tscn",
+      "scripts": [
+        "bpm_sync.gd"
+      ],
+      "action": "Start system clock and switch to sound sync",
+      "result": "Player started at beat 1 of 4 and sync source changed to 1.",
+      "adapt": "Compare monotonic and audio clocks before choosing a rhythm timeline.",
+      "test": "Record beat drift across pause and a device change on real output.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "b:PlaySystem+b:PlaySound"
+    },
+    "audio/device_changer": {
+      "mode": "interaction",
+      "scene": "Changer.tscn",
+      "scripts": [
+        "Changer.gd"
+      ],
+      "action": "Send Play Audio button-down",
+      "result": "Playback flag enabled and the label became Stop Audio.",
+      "adapt": "Populate output options from AudioServer and retain a test sound.",
+      "test": "Unplug the selected device and verify fallback without restarting.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "down:PlayAudio"
+    },
+    "audio/generator": {
+      "mode": "interaction",
+      "scene": "generator.tscn",
+      "scripts": [
+        "generator_demo.gd"
+      ],
+      "action": "Move frequency and volume sliders",
+      "result": "Generator reached 433 Hz and volume label showed −8.61 dB.",
+      "adapt": "Fill available stream frames for continuous pitch-controlled feedback.",
+      "test": "Sweep pitch while watching underruns and listening for boundary clicks.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "slide:FrequencyHSlider+slide:VolumeHSlider"
+    },
+    "audio/mic_record": {
+      "mode": "partial",
+      "scene": "MicRecord.tscn",
+      "scripts": [
+        "MicRecord.gd"
+      ],
+      "action": "Change recording format with input disabled",
+      "result": "Format reached 2. No microphone recording was attempted.",
+      "adapt": "Separate capture, playback and optional file saving behind explicit consent.",
+      "test": "Deny permission, cancel a take and confirm no file remains.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "opt:FormatOptionButton"
+    },
+    "audio/midi_piano": {
+      "mode": "interaction",
+      "scene": "piano.tscn",
+      "scripts": [
+        "piano.gd",
+        "piano_keys/piano_key.gd"
+      ],
+      "action": "Inject MIDI note 60 at velocity 80 then release",
+      "result": "Note-on reached an audio player. Native MIDI initialization failed.",
+      "adapt": "Map incoming pitches to pooled voices and keyboard highlights.",
+      "test": "Test repeated pitches, note-off and device loss on real hardware.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "C4+midi"
+    },
+    "audio/rhythm_game": {
+      "mode": "interaction",
+      "scene": "scenes/main/main.tscn",
+      "scripts": [
+        "game_state/conductor.gd",
+        "game_state/note_manager.gd"
+      ],
+      "action": "Tap the main action then pause",
+      "result": "Pause label appeared and the player stopped. Hit accuracy is unmeasured.",
+      "adapt": "Compute judgment windows from the playback clock with mix and output latency.",
+      "test": "Calibrate real output and test both sides of every timing boundary.",
+      "frames": 0,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "hold:main_key+hold:pause"
+    },
+    "audio/spectrum": {
+      "mode": "observation",
+      "scene": "show_spectrum.tscn",
+      "scripts": [
+        "show_spectrum.gd"
+      ],
+      "action": "Sample analyzer after 500 ms",
+      "result": "The analyzer produced 16 bands with a nonzero peak.",
+      "adapt": "Convert frequency ranges to normalized energy and smooth bar decay.",
+      "test": "Feed silence and isolated tones and verify the expected bands settle.",
+      "frames": 3,
+      "environment": "Godot 4.8 · dummy audio",
+      "probe": "sleep:500+bands:0"
+    },
+    "audio/text_to_speech": {
+      "mode": "partial",
+      "scene": "control.tscn",
+      "scripts": [
+        "voice_list.gd"
+      ],
+      "action": "Load voice list and enter a short utterance",
+      "result": "Headless voice selection failed on an empty list. The desktop UI rendered on retry. Speech output was not tested.",
+      "adapt": "Query installed voices per locale before offering spoken menu navigation.",
+      "test": "Handle zero voices, interruption and language changes with a visible fallback.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "text:Utterance:hello"
+    },
+    "compute/heightmap": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Change seed and request CPU generation, then sample rendered output",
+      "result": "Seed changed and a computed heightmap texture appeared. GPU parity is unresolved.",
+      "adapt": "Keep seeded height generation behind matching CPU and compute interfaces.",
+      "test": "Compare both maps for a fixed seed including tile seams and readback cost.",
+      "frames": 2,
+      "environment": "Godot 4.8",
+      "probe": "b:RandomButton+b:CreateButtonCPU"
+    },
+    "compute/post_shader": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "post_process_shader.gd",
+        "post_process_grayscale.gd"
+      ],
+      "action": "Toggle both postprocessing passes",
+      "result": "The status label reported grayscale disabled and changed again for the shader.",
+      "adapt": "Separate optional compositor effects into independently switchable passes.",
+      "test": "Compare pass order and ensure unsupported devices retain a readable scene.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_grayscale_effect+hold:toggle_shader_effect"
+    },
+    "compute/texture": {
+      "mode": "partial",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd",
+        "water_plane/water_plane.gd"
+      ],
+      "action": "Change rain size and move the pointer",
+      "result": "Rain size reached 4.3. Rendered frames changed but cleanup reported invalid IDs.",
+      "adapt": "Pass simulated water state to a material through a GPU texture.",
+      "test": "Resize and leave the scene repeatedly while checking resource lifetimes.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "slide:HSlider+mouse"
+    },
+    "gui/accessibility": {
+      "mode": "interaction",
+      "scene": "controls.tscn",
+      "scripts": [
+        "custom_control.gd",
+        "controls.gd"
+      ],
+      "action": "Set live region to ready",
+      "result": "The live region label changed from empty to ready. Speech was not tested.",
+      "adapt": "Focus the first field and send status updates to a separate accessible region.",
+      "test": "Verify focus order and exactly one announcement with a screen reader.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "text:LineEditLiveReg:ready+b:ButtonSet"
+    },
+    "gui/bidi_and_font_features": {
+      "mode": "interaction",
+      "scene": "bidi.tscn",
+      "scripts": [
+        "bidi.gd",
+        "custom_st_parser.gd"
+      ],
+      "action": "Switch text feature tab",
+      "result": "Second tab selected.",
+      "adapt": "Separate bidirectional text examples from structured token parsing and font features.",
+      "test": "Mix Arabic names, numbers and paths and inspect caret movement.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "tab:TabContainer"
+    },
+    "gui/control_gallery": {
+      "mode": "interaction",
+      "scene": "control_gallery.tscn",
+      "scripts": [
+        "tree.gd"
+      ],
+      "action": "Check a box then change tabs",
+      "result": "Checkbox became active and tab index reached 1.",
+      "adapt": "Build a reusable control gallery for theme and focus regression.",
+      "test": "Visit all widgets with keyboard navigation and long translated labels.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:CheckBox+tab:TabContainer"
+    },
+    "gui/custom_splash_screen": {
+      "mode": "observation",
+      "scene": "splash.tscn",
+      "scripts": [
+        "splash.gd",
+        "main.gd"
+      ],
+      "action": "Advance through splash animation",
+      "result": "Splash transitioned into fade-in and the animation finished.",
+      "adapt": "Use animation completion to hand off from branding to the main scene.",
+      "test": "Skip at the final frame and ensure only one scene transition fires.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "wait:210"
+    },
+    "gui/drag_and_drop": {
+      "mode": "interaction",
+      "scene": "drag_and_drop.tscn",
+      "scripts": [
+        "drag_drop_script.gd"
+      ],
+      "action": "Send one color to another picker through drop handlers",
+      "result": "Destination changed to the source color. Full drag gesture was not verified.",
+      "adapt": "Validate the payload before assigning a slot and use a disposable preview.",
+      "test": "Drop an incompatible item and cancel outside the inventory without losing it.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "drop:ColorPickerButton0"
+    },
+    "gui/gd_paint": {
+      "mode": "interaction",
+      "scene": "paint_root.tscn",
+      "scripts": [
+        "paint_control.gd",
+        "tools_panel.gd"
+      ],
+      "action": "Select rectangle, drag and request undo",
+      "result": "Brush mode became 3. Pixel restoration was not established.",
+      "adapt": "Separate the active tool from canvas history and brush settings.",
+      "test": "Compare canvas pixels before drawing and after undo at non-default zoom.",
+      "frames": 5,
+      "environment": "Godot 4.8",
+      "probe": "b:ButtonToolRectangle+drag+b:ButtonUndo"
+    },
+    "gui/input_mapping": {
+      "mode": "web",
+      "scene": "InputRemapMenu.tscn",
+      "scripts": [
+        "KeyPersistence.gd",
+        "ActionRemapButton.gd"
+      ],
+      "action": "Rebind left to A, reload, assign Right and try Escape",
+      "result": "A persisted. Both directions accepted Right and Escape became a binding. Original Left restored.",
+      "adapt": "Separate action capture from persistence. Replace only the selected binding slot.",
+      "test": "Reserve cancel, resolve duplicate keys and verify keyboard and pad slots survive restart.",
+      "frames": 0,
+      "environment": "Live web build (revision unknown) and Godot 4.8",
+      "probe": "mouse:0.62:0.33+key:A"
+    },
+    "gui/msdf_font": {
+      "mode": "interaction",
+      "scene": "sdf_font_demo.tscn",
+      "scripts": [
+        "sdf_font_demo.gd"
+      ],
+      "action": "Switch font rasterization",
+      "result": "Label reported traditional font rendering.",
+      "adapt": "Compare scalable MSDF text with rasterized small text at runtime.",
+      "test": "Inspect thin strokes, outlines and multilingual fallback at multiple scales.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "hold:toggle_msdf_font"
+    },
+    "gui/multiple_resolutions": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Choose another aspect ratio",
+      "result": "Selector displayed 640×480 (4:3).",
+      "adapt": "Drive layout previews from aspect presets instead of fixed window pixels.",
+      "test": "Resize from ultrawide to 4:3 and inspect clipped prompts and pointer alignment.",
+      "frames": 1,
+      "environment": "Godot 4.8",
+      "probe": "opt:OptionButton"
+    },
+    "gui/pseudolocalization": {
+      "mode": "interaction",
+      "scene": "Pseudolocalization.tscn",
+      "scripts": [
+        "Pseudolocalization.gd"
+      ],
+      "action": "Toggle pseudo translation and double vowels",
+      "result": "Both toggles changed to off.",
+      "adapt": "Stress-test UI expansion and placeholder protection before translation.",
+      "test": "Expand strings, reverse direction and verify named placeholders survive formatting.",
+      "frames": 4,
+      "environment": "Godot 4.8",
+      "probe": "b:toggle+b:doublevowels"
+    },
+    "gui/regex": {
+      "mode": "interaction",
+      "scene": "regex.tscn",
+      "scripts": [
+        "regex.gd"
+      ],
+      "action": "Set expression abc and input abcabc",
+      "result": "Match labels were generated and node count rose from 24 to 28.",
+      "adapt": "Rebuild a live match preview when a search pattern changes.",
+      "test": "Enter an invalid pattern, then recover without keeping stale results.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "text:Expression:abc+text:Text:abcabc"
+    },
+    "gui/rich_text_bbcode": {
+      "mode": "interaction",
+      "scene": "rich_text_bbcode.tscn",
+      "scripts": [
+        "rich_text_bbcode.gd"
+      ],
+      "action": "Press Pause on the rich text screen",
+      "result": "Scene paused and the button remained active.",
+      "adapt": "Expose independent pause controls for text effects and constrain clickable metadata.",
+      "test": "Pause during reveal, resume and reject unexpected link targets.",
+      "frames": 1,
+      "environment": "Godot 4.8",
+      "probe": "b:Pause"
+    },
+    "gui/theming_override": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "test.gd"
+      ],
+      "action": "Apply a button style then reset",
+      "result": "Normal style override changed from absent to present and back.",
+      "adapt": "Duplicate normal, hover and pressed styles before changing a single widget.",
+      "test": "Verify sibling controls are untouched and reset removes every state override.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:Button+b:ResetAllButton"
+    },
+    "gui/translation": {
+      "mode": "interaction",
+      "scene": "translation_demo_csv.tscn",
+      "scripts": [
+        "translation_csv.gd",
+        "translation_po.gd"
+      ],
+      "action": "Select Japanese then Spanish",
+      "result": "Active locale switched to ja and then es.",
+      "adapt": "Use stable translation keys and separate PO plural examples from CSV lookups.",
+      "test": "Switch during a dialogue and check plurals, font fallback and retained progress.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:Japanese+b:Spanish"
+    },
+    "gui/ui_mirroring": {
+      "mode": "interaction",
+      "scene": "ui_mirroring.tscn",
+      "scripts": [
+        "ui_mirroring.gd"
+      ],
+      "action": "Swap locale",
+      "result": "Locale indicator changed to ar.",
+      "adapt": "Mirror directional navigation independently from controls whose meaning is absolute.",
+      "test": "Check RTL focus order and keep physical compass directions consistent.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "b:ButtonSwapLocale"
+    },
+    "loading/autoload": {
+      "mode": "interaction",
+      "scene": "scene_a.tscn",
+      "scripts": [
+        "scene_a.gd",
+        "global.gd"
+      ],
+      "action": "Go from A to B and back",
+      "result": "SceneB then SceneA became current.",
+      "adapt": "Let an autoload coordinate transitions and preserve session-level state.",
+      "test": "Return twice and verify state ownership and one signal subscription.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:GoToSceneB+wait:50+b:GoToSceneA"
+    },
+    "loading/load_threaded": {
+      "mode": "interaction",
+      "scene": "load_threaded.tscn",
+      "scripts": [
+        "load_threaded.gd"
+      ],
+      "action": "Request background loading then choose Mona Lisa",
+      "result": "Selection buttons enabled and a texture appeared on the painting.",
+      "adapt": "Request resources early and collect only when ready.",
+      "test": "Select immediately on slow storage and handle errors without blocking a frame.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:StartLoading+sleep:450+b:MonaLisa"
+    },
+    "loading/runtime_save_load": {
+      "mode": "interaction",
+      "scene": "runtime_save_load.tscn",
+      "scripts": [
+        "runtime_save_load.gd"
+      ],
+      "action": "Submit the demo README path",
+      "result": "Plain text viewer appeared with the file heading.",
+      "adapt": "Dispatch files by validated type and reset previous previews on every load.",
+      "test": "Try missing or corrupt files and enforce size limits before decoding.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "file:FilePath"
+    },
+    "loading/scene_changer": {
+      "mode": "interaction",
+      "scene": "scene_a.tscn",
+      "scripts": [
+        "scene_a.gd",
+        "scene_b.gd"
+      ],
+      "action": "Invoke scene change",
+      "result": "SceneB became current.",
+      "adapt": "Use a direct transition for screens that need no global state.",
+      "test": "Double-activate the transition and verify old nodes are freed.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:GoToScene+wait:60"
+    },
+    "loading/serialization": {
+      "mode": "interaction",
+      "scene": "save_load.tscn",
+      "scripts": [
+        "save_load_json.gd",
+        "save_load_config_file.gd"
+      ],
+      "action": "Move, save JSON, move back and load",
+      "result": "Player x changed from 140 to 48 before load. Enemies were recreated. Full save parity was not checked.",
+      "adapt": "Compare structured ConfigFile data and explicit JSON reconstruction of dynamic actors.",
+      "test": "Interrupt a write and restore an older save without duplicating enemies.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+b:SaveJSON+hold:move_left+b:LoadJSON"
+    },
+    "loading/threads": {
+      "mode": "interaction",
+      "scene": "thread.tscn",
+      "scripts": [
+        "thread.gd"
+      ],
+      "action": "Start background load and allow worker time",
+      "result": "A Mona texture reached TextureRect after waiting. Fast frame stepping alone missed it.",
+      "adapt": "Return worker results to the main thread and join on shutdown.",
+      "test": "Leave the screen mid-load and start another load without a stale callback.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:Load+sleep:1250"
+    },
+    "misc/2.5d": {
+      "mode": "interaction",
+      "scene": "assets/demo_scene.tscn",
+      "scripts": [
+        "addons/node25d/node_25d.gd",
+        "addons/node25d/y_sort_25d.gd"
+      ],
+      "action": "Move then select isometric mode",
+      "result": "Projected player changed from (123,−11) to (106,45).",
+      "adapt": "Maintain spatial coordinates separately from sprite projection and draw order.",
+      "test": "Change projection during a jump and verify landing and shadow alignment.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_right+hold:isometric_mode"
+    },
+    "misc/custom_logging": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd",
+        "custom_logger_ui.gd"
+      ],
+      "action": "Print a normal message",
+      "result": "Counter reached 1. The demo also emitted sample errors and warnings.",
+      "adapt": "Separate custom log presentation from message generation.",
+      "test": "Filter severities and ensure test messages cannot hide real errors.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:PrintMessage"
+    },
+    "misc/graphics_tablet_input": {
+      "mode": "partial",
+      "scene": "graphics_tablet_input.tscn",
+      "scripts": [
+        "graphics_tablet_input.gd"
+      ],
+      "action": "Drag with a mouse and request undo",
+      "result": "Pointer samples changed. Pen pressure and undo fidelity are unverified.",
+      "adapt": "Store pressure and tilt with stroke points and support a mouse fallback.",
+      "test": "Vary stylus pressure and undo one complete stroke after losing focus.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "drag+hold:undo_last_line"
+    },
+    "misc/hdr_output": {
+      "mode": "partial",
+      "scene": "main.tscn",
+      "scripts": [
+        "max_self_modulate.gd",
+        "max_color.gd"
+      ],
+      "action": "Change the output test scene",
+      "result": "Tonemap scene appeared. Physical HDR luminance was not measured.",
+      "adapt": "Separate HDR calibration and SDR fallback using the same test patterns.",
+      "test": "Switch monitors and verify clipping, paper white and readable UI.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "opt:OptionButton"
+    },
+    "misc/joypads": {
+      "mode": "partial",
+      "scene": "joypads.tscn",
+      "scripts": [
+        "joypads.gd",
+        "remap/remap_wizard.gd"
+      ],
+      "action": "Open controller information",
+      "result": "The panel changed. No physical controller input was established.",
+      "adapt": "Subscribe to device changes and keep remapping separate from diagnostics.",
+      "test": "Reconnect a pad under another ID and stop vibration on disconnect.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:Show"
+    },
+    "misc/large_world_coordinates": {
+      "mode": "interaction",
+      "scene": "test.tscn",
+      "scripts": [
+        "controls.gd"
+      ],
+      "action": "Increment the X coordinate",
+      "result": "Coordinate label moved from about 9625 to 9792.",
+      "adapt": "Expose large-coordinate jumps as a diagnostic for precision-sensitive worlds.",
+      "test": "Compare short movement at the origin and far away on the actual engine build.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:IncrementX+wait:50"
+    },
+    "misc/matrix_transform": {
+      "mode": "partial",
+      "scene": "3D.tscn",
+      "scripts": [
+        "marker/AxisMarker3D.gd",
+        "marker/AxisMarker2D.gd"
+      ],
+      "action": "Translate parent axis by three units",
+      "result": "Child world X changed from 1 to 4. The intended editor visualization was not inspected.",
+      "adapt": "Use nested axis markers to teach local versus global attachment offsets.",
+      "test": "Rotate a parent in the editor and compare child basis and world position.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "matrix:0"
+    },
+    "misc/multiple_windows": {
+      "mode": "interaction",
+      "scene": "scenes/main_scene.tscn",
+      "scripts": [
+        "scenes/main_scene.gd",
+        "scenes/disable_other.gd"
+      ],
+      "action": "Toggle embedded subwindows",
+      "result": "Embed control turned off. Native window behavior was not verified.",
+      "adapt": "Offer embedded tools when separate OS windows are unavailable.",
+      "test": "Open a modal, return focus and close the parent without an orphan.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:EmbedSubwindows"
+    },
+    "misc/noise_viewer": {
+      "mode": "interaction",
+      "scene": "noise_viewer.tscn",
+      "scripts": [
+        "noise_viewer.gd"
+      ],
+      "action": "Randomize noise seed",
+      "result": "Seed field changed to a negative integer.",
+      "adapt": "Make seed, frequency and fractal parameters visible for terrain iteration.",
+      "test": "Record a seed, reload it and compare generated samples at chunk borders.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:RandomSeedButton"
+    },
+    "misc/os_test": {
+      "mode": "partial",
+      "scene": "os_test.tscn",
+      "scripts": [
+        "os_test.gd",
+        "actions.gd"
+      ],
+      "action": "Request a title change",
+      "result": "Window change unconfirmed and swap usage query denied.",
+      "adapt": "Isolate platform queries and expose unsupported values explicitly.",
+      "test": "Deny an OS query and check that gameplay and diagnostics remain usable.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:ChangeWindowTitle"
+    },
+    "misc/pause": {
+      "mode": "interaction",
+      "scene": "spinpause.tscn",
+      "scripts": [
+        "pause_button.gd",
+        "process_mode.gd"
+      ],
+      "action": "Press the pause button twice",
+      "result": "Tree paused then resumed and label returned to Pause.",
+      "adapt": "Run the resume control in always-process mode while gameplay stops.",
+      "test": "Pause during a timer and confirm only UI input and intended audio continue.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:PauseButton+b:PauseButton"
+    },
+    "misc/window_management": {
+      "mode": "partial",
+      "scene": "window_management.tscn",
+      "scripts": [
+        "control.gd",
+        "observer/observer.gd"
+      ],
+      "action": "Request fixed window size",
+      "result": "No confirmed OS resize flag change in headless mode.",
+      "adapt": "Use capability checks before displaying desktop window controls.",
+      "test": "Switch fullscreen and restore valid bounds after removing a monitor.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "b:Button_FixedSize"
+    },
+    "mobile/android_iap": {
+      "mode": "partial",
+      "scene": "setup_instructions.tscn",
+      "scripts": [
+        "setup_instructions.gd",
+        "store.gd"
+      ],
+      "action": "Open Android billing example",
+      "result": "Setup instructions loaded. No billing service or purchase was invoked.",
+      "adapt": "Keep store setup, purchase callbacks and durable item grants distinct.",
+      "test": "On an authorized test track simulate cancellation and duplicate delivery without a live charge.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "wait:30"
+    },
+    "mobile/multitouch_cubes": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "gesture_area.gd"
+      ],
+      "action": "Inject finger press, drag and release",
+      "result": "Mesh rotation changed on simulated drag.",
+      "adapt": "Track the initial gesture transform and map one finger to rotation and two to scale.",
+      "test": "Change finger count mid-gesture and clamp zoom on a physical screen.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "finger+touch"
+    },
+    "mobile/multitouch_view": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd",
+        "touch_helper.gd"
+      ],
+      "action": "Inject touch index zero, drag and lift",
+      "result": "Active touch count went from 1 to 0.",
+      "adapt": "Index contact state by finger ID and remove released contacts.",
+      "test": "Lift fingers out of order and interrupt the app to check stuck contacts.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "finger+touch"
+    },
+    "mobile/sensors": {
+      "mode": "interaction",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Inject gravity, magnetic field and gyro data",
+      "result": "Magnetic and north arrows rotated. No physical sensor was sampled.",
+      "adapt": "Combine gravity and magnetic vectors with gyro integration and drift correction.",
+      "test": "Test zero and parallel vectors, then calibrate against a real device.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "sensor:0"
+    },
+    "mono/2.5d": {
+      "mode": "interaction",
+      "scene": "assets/demo_scene.tscn",
+      "scripts": [
+        "addons/node25d-cs/Node25D.cs",
+        "addons/node25d-cs/YSort25D.cs"
+      ],
+      "action": "Move right and switch C# projection",
+      "result": "Player25D moved to x460 and platforms reprojected.",
+      "adapt": "Wrap spatial-to-screen conversion in a reusable C# node with depth sorting.",
+      "test": "Compare shadow and sort positions before and after changing projection.",
+      "frames": 0,
+      "environment": "Godot .NET 4.7",
+      "probe": "hold:move_right+hold:isometric_mode"
+    },
+    "mono/android_iap": {
+      "mode": "partial",
+      "scene": "main.tscn",
+      "scripts": [
+        "Main.cs",
+        "GodotGooglePlayBilling/GooglePlayBilling.cs"
+      ],
+      "action": "Build and launch managed store scene",
+      "result": "Main loaded under .NET. Android billing remained unavailable.",
+      "adapt": "Keep a managed billing adapter between UI and purchase lifecycle callbacks.",
+      "test": "Replay a pending transaction on a licensed Android test account and grant once.",
+      "frames": 0,
+      "environment": "Godot .NET 4.7",
+      "probe": "wait:30"
+    },
+    "mono/dodge_the_creeps": {
+      "mode": "interaction",
+      "scene": "Main.tscn",
+      "scripts": [
+        "Main.cs",
+        "Player.cs"
+      ],
+      "action": "Press Start, wait and steer in C#",
+      "result": "Get Ready appeared and a Mob entered the scene.",
+      "adapt": "Use typed signal handlers to coordinate HUD, timers and pooled enemies.",
+      "test": "Restart after a hit and check that handlers do not double-spawn mobs.",
+      "frames": 0,
+      "environment": "Godot .NET 4.7",
+      "probe": "b:StartButton+wait:150+hold:move_right+hold:move_up+wait:90"
+    },
+    "mono/multiplayer_pong": {
+      "mode": "interaction",
+      "scene": "lobby.tscn",
+      "scripts": [
+        "logic/Lobby.cs",
+        "logic/Ball.cs"
+      ],
+      "action": "Join a C# Pong host over loopback",
+      "result": "Client peer count reached one and the lobby hid. Paddle replication was not established.",
+      "adapt": "Bind managed peer events to lobby state and restore controls on disconnection.",
+      "test": "Drop the host during a rally and ensure both players can rejoin.",
+      "frames": 0,
+      "environment": "Godot .NET 4.7 · loopback",
+      "probe": "b:HostButton+sync:200+hold:move_up+sync:60"
+    },
+    "mono/pong": {
+      "mode": "interaction",
+      "scene": "pong.tscn",
+      "scripts": [
+        "Logic/Paddle.cs",
+        "Logic/Ball.cs"
+      ],
+      "action": "Drive C# paddles in opposite directions",
+      "result": "Ball advanced and each paddle responded to its own action.",
+      "adapt": "Keep typed paddle control independent from ball rebound and scoring.",
+      "test": "Hit the paddle edge at high speed and count exactly one point on exit.",
+      "frames": 0,
+      "environment": "Godot .NET 4.7",
+      "probe": "hold:left_move_down+hold:right_move_up"
+    },
+    "mono/squash_the_creeps": {
+      "mode": "interaction",
+      "scene": "Main.tscn",
+      "scripts": [
+        "Main.cs",
+        "ScoreLabel.cs"
+      ],
+      "action": "Move and jump in the managed 3D arena",
+      "result": "Player moved to x5.37 while additional enemies spawned.",
+      "adapt": "Bind managed spawn logic to scoring through explicit events.",
+      "test": "Land on an enemy and compare score and removal ordering with a side hit.",
+      "frames": 0,
+      "environment": "Godot .NET 4.7",
+      "probe": "hold:move_right+hold:jump"
+    },
+    "networking/multiplayer_bomber": {
+      "mode": "interaction",
+      "scene": "lobby.tscn",
+      "scripts": [
+        "lobby.gd",
+        "gamestate.gd"
+      ],
+      "action": "Join locally, start and place a bomb",
+      "result": "Host saw one peer and node count rose from 349 to 356 on bomb input. Remote damage unverified.",
+      "adapt": "Separate lobby membership from authoritative bomb spawning and stun state.",
+      "test": "Trigger simultaneous blasts, disconnect a peer and compare scores and cleanup.",
+      "frames": 0,
+      "environment": "Godot 4.8 · loopback",
+      "probe": "text:Name:Host+b:Host+sync:180+b:Start+sync:80+hold:move_right+hold:set_bomb+sync:60"
+    },
+    "networking/multiplayer_pong": {
+      "mode": "interaction",
+      "scene": "lobby.tscn",
+      "scripts": [
+        "logic/lobby.gd",
+        "logic/ball.gd"
+      ],
+      "action": "Host and join Pong locally then end guest",
+      "result": "Both peers showed one connection and the lobby returned on disconnect.",
+      "adapt": "Restore lobby state from connection and disconnect signals.",
+      "test": "Disconnect during scoring and confirm a second match starts cleanly.",
+      "frames": 0,
+      "environment": "Godot 4.8 · loopback",
+      "probe": "b:HostButton+sync:200+hold:move_up+sync:60"
+    },
+    "networking/webrtc_minimal": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd",
+        "link_button.gd",
+        "minimal.gd"
+      ],
+      "action": "Start two local WebRTC peers",
+      "result": "No default native WebRTC extension was configured. Channel creation failed.",
+      "adapt": "Separate offer, answer and ICE exchange from negotiated channel polling.",
+      "test": "Use a compatible backend, wait for open and verify two-way messages and closure.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "wait:60"
+    },
+    "networking/webrtc_signaling": {
+      "mode": "partial",
+      "scene": "demo/main.tscn",
+      "scripts": [
+        "server/ws_webrtc_server.gd",
+        "demo/main.gd"
+      ],
+      "action": "Toggle the local signaling listener twice",
+      "result": "Listen button switched on and off. ICE connectivity was not tested.",
+      "adapt": "Separate room signaling over WebSocket from the WebRTC gameplay channel.",
+      "test": "With authorized endpoints try a sealed room, peer loss and relay fallback.",
+      "frames": 0,
+      "environment": "Godot 4.8 · loopback",
+      "probe": "b:ListenButton+sync:20+b:ListenButton"
+    },
+    "networking/websocket_chat": {
+      "mode": "interaction",
+      "scene": "combo.tscn",
+      "scripts": [
+        "server.gd",
+        "client.gd",
+        "websocket/WebSocketServer.gd"
+      ],
+      "action": "Start server, connect and send demo-loop",
+      "result": "Default port returned HTTP 404. A dedicated loopback port delivered the text to the server.",
+      "adapt": "Expose listener failures and check the chat subprotocol before enabling send.",
+      "test": "Occupy the port, reconnect and ensure an unsent message is not duplicated.",
+      "frames": 0,
+      "environment": "Godot 4.8 · loopback",
+      "probe": "port+b:Listen+chat+sync:45+chatline+sync:25+chatlog"
+    },
+    "networking/websocket_minimal": {
+      "mode": "interaction",
+      "scene": "Main.tscn",
+      "scripts": [
+        "server.gd",
+        "client.gd"
+      ],
+      "action": "Connect locally and trigger Ping then Pong",
+      "result": "Server log received Ping and client log received Pong.",
+      "adapt": "Poll peer readiness before sending and drain packets on each update.",
+      "test": "Close during send, handle failure and reconnect without replaying stale packets.",
+      "frames": 0,
+      "environment": "Godot 4.8 · loopback",
+      "probe": "sync:30+b:ButtonPing+sync:15+b:ButtonPong+sync:15"
+    },
+    "networking/websocket_multiplayer": {
+      "mode": "interaction",
+      "scene": "scene/combo.tscn",
+      "scripts": [
+        "script/combo.gd",
+        "script/game.gd"
+      ],
+      "action": "Host one branch and join a second then act",
+      "result": "Both branch turn counters advanced from 0 to 1.",
+      "adapt": "Assign one MultiplayerAPI per scene branch for local synchronization tests.",
+      "test": "Send an out-of-turn action and verify all peers retain the authoritative turn.",
+      "frames": 0,
+      "environment": "Godot 4.8 · loopback",
+      "probe": "text:NameEdit:Owner+b:Host+branch+sync:60+b:Action+sync:25"
+    },
+    "plugins": {
+      "mode": "partial",
+      "scene": "test_scene.tscn",
+      "scripts": [
+        "addons/custom_node/heart.gd",
+        "addons/main_screen/handled_by_main_screen.gd"
+      ],
+      "action": "Import plugins and query the Heart node",
+      "result": "Heart reported 128×128 bounds. Import teardown reported loader and saver errors.",
+      "adapt": "Separate custom nodes, editor tabs and format importers into removable plugins.",
+      "test": "Disable and re-enable each plugin in a disposable editor and verify cleanup.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "heart:0"
+    },
+    "viewport/2d_in_3d": {
+      "mode": "interaction",
+      "scene": "2d_in_3d.tscn",
+      "scripts": [
+        "pong.gd",
+        "2d_in_3d.gd"
+      ],
+      "action": "Move both paddles in a 2D viewport",
+      "result": "Left and right paddles reached y143 and y258.",
+      "adapt": "Map a running 2D minigame onto an in-world arcade screen.",
+      "test": "Check input focus and render resolution from an oblique view.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:left_move_up+hold:right_move_down"
+    },
+    "viewport/3d_in_2d": {
+      "mode": "observation",
+      "scene": "3d_in_2d.tscn",
+      "scripts": [
+        "3d_in_2d.gd",
+        "robot_3d.gd"
+      ],
+      "action": "Let the embedded model rotate during a drag",
+      "result": "Model rotation changed over time. Drag control was not established.",
+      "adapt": "Render an isolated 3D item preview inside a 2D inventory.",
+      "test": "Resize the slot, close it and verify viewport updates stop.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "drag"
+    },
+    "viewport/3d_scaling": {
+      "mode": "interaction",
+      "scene": "hud.tscn",
+      "scripts": [
+        "hud.gd"
+      ],
+      "action": "Cycle resolution and filtering",
+      "result": "Render scale reached 0.5 and filter mode changed to 1.",
+      "adapt": "Scale 3D rendering independently from a full-resolution HUD.",
+      "test": "Compare text edges, aiming alignment and GPU time at each scale.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:cycle_viewport_resolution+hold:toggle_filtering"
+    },
+    "viewport/dynamic_split_screen": {
+      "mode": "interaction",
+      "scene": "split_screen.tscn",
+      "scripts": [
+        "camera_controller.gd",
+        "player.gd"
+      ],
+      "action": "Move local players apart",
+      "result": "Camera X positions diverged from −1.62 and −0.63 to −2.10 and 1.51.",
+      "adapt": "Drive shared versus split framing from player separation.",
+      "test": "Cross the threshold repeatedly and inspect seam jitter and audio listener choice.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "hold:move_left_player1+hold:move_right_player2"
+    },
+    "viewport/gui_in_3d": {
+      "mode": "interaction",
+      "scene": "gui_in_3d.tscn",
+      "scripts": [
+        "gui_3d.gd"
+      ],
+      "action": "Send a center pointer event",
+      "result": "GUIPanel3D recorded an event time. Button activation unverified.",
+      "adapt": "Translate a ray hit on a mesh to local viewport coordinates and forward events.",
+      "test": "Drag off the panel and verify release, focus and world input exclusion.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "mouse:0.5:0.5"
+    },
+    "viewport/screen_capture": {
+      "mode": "interaction",
+      "scene": "screen_capture.tscn",
+      "scripts": [
+        "screen_capture.gd"
+      ],
+      "action": "Trigger viewport capture with rendering active",
+      "result": "An ImageTexture appeared. Headless capture produced a null image.",
+      "adapt": "Read the rendered viewport into a texture for save-slot thumbnails.",
+      "test": "Wait for drawing to finish and confirm the correct frame without overlay recursion.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "b:CaptureButton"
+    },
+    "viewport/split_screen_input": {
+      "mode": "interaction",
+      "scene": "split_screen_demo.tscn",
+      "scripts": [
+        "root.gd",
+        "split_screen.gd",
+        "sub_viewport_container.gd"
+      ],
+      "action": "Change first keyboard set to IJKL and query L routing",
+      "result": "Viewports one and two both accepted L. Three and four rejected it. Player motion unconfirmed.",
+      "adapt": "Filter events at each viewport and detect duplicate keyboard sets before play.",
+      "test": "Try overlapping profiles and assert only the intended avatar moves.",
+      "frames": 5,
+      "environment": "Godot 4.8",
+      "probe": "opt:OptionButton+route:0+key:L+key:I+key:Right"
+    },
+    "xr/mobile_vr_interface_demo": {
+      "mode": "partial",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Launch mobile VR scene with rendering",
+      "result": "A desktop frame was produced. Stereo alignment and head tracking were not verified.",
+      "adapt": "Keep stereo interface activation separate from normal camera setup.",
+      "test": "Inspect both eyes, orientation and fallback on a compatible viewer.",
+      "frames": 3,
+      "environment": "Godot 4.8",
+      "probe": "wait:60"
+    },
+    "xr/openxr_binding_modifier_demo": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "controller_state.gd"
+      ],
+      "action": "Start binding modifier demo",
+      "result": "OpenXR was not instantiated.",
+      "adapt": "Use action-map modifiers to adapt device input without changing gameplay actions.",
+      "test": "Compare trigger thresholds and controller profiles on a runtime with modifier support.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_character_centric_movement": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "player.gd"
+      ],
+      "action": "Start character-centric movement",
+      "result": "OpenXR was not instantiated.",
+      "adapt": "Keep collision motion on a CharacterBody3D and reconcile tracked head offsets.",
+      "test": "Walk physically against a wall while moving virtually and check recentering.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_composition_layers": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "handle_pointers.gd"
+      ],
+      "action": "Start composition layers",
+      "result": "OpenXR was not instantiated.",
+      "adapt": "Put high-clarity headset UI on compositor layers with separate pointer mapping.",
+      "test": "Test occlusion, edge clicks and a non-layer fallback on hardware.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_hand_tracking_demo": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "xr_hand_fallback_modifier_3d.gd"
+      ],
+      "action": "Start hand-tracking demo",
+      "result": "Fallback modifier loaded but OpenXR did not initialize.",
+      "adapt": "Switch between tracked hand poses and controller-driven fallback.",
+      "test": "Occlude both hands, regain tracking and check for stuck grabs.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_origin_centric_movement": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "player.gd"
+      ],
+      "action": "Start origin-centric movement",
+      "result": "OpenXR unavailable. Player script also failed to resolve get_gravity on XROrigin3D.",
+      "adapt": "Move the tracking origin separately from the collision body and source gravity from the body.",
+      "test": "Resolve the script error first, then test snap turns and room-scale offsets.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_passthrough": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "fade_message.gd"
+      ],
+      "action": "Start passthrough demo",
+      "result": "OpenXR was not instantiated and no camera session was requested.",
+      "adapt": "Gate real-world compositing behind runtime support and a clear exit path.",
+      "test": "Deny access and verify an opaque fallback before enabling passthrough.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_render_models": {
+      "mode": "blocked",
+      "scene": "main.tscn",
+      "scripts": [
+        "start_vr.gd",
+        "collision_hands.gd"
+      ],
+      "action": "Start render models demo",
+      "result": "Runtime render-model extension was null.",
+      "adapt": "Resolve device-specific models independently of collision hand proxies.",
+      "test": "Disconnect controllers and verify generic models and cleanup.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/openxr_spectator_view": {
+      "mode": "blocked",
+      "scene": "spectator.tscn",
+      "scripts": [
+        "spectator.gd",
+        "cameras/stabilized_camera.gd"
+      ],
+      "action": "Start spectator demo",
+      "result": "OpenXR was not instantiated.",
+      "adapt": "Decouple stabilized spectator framing from headset motion.",
+      "test": "Compare both views through a camera-zone switch and profile the second render.",
+      "frames": 0,
+      "environment": "Godot 4.8 · OpenXR startup retry",
+      "probe": "startup"
+    },
+    "xr/webxr": {
+      "mode": "partial",
+      "scene": "main.tscn",
+      "scripts": [
+        "main.gd"
+      ],
+      "action": "Launch WebXR project locally",
+      "result": "Main loaded without an immersive browser session.",
+      "adapt": "Handle support checks, user activation and session end separately.",
+      "test": "Try unsupported and denied browser sessions before checking real controller events.",
+      "frames": 0,
+      "environment": "Godot 4.8",
+      "probe": "wait:30"
+    }
+  }
+}
