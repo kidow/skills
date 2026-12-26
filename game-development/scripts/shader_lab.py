@@ -1,5 +1,7 @@
 """Local shader records. Never run project code during dashboard refresh."""
 import hashlib
+import palette_page
+import shader_production
 from html import escape
 import json
 from pathlib import Path
@@ -17,11 +19,17 @@ DEFAULT = dict(color="#80d8ff", speed=1, intensity=1, scale=1)
 
 
 def presets_ok(values):
-    return isinstance(values, dict) and bool(values) and all(
-        meaningful(name) and isinstance(p, dict) and set(p) == set(DEFAULT)
+    if not isinstance(values, dict) or not values:
+        return False
+    first = next(iter(values.values()))
+    if not isinstance(first, dict) or not set(DEFAULT) <= set(first) <= set(DEFAULT) | {"density", "distortion"}:
+        return False
+    return all(
+        meaningful(name) and isinstance(p, dict) and p.keys() == first.keys()
         and isinstance(p["color"], str) and re.fullmatch("#[0-9a-fA-F]{6}", p["color"])
         and all(type(p[k]) in (float, int) and low <= p[k] <= high
-                for k, low, high in (("speed", 0, 4), ("intensity", 0, 2), ("scale", .1, 4)))
+                for k, low, high in (("speed", 0, 4), ("intensity", 0, 2), ("scale", .1, 4),
+                                     ("density", 0, 16), ("distortion", 0, 1)) if k in p)
         for name, p in values.items())
 
 
@@ -47,14 +55,20 @@ def assess(root, entry, row, status, systems):
     if not isinstance(deps, list) or not all(meaningful(p) for p in deps):
         raise ValueError("Expected shader dependency paths")
     hashes = {}
-    for name in [entry["source"], *deps, s.get("before"), s.get("after")]:
+    captures = []
+    if "production" in s:
+        entry["production_view"], captures = shader_production.collect(s["production"], missing)
+    evidence = [s.get("before"), s.get("after"), *captures]
+    for name in [entry["source"], *deps, *evidence]:
         file = local_file(root, name) if meaningful(name) else None
         if not file:
             missing.append("local file " + str(name or "(capture)"))
             continue
-        if name in (s.get("before"), s.get("after")) and file.suffix.lower() not in (
+        if name in evidence and file.suffix.lower() not in (
                 ".png", ".jpg", ".jpeg", ".webp", ".gif", ".apng", ".avif", ".mp4", ".webm", ".mov"):
             missing.append("image or video evidence")
+        if name in hashes:
+            continue
         digest = hashlib.sha256()
         with file.open("rb") as stream:
             for block in iter(lambda: stream.read(65536), b""):
@@ -65,6 +79,19 @@ def assess(root, entry, row, status, systems):
     source = entry["source"]
     entry["shader_id"] = "fx-" + hashlib.sha256(source.encode()).hexdigest()[:16]
     entry["shader_snapshot"] = dict(record=s, files=hashes)
+    if "production" not in s:
+        previous = row.get("snapshot", {}).get("shader")
+        if row.get("status") != "Verified" or previous != entry["shader_snapshot"]:
+            # Sync must never turn an incomplete new record into a legacy review.
+            entry["shader_snapshot"]["production_required"] = True
+            entry["production_view"], _ = shader_production.collect(None, missing)
+    else:
+        seen = {hashes[n] for n in evidence[:2] if meaningful(n) and n in hashes}
+        for _, capture in entry["production_view"].get("layers", []):
+            if capture in hashes:
+                if hashes[capture] in seen:
+                    missing.append("distinct intermediate captures")
+                seen.add(hashes[capture])
     if "webgl_review" in s:
         if not presets_ok(s.get("presets", {"Default": DEFAULT})):
             missing.append("valid WebGL presets")
@@ -82,6 +109,7 @@ def assess(root, entry, row, status, systems):
         status = "Needs verification"
         missing.append("review changed shader or evidence")
     entry["shader_note"] = " · ".join(dict.fromkeys(missing))
+    entry["shader_review"] = shader_production.review_label(entry)
     return status
 
 
@@ -92,7 +120,7 @@ def summary(entry):
             f'<p>{escape(entry["shader_note"])}</p>')
 
 
-def render(root, rows, style, badge, preview):
+def render(root, rows, style, badge, preview, palettes=None):
     cards = []
     for e, _, status in rows:
         if "shader_snapshot" not in e:
@@ -113,6 +141,9 @@ def render(root, rows, style, badge, preview):
             media = preview(root, s.get(k))
             parts.append(f'<div><h3>{k.title()}</h3>{media or "Capture needed"}</div>')
         parts.append("</div>")
+        parts.append(shader_production.render(root, e, preview))
+        if palettes:
+            parts.append(palette_page.effect(palettes.effects.get(e["source"])))
         if "fragment" in e:
             presets = escape(json.dumps(s.get("presets", {"Default": DEFAULT})), quote=True)
             parts.append(f'<div class="lab" data-presets="{presets}"><details><summary>Reviewed fragment</summary>'

@@ -10,6 +10,8 @@ from tempfile import NamedTemporaryFile
 import player_support
 import highlights
 import algorithms
+import architecture
+import architecture_page
 import ui_review
 import accessibility
 import map_review
@@ -24,6 +26,8 @@ import asset_library
 import game_icons
 import shader_lab
 import design_system
+import palette_review
+import palette_page
 import showcase
 import asset_sources
 
@@ -304,7 +308,7 @@ figure audio{{width:100%}}figcaption{{font-size:14px;margin-top:6px}}
 <p>{field("Goal")}</p><b>Stage · {field("Stage")}</b></header>
 <nav aria-label="Project sections">{'<a href="#priority">What to build next</a>' if priority else ''}<a href="#roadmap">Roadmap</a><a href="#progress">Progress</a><a href="#issues">Bugs and risks</a>
 {'<a href="#checklist">Checklist</a>' if checks else ''}{'<a href="#title-screen">Title screen</a>' if 'id="title-screen"' in checks else ''}<a href="#gallery">Asset gallery</a>
-<a href="asset-library.html">Asset Library</a><a href="maps.html">Maps</a><a href="highlights.html">Highlights</a><a href="design-system.html">Design System</a><a href="design-system.html#showcase">Components</a><a href="ui-references.html">UI References</a><a href="ui-inspector.html">UI Inspector</a><a href="accessibility.html">Accessibility</a><a href="multiplayer.html">Multiplayer</a><a href="algorithms.html">Algorithms</a><a href="shader-lab.html">Shader Lab</a>{support[0]}<a href="#library">Documents</a>
+<a href="asset-library.html">Asset Library</a><a href="maps.html">Maps</a><a href="highlights.html">Highlights</a><a href="design-system.html">Design System</a><a href="design-system.html#showcase">Components</a><a href="ui-references.html">UI References</a><a href="ui-inspector.html">UI Inspector</a><a href="accessibility.html">Accessibility</a><a href="multiplayer.html">Multiplayer</a><a href="architecture.html">Architecture</a><a href="algorithms.html">Algorithms</a><a href="shader-lab.html">Shader Lab</a>{support[0]}<a href="#library">Documents</a>
 {'<a href="#playable-builds">Playable Builds</a><a href="#quality-review">Quality Review</a><a href="#playtest-evidence">Playtest Evidence</a><a href="#generation-costs">Generation Costs</a>' if 'id="playable-builds"' in checks else ''}
 {development}{'<a href="#discord">Discord</a>' if 'id="discord"' in checks else ''}</nav>
 {priority}
@@ -364,7 +368,9 @@ def generate(root, stale=False):
     support = player_support.panels(root, progress_fields(body))
     library_rows = list(asset_library.load(root, items, stale))
     maps = map_review.inspect(root, stale, library_rows)
-    link, page = asset_library.render(root, items, stale, STYLE, preview, maps, library_rows)
+    palettes = palette_review.inspect(root, library_rows, maps, stale)
+    structure = architecture.inspect(root, stale, library_rows)
+    link, page = asset_library.render(root, items, stale, STYLE, preview, maps, library_rows, palettes)
     standards = design_system.inspect(root, stale)
     shared = multiplayer.inspect(root)
     try:
@@ -382,21 +388,23 @@ def generate(root, stale=False):
     except ValueError as exc:
         priority = f'<section id="priority"><h2>Check discovery.json</h2>{escape(str(exc))}</section>'
     html = render(body, items, library(root), '<p>' + link + '</p>' + gallery(root, items),
-                  support, game_checks.panel(root, stale, preview, discord_community.panel, items, standards, cards, shared), priority)
+                  support, game_checks.panel(root, stale, preview, discord_community.panel, items, standards, cards, shared, palettes, structure), priority)
     try:
         standards, cards = genre_priority.schedule(discovery.load(root), game_checks.quality_review.load(root), standards, cards)
     except ValueError:
         pass  # Keep raw evidence visible when planning records need repair.
     showcase_html = showcase.render(cards, launch_card) + game_icons.gallery(root, library_rows)
+    showcase_html = palette_page.design(palettes, game_checks.badge) + showcase_html
     publish(root / "multiplayer.html", multiplayer_page.render(shared, STYLE, game_checks.badge), multiplayer_page.MARKER)
+    publish(root / "architecture.html", architecture_page.render(structure, STYLE, game_checks.badge), architecture_page.MARKER)
     publish(root / "design-system.html", design_system.render(root, standards, STYLE, preview, showcase_html), design_system.MARKER)
     publish(root / "asset-library.html", page, asset_library.MARKER)
     publish(root / "highlights.html", highlights.render(root, stale, STYLE, game_checks.badge, preview), highlights.MARKER)
-    publish(root / "maps.html", map_review.MARKER + "\n" + map_page.render(maps, STYLE, game_checks.badge), map_review.MARKER)
+    publish(root / "maps.html", map_review.MARKER + "\n" + map_page.render(maps, STYLE, game_checks.badge, palettes), map_review.MARKER)
     publish(root / "algorithms.html", algorithms.render(root, stale, STYLE, game_checks.badge, library_rows, maps), algorithms.MARKER)
-    publish(root / "shader-lab.html", shader_lab.render(root, library_rows, STYLE, game_checks.badge, preview), shader_lab.MARKER)
+    publish(root / "shader-lab.html", shader_lab.render(root, library_rows, STYLE, game_checks.badge, preview, palettes), shader_lab.MARKER)
     screens = list(ui_review.collect(root, stale))
-    publish(root / "accessibility.html", accessibility.render(root, stale, STYLE, game_checks.badge), accessibility.MARKER)
+    publish(root / "accessibility.html", accessibility.render(root, stale, STYLE, game_checks.badge, palettes), accessibility.MARKER)
     for name in ui_review.TITLES:
         marker, content = ui_review.page(root, screens, name, STYLE, game_checks.badge)
         publish(root / (name + ".html"), content, marker)

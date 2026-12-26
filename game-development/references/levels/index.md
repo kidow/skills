@@ -1,6 +1,6 @@
 # Selecting level work
 
-Use [map production](tiled/index.md) to select an editor and review exports. Track playable regions in [Maps](../../scripts/usage.md#maps) regardless of engine or dimension. The dashboard never edits source layouts.
+Use [editor selection](editor-selection.md) for new projects and migrations. Follow the [LDtk](ldtk/index.md), [Tiled](tiled/index.md) or engine workflow that fits the game. Track playable regions in [Maps](../../scripts/usage.md#maps) regardless of engine or dimension. The dashboard never edits source layouts.
 
 ## Approve each hand-authored map and stage before implementation
 

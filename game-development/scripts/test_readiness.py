@@ -270,11 +270,18 @@ class ReleaseTests(Project):
         self.write("algorithms", dict(excluded="Fixed target input drill"))
         self.write("ui-review", dict(excluded="Input drill has no interface"))
         self.write("maps", dict(excluded="Stationary drill without routes"))
+        from test_architecture import verified_architecture
+        verified_architecture(self.root)
         import accessibility
         self.write("accessibility", {"checks": {
             k: {"excluded":"Synthetic fixture for unrelated release checks"} for k in accessibility.CATALOG}})
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
+        code = self.project / "drill.py"
+        original = code.read_text()
+        code.write_text(original + "\n# revision")
+        self.assertIn("architecture.drill", run().stderr)
+        code.write_text(original)
         self.write("multiplayer", dict(play="local", players=[2, 2], modes=["local-multiplayer"],
                                       voice="off", steam=False, spectators=False,
                                       rules="Shared targets", flow="One round and replay",

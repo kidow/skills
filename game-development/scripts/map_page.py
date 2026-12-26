@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 import hashlib
 import math
+import palette_page
 import re
 
 
@@ -34,10 +35,54 @@ def overview(rows):
             f'viewBox="0 0 {cols*220} {110*math.ceil(len(keys)/cols)}">{"".join(links+nodes)}</svg>')
 
 
-def render(rows, style, badge):
+def grid_overlay(name, report, legend):
+    width, _, size, ox, oy = report["grid"]
+    cells = report["cells"]
+    paths = {}
+    i = 0
+    while i < len(cells):
+        value = cells[i]
+        start = i
+        i += 1
+        while i < len(cells) and i % width and cells[i] == value:
+            i += 1
+        if value:
+            x, y = start % width, start // width
+            paths.setdefault(value, []).append(f"M{x} {y}h{i-start}v1H{x}Z")
+    shapes, labels = [], []
+    for value, path in sorted(paths.items()):
+        entry = legend[value]
+        color = str(entry.get("color", ""))
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+            color = f"hsl({value*137%360} 75% 60%)"
+        label = escape(str(entry.get("identifier") or value))
+        shapes.append(f'<path fill="{color}" d="{"".join(path)}"><title>{label}</title></path>')
+        labels.append(f'<span style="background:{color}" aria-hidden="true">　</span> {value} {label}')
+    overlay = f'<g style="display:none" opacity=".68" transform="translate({ox} {oy}) scale({size})">{"".join(shapes)}</g>'
+    return overlay, f'<p>{escape(name)} · {size}px · {" · ".join(labels) or "Empty grid"}</p>'
+
+
+def trial(row, badge):
+    fields = row.get("selection", {})
+    details = []
+    for key in ("editor", "reason", "iteration", "integration", "uncertainty", "comparison"):
+        if fields.get(key):
+            details.append(f'<dt>{key.title()}</dt><dd>{escape(str(fields[key]))}</dd>')
+    sample = fields.get("representative")
+    link = (f'<a href="#map-{sample}">Representative map · {sample}</a>'
+            if isinstance(sample, str) and re.fullmatch("[a-z][a-z0-9-]*", sample) else "")
+    return (f'<article id="map-editor.selection"><h2>Editor selection</h2>{badge(row["status"])} '
+            f'{escape(row["note"])}<dl>{"".join(details)}</dl>{link}</article>')
+
+
+def render(rows, style, badge, palettes=None):
     gallery, cards = [], []
+    decision = ""
     for row in rows:
         key = row["key"]
+        if key == "editor.selection":
+            decision = trial(row, badge)
+            continue
         parts = [f'<article id="map-{key}"><h2>{key}</h2>{badge(row["status"])} · {escape(row["note"])}']
         scene = row.get("scene")
         if scene:
@@ -46,13 +91,32 @@ def render(rows, style, badge):
             controls, layers, objects = [], [], []
             for name, file in scene["layers"].items():
                 layers.append(f'<image width="{w}" height="{h}" href="../../{quote(file)}"/>')
-                controls.append(escape(name))
+                controls.append(escape(name) + (" · Auto paint" if name == scene.get("auto_preview") else ""))
             gallery.append(f'<a href="#map-{key}"><svg viewBox="0 0 {w} {h}">{"".join(layers)}</svg>{key}</a>')
+            audit = row.get("ldtk")
+            legends = []
+            hidden = set()
+            if audit:
+                parts.append(f'<p>LDtk · {escape(audit["name"])} · {audit["auto"]} auto tiles · '
+                             f'{len(audit["refs"])} entity links</p>')
+                for name, report, legend in audit["grids"]:
+                    overlay, legend_html = grid_overlay(name, report, legend)
+                    hidden.add(len(controls))
+                    controls.append("IntGrid · " + escape(name))
+                    layers.append(overlay)
+                    legends.append(legend_html)
+                if audit["refs"]:
+                    links = "".join(f'<li>{escape(k)} · {escape(field)} → {escape(level)} / {escape(dest)}</li>'
+                                    for k,field,level,dest in audit["refs"])
+                    legends.append(f'<details><summary>Source entity links</summary><ul>{links}</ul></details>')
             kinds = {}
             for obj in row["objects"].values():
                 kind = obj["kind"]
                 x,y = obj["x"],obj["y"]
                 label = escape(kind + " · " + obj["id"])
+                if audit and obj["id"] in audit["entities"]:
+                    entity = audit["entities"][obj["id"]]
+                    label += " · " + escape(entity["entity"])
                 shape = (f'<rect x="{x}" y="{y}" width="{obj["w"]}" height="{obj["h"]}" fill-opacity=".26"/>'
                          if obj.get("w") and obj.get("h") else f'<circle cx="{x}" cy="{y}" r="{max(w,h)/105}"/>')
                 kinds.setdefault(kind,[]).append(f'<g><title>{label}</title>{shape}</g>')
@@ -67,8 +131,12 @@ def render(rows, style, badge):
             parts.append(f'<p>Source · {escape(item["source"])} · Revision {escape(str(item.get("revision","")))} · '
                          f'Approval {escape(str(item.get("approval","")))}</p>')
             parts.append('<div class="viewer"><button>−</button> <button>+</button> <button>Reset</button> ')
-            parts.extend(f'<label><input type="checkbox" checked>{label}</label> ' for label in controls)
+            parts.extend(f'<label><input type="checkbox" {"" if i in hidden else "checked"}>{label}</label> '
+                         for i,label in enumerate(controls))
             parts.append(f'<svg viewBox="0 0 {w} {h}" aria-label="Map {key}"><g>{"".join(layers)}</g></svg></div>')
+            parts.extend(legends)
+            if palettes:
+                parts.append(palette_page.region(palettes.maps.get(key), palettes, asset_id))
             parts.append(f'<details><summary>Objects and portals</summary><ul>{"".join(objects)}</ul></details>')
             for asset in item.get("assets",[]):
                 parts.append(f'<a href="asset-library.html#{asset_id(asset)}">{escape(asset)}</a> ')
@@ -90,4 +158,4 @@ svg{{display:block;width:100%;max-height:55vh}}.gallery svg{{height:130px}}.view
 <a href="algorithms.html">Algorithms</a> · <a href="design-system.html">Design System</a> · <a href="shader-lab.html">Shader Lab</a> ·
 <a href="accessibility.html">Accessibility</a> · <a href="multiplayer.html">Multiplayer</a></nav>
 <h1>Maps</h1><p>Read-only exports · drag to pan, zoom with + or − and toggle layers.</p>
-{overview(rows)}<div class="gallery">{"".join(gallery)}</div>{"".join(cards)}</main><script>{js}</script></body></html>"""
+{decision}{overview(rows)}<div class="gallery">{"".join(gallery)}</div>{"".join(cards)}</main><script>{js}</script></body></html>"""

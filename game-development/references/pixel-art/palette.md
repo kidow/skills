@@ -1,5 +1,7 @@
 # Palette and material consistency
 
+For a new direction use [Lospec research](lospec.md) and [palette selection](palette-selection.md). For changes follow [variants and exceptions](palette-variants.md). Keep the approved profile in the [local dashboard record](../../scripts/usage.md#palettes).
+
 Choose [Pixelorama](https://github.com/Orama-Interactive/Pixelorama) for editable palettes or keep a versioned list of indexed colors in the generator. Derive the list from approved samples. Do not force every project into a fixed color count.
 
 1. Name semantic ramps for background, actor, interactive object, effects and UI. Record each ordered swatch, transparent index where applicable and allowed alpha values. Share colors intentionally. Reserve recognizable signals for interactive states.

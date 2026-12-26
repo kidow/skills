@@ -1,6 +1,8 @@
 # Engineering by demonstrated need
 
-Write one trace from input through validation, state transition, effects, presentation and persistence. Give each mutable value one owner. For a small game use plain data and functions first. Introduce components for reusable behavior, an entity system for measured iteration needs, or an event bus when independent consumers justify explicit subscription lifetimes. Keep the [pattern catalog](https://gameprogrammingpatterns.com/sample.pdf) as an optional reference.
+Write one trace from input through validation, state transition, effects, presentation and persistence. Give each mutable value one owner. For a small game use plain data and functions first. Introduce components for reusable behavior, an entity system for measured iteration needs, or an event bus when independent consumers justify explicit subscription lifetimes.
+
+For every game, maintain [Architecture](../../scripts/usage.md#architecture) as a small map of observed responsibilities and code paths. Start with one system if appropriate. Use the [Game Programming Patterns catalog](patterns/index.md) for a recurring problem and the [selection procedure](patterns/selection.md) before adding structural complexity. Test changes that preserve behavior. Ask one question at a time before changes to save compatibility, multiplayer authority, core rules or new costs. Apply existing dependency approvals separately. Follow [regression checks](patterns/validation.md) after implementation.
 
 ## Clock and input
 

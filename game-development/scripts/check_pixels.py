@@ -1,5 +1,6 @@
 """Read-only checks for regular PNG sheets with a shared pixel profile."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -53,6 +54,40 @@ def inspect(image, rules):
                 if p != origin and (p[3] or origin[3]):
                     flag("block", x, y, p)
     return issues
+
+
+def scan(path, allowed=None, alpha=None):
+    """Measure a static PNG at source resolution. Sample no pixels under zero alpha."""
+    from PIL import Image
+    try:
+        source = Image.open(path, formats=["PNG"])
+    except Image.DecompressionBombError as exc:
+        raise ValueError("PNG exceeds safe decoding limits") from exc
+    with source as image:
+        if getattr(image, "is_animated", False) or image.width * image.height > 16777216:
+            raise ValueError("Use static PNG frames up to 16 megapixels each")
+        size = image.size
+        rgba = image.convert("RGBA")
+    counts = Counter()
+    rejected = Counter()
+    first = None
+    bad_alpha = 0
+    for i, (r, g, b, a) in enumerate(rgba.getdata()):
+        if alpha is not None and a not in alpha:
+            bad_alpha += 1
+            if first is None:
+                first = [i % size[0], i // size[0], "alpha " + str(a)]
+        if a == 0:
+            continue
+        color = "#%02X%02X%02X" % (r, g, b)
+        counts[color] += 1
+        if len(counts) > 65536:
+            raise ValueError("Too many colors for a source palette. Inspect a representative crop")
+        if allowed is not None and color not in allowed:
+            rejected[color] += 1
+            if first is None:
+                first = [i % size[0], i // size[0], color]
+    return dict(counts=counts, rejected=rejected, alpha=bad_alpha, first=first)
 
 
 def main(argv=None):

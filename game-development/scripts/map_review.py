@@ -7,6 +7,7 @@ import re
 
 import algorithms
 import asset_library
+import ldtk_audit
 import tiled_audit
 from evidence import local_file, meaningful, read, version
 
@@ -26,7 +27,7 @@ def names(values):
     return isinstance(values, list) and all(meaningful(v) for v in values) and len(set(values)) == len(values)
 
 
-def record(root, item):
+def record(root, item, cache, selecting):
     data = {}
     def attach(name):
         file = local_file(root, name) if meaningful(name) else None
@@ -39,7 +40,12 @@ def record(root, item):
             data[name] = h.hexdigest()
         return file
 
-    attach(item.get("source"))
+    source = item.get("source")
+    require(meaningful(source), "Record map source")
+    use_ldtk = "level_iid" in item or (selecting and (
+        source.lower().endswith(".ldtk") or str(item.get("editor", "")).lower().startswith("ldtk")))
+    if not use_ldtk:
+        attach(source)
     extra = item.get("dependencies", [])
     require(names(extra), "Declare dependencies as unique paths")
     for name in extra:
@@ -78,7 +84,13 @@ def record(root, item):
         except (KeyError, TypeError, AttributeError) as exc:
             raise ValueError("Invalid Tiled audit export") from exc
         require(count == scene.get("tiles"), "Reconcile occupied tile count with TMJ")
-    return dict(item=item, scene=scene, objects=ids, hashes=data)
+    row = dict(item=item, scene=scene, objects=ids, hashes=data)
+    if use_ldtk:
+        try:
+            row["ldtk"] = ldtk_audit.inspect(root, item, attach, data, cache)
+        except (ValueError, OSError, RecursionError) as exc:
+            row["source_error"] = str(exc)
+    return row
 
 
 def walk_grid(row):
@@ -113,6 +125,12 @@ def walk_grid(row):
 
 def verify(row, registry, assets, systems, current, stale):
     item, scene = row["item"], row["scene"]
+    require("source_error" not in row, row.get("source_error", ""))
+    if "ldtk" in row:
+        ldtk_audit.compare(row["ldtk"], scene, row["objects"], item)
+        if row["ldtk"]["auto"]:
+            require(meaningful(scene.get("auto_preview")) and scene.get("auto_preview") in scene["layers"] and len(scene["layers"]) > 1,
+                    "Export a separate auto_preview layer for comparison")
     walk_grid(row)
     destinations = {}
     for obj in row["objects"].values():
@@ -122,6 +140,11 @@ def verify(row, registry, assets, systems, current, stale):
             arrival = obj.get("arrival")
             require(other and meaningful(arrival) and arrival in other.get("objects", {}),
                     "Check portal destination and arrival: " + obj["id"])
+            if "ldtk" in row:
+                refs = [(level, dest) for key, _, level, dest in row["ldtk"]["refs"] if key == obj["id"]]
+                if refs:
+                    require(other.get("item", {}).get("source") == item["source"] and
+                            (other["item"].get("level_iid"), arrival) in refs, "LDtk portal reference differs")
             destinations.setdefault(target, {})[arrival] = other["objects"][arrival]
             grid = other["scene"].get("walk")
             if grid is not None:
@@ -160,6 +183,27 @@ def verify(row, registry, assets, systems, current, stale):
     return "Verified",scene["play"]
 
 
+def selection(choice, registry):
+    row = dict(key="editor.selection", status="Missing", note="Record the editor trial in maps.json")
+    if not isinstance(choice, dict):
+        return row
+    row["selection"] = choice
+    for field in ("editor", "reason", "representative", "iteration", "integration"):
+        if not meaningful(choice.get(field)):
+            row["note"] = "Record editor selection · " + field
+            return row
+    sample = registry.get(choice["representative"])
+    if not sample or sample.get("item", {}).get("editor") != choice["editor"]:
+        row["note"] = "Match the representative map and selected editor"
+    elif choice.get("uncertainty") and not (meaningful(choice["uncertainty"]) and meaningful(choice.get("comparison"))):
+        row["note"] = "Compare the same edit in the alternative editor"
+    elif sample["status"] != "Verified":
+        row.update(status="Needs verification", note="Verify representative map · " + sample["key"])
+    else:
+        row.update(status="Verified", note=choice["editor"] + " · " + choice["reason"])
+    return row
+
+
 def inspect(root, stale=False, library=None):
     try:
         data = json.loads(read(root/"maps.json") or "{}")
@@ -168,13 +212,14 @@ def inspect(root, stale=False, library=None):
             require(meaningful(data.get("excluded")), "Register playable spaces or explain why routes do not matter in maps.json")
             return [dict(key="scope",status="N/A",note=data["excluded"])]
         require(not data.get("excluded"), "Remove exclusion when maps exist")
-        registry = {}
+        registry, cache = {}, {}
+        selecting = "editor_selection" in data
         for item in data["maps"]:
             key = item.get("id") if isinstance(item,dict) else None
             require(isinstance(key,str) and re.fullmatch("[a-z][a-z0-9-]*",key) and key not in registry
                     and key!="scope", "Use unique lowercase map IDs")
             try:
-                registry[key] = record(root,item)
+                registry[key] = record(root,item,cache,selecting)
             except (ValueError,OSError,RecursionError) as exc:
                 registry[key] = dict(status="Missing",note=str(exc))
             registry[key]["key"] = key
@@ -187,8 +232,10 @@ def inspect(root, stale=False, library=None):
             if "scene" in row:
                 try:
                     row["status"],row["note"] = verify(row,registry,assets,systems,current,stale)
-                except (ValueError,OSError) as exc:
+                except (ValueError,OSError,RecursionError) as exc:
                     row.update(status="Missing",note=str(exc))
+        if selecting:
+            registry["editor.selection"] = selection(data["editor_selection"], registry)
         return list(registry.values())
     except (ValueError,OSError,RecursionError) as exc:
         return [dict(key="scope",status="Missing",note=str(exc))]

@@ -82,6 +82,12 @@ def render(root, stale, style, badge, assets=(), maps=()):
         for region in maps:
             if key != "alg.scope" and key[4:] in region.get("item", {}).get("algorithms", []):
                 info += f'<p><a href="maps.html#map-{region["key"]}">Map · {region["key"]}</a> {badge(region["status"])}</p>'
+                if "ldtk" in region:
+                    source = region["ldtk"]
+                    grids = ", ".join(name for name, _, _ in source["grids"])
+                    info += (f'<p>LDtk · {escape(source["name"])} · IntGrid · {escape(grids or "—")} · '
+                             f'{len(source["refs"])} entity links</p>'
+                             f'<p>Route check · {escape(str(region["scene"].get("routes", "Pending")))}</p>')
         for entry, _, state in assets:
             if "shader_id" in entry and key != "alg.scope" and entry["shader"].get("algorithm") == key[4:]:
                 info += (f'<p><a href="shader-lab.html#{entry["shader_id"]}">Shader Lab · '
@@ -91,7 +97,7 @@ def render(root, stale, style, badge, assets=(), maps=()):
     return f"""{MARKER}
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithms</title><style>{style}{views.STYLE}</style><body><main>
-<nav><a href="dashboard.html#checklist">Development checklist</a></nav>
+<nav><a href="dashboard.html#checklist">Development checklist</a> · <a href="architecture.html">Architecture</a></nav>
 <h1>Algorithms</h1><p>Only systems critical to game rules, fairness or performance belong here.</p>
 <p>Compare recorded game inputs and results. Changing a selection does not run the engine.</p>
 {"".join(cards)}</main><script>{views.JS}</script></body></html>"""

@@ -2,7 +2,7 @@
 
 For a new game run initialization before scaffolding. In an empty root (Git metadata and .DS_Store are ignored), --write creates only AGENTS.md as the project instruction file. Other content triggers suggestion mode for rules. The usual game records still initialize. Follow [project agent setup](../references/workflow/agent-setup.md) when starting from notes or reviewing an existing game. No CLAUDE.md is generated.
 
-The [pixel export checker](../references/pixel-art/validation.md) additionally requires Pillow. It reads static PNGs and a family profile without editing assets. The project helpers below use only the standard library.
+The [pixel export checker](../references/pixel-art/validation.md) and [palette scans](#palettes) require Pillow for static PNGs. They never edit art. Without Pillow the dashboard still runs and leaves required PNG scans open. Palette discovery uses a separate explicit helper. Refresh does not contact Lospec.
 
 Use Python 3.9+ with the standard library. Run from the game root with the actual absolute path to this skill in place of SKILL_DIR. Inspect existing records first. The dashboard command writes HTML. Initialization and review-sync write only with --write. Avoid writes during read-only review. Initialization preserves existing files and refuses symlinked record directories.
 
@@ -41,6 +41,8 @@ Use existing test commands where possible. For a new game with runnable tests im
 The selector treats Markdown, reStructuredText and common still images as P0. Other paths raise the selection to P1. Combat names in gameplay paths add the combat flag. For gameplay-bearing images, atlas layout or shared dependency changes include the affected game paths explicitly. Always add the [targeted check](../references/testing/targeted.md) and the short actual playthrough. Keep long-running platform checks separate where needed.
 
 ## Local dashboard
+
+Maintain [Architecture](#architecture) from the actual implementation and tests as each core flow becomes playable.
 
 The first panel shows [what to build next](../references/workflow/priority-selection.md#dashboard-record). New project initialization adds docs/game/discovery.json alongside progress.md. Use the [discovery route](../references/workflow/game-discovery.md) for risk ratings, prototype comparisons and measured forecasts. Existing projects without the record use Next. Refresh after a risk changes, a blocker clears or a milestone advances.
 
@@ -205,6 +207,83 @@ Media links are local and relative to the dashboard. Keep the project tree toget
 
 Maintain [spatial-audio.json](../references/audio/spatial-audio-records.md). Refresh the dashboard and open Spatial Audio for the matched engine and Steam Audio captures, performance differences, owner choice and per-target checks. The panel uses local recordings only. The utility does not install a plugin, capture audio or measure game performance.
 
+## Architecture
+
+Every game has a core flow and an owner for each mutable fact. The agent reads the implementation and tests, traces a representative action, and maintains docs/game/architecture.json. Initialization creates a blank record for new projects. Add it to existing games without overwriting other records. A missing record appears as one open check. Once the core flow is described, each system contributes one check. There is no minimum pattern count.
+
+Run the usual dashboard refresh and open architecture.html. It reads local records, shows the flow, lets you inspect incoming and outgoing calls and events, and links to individual system checks. Source and test links download project files locally. The generator never runs code, tests or game scenes. Use approved project-relative paths to regular files. Keep secrets, dependencies outside the project, symlinks and hidden files out of the records.
+
+### Minimal record
+
+This example describes a single-system game. Replace the example paths and observations. Start passed as false.
+
+```json
+{
+  "flow": {
+    "input": ["drill", "Tap the target"],
+    "validation": ["drill", "Reject a tap outside the active target"],
+    "change": ["drill", "Increase run.score once"],
+    "feedback": ["drill", "Show the new score and a hit marker"],
+    "restart": ["drill", "Cancel old timers and reset run.score"]
+  },
+  "systems": [{
+    "id": "drill",
+    "responsibility": "Resolve target taps",
+    "owns": ["run.score"],
+    "sources": ["src/drill.gd"],
+    "tests": ["tests/test_drill.gd", "proof/retry.md"],
+    "observed": "Hit counted once, miss ignored, retry started at zero",
+    "passed": false
+  }]
+}
+```
+
+Use short lowercase IDs with hyphens. The change step must point to an owner. Describe persistence or intentional reset in the restart step. Use the same canonical field name for every reference to a mutable value. Stateless consumers use an empty owns array. List files that implement or test this responsibility. A small game may use a local replay report. Maintain a short actual result with accepted, rejected and retry paths. Do not use this manifest itself as proof.
+
+### Relationships and checks
+
+The following is a partial system record showing optional fields. Include only actual relationships. Define hud and input separately and connect them to the core flow. Use the [pattern catalog](../references/engineering/patterns/index.md) for the exact lowercase IDs.
+
+```json
+{
+  "depends": ["input"],
+  "inputs": ["data/rounds.json"],
+  "machine": {
+    "initial": "active",
+    "edges": [["active", "timeout", "done"], ["done", "retry", "active"]],
+    "denied": "A tap after timeout left the score unchanged"
+  },
+  "events": [{
+    "name": "point-awarded",
+    "to": ["hud"],
+    "delivery": "queued",
+    "duplicate": "HUD ignored repeated award IDs",
+    "cleanup": "Old round messages discarded on restart",
+    "overflow": "Coalesce cosmetic refreshes without changing score"
+  }],
+  "patterns": [{
+    "id": "event-queue",
+    "why": "Batch simultaneous HUD updates after score settlement",
+    "alternative": "Direct updates redrew the HUD on every hit"
+  }],
+  "assets": ["art/target.png"],
+  "algorithms": ["aim"],
+  "multiplayer": true
+}
+```
+
+- List direct implementation dependencies under depends. Keep event routes on the publisher and use immediate or queued delivery. Do not encode callbacks as direct dependencies. Trace each cycle and resolve ambiguous ownership. State loops are allowed. For guarded transitions use distinct trigger names including the guard.
+- For a singleton or mutable global add global with why and reset. For an object pool add pool with reset and overflow, including capacity behavior. Record state machines for State and publisher links for Observer and Event Queue. Register only patterns that actually solve a problem.
+- For performance work include measurements such as `[{"metric":"Frame time p95","scenario":"Same 500-hit burst on minimum device","unit":"ms","before":22,"after":14,"goal":"max","target":16}]`. Use max for ceilings and min for floors. Every optimization pattern requires measurements. Preserve the original run data in tests.
+- Use Asset Library source paths, unprefixed Algorithms IDs and a multiplayer flag only where relevant. These links never substitute for separate asset, algorithm or network verification.
+- The agent can test and apply internal changes that preserve behavior. For a proposed save compatibility, multiplayer authority, core rule or new cost change, add the applicable decisions key (saves, authority, rules or cost) with null. Ask the owner one at a time before implementation. Replace null with the actual approval reference or drop the proposed change and restore the agreed scope.
+
+### Review and refresh
+
+Run focused tests and play the path. Set passed true only after the checks succeed. Refresh, inspect the affected system and record its Review fingerprint as reviewed on that system. Refresh again. The agent handles this workflow. An unchanged fingerprint preserves review across builds unless project evidence is stale. Release-specific approvals and device checks remain separate.
+
+The fingerprint covers each system record, its source, test and input file contents, its own flow stages, declared direct dependency responsibilities and owned fields, and incoming event contracts. List any implementation file that must invalidate another system in that consumer's inputs. Mere proximity in the graph does not reset unrelated reviews. Update the record after adding, moving or removing systems. Unlisted dependencies cannot be detected from hashes. A changed file is a prompt to inspect and retest. Never mark a failing test as passed by refreshing a fingerprint.
+
 ## Multiplayer
 
 Select Multiplayer from the dashboard or open `docs/game/multiplayer.html`. Maintain [multiplayer.json and multiplayer-tests.json](../references/multiplayer/records.md). Refresh after each relevant test. The local page and generated mp.* checklist read those records directly. A dashboard refresh never launches clients, starts a service or contacts other players.
@@ -270,6 +349,15 @@ Use [the shader guides](../references/shaders/index.md). Dashboard refresh creat
     "authoring": "original",
     "material": "Harbor water at the pier",
     "decision": "Stock water obscured the edge. Runtime UVs follow tides better than a loop.",
+    "production": {
+      "scope": "representative",
+      "techniques": ["noise", "shaping-functions"],
+      "purpose": "Keep the landing visible at high tide.",
+      "parameters": "Density 1–4 and distortion 0–0.2 preserve the outer rim at both extremes.",
+      "overlap": "Four visible piers at peak tide stayed within the GPU budget.",
+      "delivery": "clear",
+      "layers": [{"name": "Shore mask", "capture": "proof/pier-mask.png"}]
+    },
     "style": "Ocean palette review 3",
     "rights": "Original code and studio noise map",
     "dependencies": ["textures/noise.png"],
@@ -288,18 +376,84 @@ Use [the shader guides](../references/shaders/index.md). Dashboard refresh creat
 
 Set mode to runtime or baked. Include inputs, shared includes and baked outputs in dependencies. Record actual engine observations and distinct image or video evidence before setting passed true and completing the normal asset review. For external code set authoring to external and supply top-level provenance including approval. Use shader.algorithm only for a critical algorithm registered in algorithms.json. Changes to the source, parameters, inputs or captures reopen the review.
 
+**Production review.** Preserve verified snapshots with unchanged shader records and files. New or changed effects need shader.production. The existing Shader Lab checklist row reports gaps. Use the [technique guide](../references/shaders/book-of-shaders.md) and record the player cue, parameter limits and observations under peak overlap. Use one or more technique IDs from coordinates, shaping-functions, colors, distance-fields, transformations, patterns, random, noise, voronoi, fbm or use other with a description in the purpose.
+
+- Use scope `standard` for before and after alone. For `representative`, `complex` or `issue`, attach at least one distinct intermediate capture in layers. Keep their order and use after for the final result. Use local PNG, JPEG, WebP, GIF, MP4 or WebM evidence.
+- Set delivery to `clear` for a settled choice. Explain responsiveness, quality, GPU cost and memory in shader.decision. For uncertainty set delivery to `compare` and add the following comparison object under production. Capture the same scene on both paths. Record the chosen shader.mode. If the change affects core presentation or gameplay, include production.impact and the owner's explicit production.approval before implementing it.
+
+```json
+{
+  "scene": "Pier, build 12, device A, 720p, camera 3, seed 9, tick 450, four piers",
+  "runtime": {"capture":"proof/live.png","gpu_ms":10,"memory_mib":2,"response":"Follows tide","quality":"Stable edge"},
+  "baked": {"capture":"proof/bake.png","gpu_ms":9,"memory_mib":8,"response":"Fixed loop","quality":"Drifts at high tide"}
+}
+```
+
 **Optional WebGL 2 playback.** Only after manual review of a self-contained local .frag or .glsl file up to 128 KiB, set shader.webgl_review to its exact lowercase SHA-256. Use a complete GLSL ES 3.00 fragment with main(), explicit output and optional uniforms uResolution (vec2), uTime (float seconds), uColor (vec3), uIntensity and uScale (float). Speed scales elapsed time. No texture channels, arbitrary scripts or multipass support. Use captures for engine-only effects. Remove the field to disable preview. Refresh after edits and review again before updating the digest.
+
+Optionally add density (0–16, uDensity) or distortion (0–1, uDistortion) to every preset when used by the fragment. Both uniforms are floats. Scrubbing or stepping by 1/60 second pauses playback. This is a preview clock, independent of game ticks.
 
 Optional shader.presets accepts named settings such as `{"Harbor":{"color":"#80d8ff","speed":1,"intensity":1,"scale":1}}`. Keep speed within 0–4, intensity 0–2 and scale 0.1–4. Controls are temporary. Record approved settings in the source record and verify again in play. Only press Play for trusted effects. Never publish embedded source without clearance.
 
+### Palettes
+
+Set `- Art style: Pixel art` in progress.md for pixel games. For other games enable only an agreed limited-color direction with `- Art style: Limited palette`. Add this field to existing records when applicable. A palettes.json file or explicit palette assignment in Asset Library or Maps also activates review. Unrelated projects need no empty manifest or exclusions. Keep the UI of the dashboard neutral.
+
+Research [Lospec](../references/pixel-art/lospec.md) and original options. Keep candidate snapshots and original preview images in the game project. A snapshot is JSON with name, author, ordered colors and an optional source url. Preserve duplicate indices. Use the [selection procedure](../references/pixel-art/palette-selection.md). Below is a shortened illustration of docs/game/palettes.json using project-relative file paths. Replace all sample observations and values with real evidence.
+
+```json
+{
+  "research": "Compared Lospec dark ramps and studio palettes for cave contrast",
+  "choices": [
+    {"id":"night","file":"art/night.json","scene":"proof/night.png","note":"Clear pickups in shadows"},
+    {"id":"dawn","file":"art/dawn.json","scene":"proof/dawn.png","note":"Soft distant terrain"},
+    {"id":"pine","file":"art/pine.json","scene":"proof/pine.png","note":"Strong tree silhouettes"},
+    {"id":"fog","file":"art/fog.json","scene":"proof/fog.png","note":"Low separation at the exit"}
+  ],
+  "selected": "night",
+  "approval": "Owner chose Night with the action clip in art review 3",
+  "rights": "Original studio palette and artwork, provenance record 7",
+  "roles": {"cloth":["#1A1C2C","#F4F4F4"],"bark":["#1A1C2C","#F4F4F4"],"forest":["#1A1C2C","#A7F070"]},
+  "families": {
+    "actor":{"roles":["cloth"],"alpha":[0,255]},
+    "trees":{"roles":["bark"]},
+    "pines":{"roles":["forest"],"variant_of":"trees","review":"Matched silhouette and value order under trees"}
+  },
+  "contrast": [
+    {"use":"Prompt","foreground":"#F4F4F4","background":"#1A1C2C","minimum":4.5,
+     "cue":"Button outline and label","observed":"Legible on the target handheld during combat"}
+  ]
+}
+```
+
+Use a real material relationship for variants. Every named ramp uses the selected snapshot's colors. Alpha defaults to [0,255]. For an established approved baseline only, set existing to true and prior_approval to the earlier decision reference. Supply its actual choice and preview instead of manufacturing four retrospective concepts. For a new direction require four distinct scenes. Use one joint art approval. After verifying the chosen art, rights and role definitions, copy the Design System approval fingerprint into reviewed. Refresh again. The fingerprint records the decision and never grants approval itself.
+
+- **Asset Library** — Add `"palette":"actor"` to each applicable entry in asset-library.json. For editable sources specify palette_png as a project-relative static PNG export. Register existing production sheets and individual animation frames through normal asset review. A non-art PNG can use palette_excluded with a concrete reason. Planned assets without files wait for production. At least one representative source is required. The scanner checks visible RGB and allowed alpha separately and shows counts and the first offending pixel. It reads PNGs up to 16 megapixels and 65536 visible colors. Keep source sheets smaller or split them into audited frames.
+- **Exceptions** — Follow [variant and repair rules](../references/pixel-art/palette-variants.md). For an approved isolated addition, put palette_exception on that entry with colors, reason, approval, sha256 of the inspected PNG and baseline equal to the reviewed fingerprint. Changes to the file or baseline reopen it. Do not add rendered colors as source exceptions.
+- **Maps** — Link tilesets through assets. Set palette to the active family on a map with a biome or palette variant and palette_observed in the engine report to the in-play result. Source violations remain visible independently of the map traversal checks.
+- **Accessibility** — Record each critical opaque sRGB pair, its use, project minimum ratio, non-color cue and gameplay observation. The numeric comparison uses the unrounded ratio. It cannot certify accessibility. Verify the final composite in motion.
+- **Shader Lab** — For each registered shader add palette_observed under shader. Use its actual before and after evidence. PNG color counts are descriptive. Video and complex rendered captures still require observed comparisons.
+- **Checklist** — Review the Palettes group on refresh. Missing evidence or source differences block verification. Address affected assets and compare again. Other release, asset, accessibility and engine checks remain independent.
+
 ### Maps
 
-Open maps.html locally. Maintain docs/game/maps.json for any game where traversal or spatial layout matters. For a game without relevant spaces use `{"maps":[],"excluded":"Single-screen trivia without spatial decisions"}` with the actual reason. Each registered map adds a release check. Follow [map production](../references/levels/tiled/index.md). Edit only the chosen original. The viewer displays exported layers and projected markers, not raw TMX or engine scenes.
+Open maps.html locally. Maintain docs/game/maps.json for any game where traversal or spatial layout matters. For a game without relevant spaces use `{"maps":[],"excluded":"Single-screen trivia without spatial decisions"}` with the actual reason. Each registered map adds a release check. Follow [editor selection](../references/levels/editor-selection.md). Edit only the original. Maps displays read-only layers, markers and portal links.
+
+New projects start with editor_selection. Keep this key and fill it once when spatial play applies. Existing manifests without the key keep their reviews. On a tool change add or replace editor_selection, obtain migration approval and retest the representative map. Set editor to the same versioned name on the decision and representative map. Record the real edit and import results. If a concrete uncertainty required testing an alternative, include both uncertainty and comparison with the measured difference. Otherwise omit both. The map.editor.selection check depends on the representative map's verification.
+
+For LDtk follow [the source and import contract](../references/levels/ldtk/automation.md). Use the project file and level_iid in place of tmj. Existing manifests can opt into per-level comparison by adding level_iid. In Maps toggle IntGrid and Auto paint over aligned base layers. Follow Asset Library links for external sheets and Algorithms links for actual route cases. A mismatch blocks that map. Keep independent map reviews.
 
 Example manifest with illustrative paths and decisions:
 
 ```json
 {
+  "editor_selection": {
+    "editor": "Tiled 1.12.2",
+    "representative": "village",
+    "reason": "Isometric streets require tile picking across chunk edges",
+    "iteration": "Repainted a market corner and re-exported in 22 seconds",
+    "integration": "Reimport preserved door events and the blocked alley"
+  },
   "maps": [{
     "id": "village",
     "editor": "Tiled 1.12.2",

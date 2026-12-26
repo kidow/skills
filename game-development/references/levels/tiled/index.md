@@ -2,7 +2,7 @@
 
 Use this workflow whenever layout, movement or spatial decisions matter, including 3D and engine-authored games. For decks or abstract games without relevant spaces, record the reason in [Maps](../../../scripts/usage.md#maps). Never require a Tiled installation for unrelated games.
 
-For a new 2D tile game start with [Tiled](https://www.mapeditor.org/). Compare the same representative layout in Tiled, the engine editor and [LDtk](https://ldtk.io/). Use a doorway, slope or inner corner, animated tile, obstructed spawn, portal and one custom event. Measure iteration time, visual fidelity, importer losses, automation and maintainability. Rule out incompatible options with evidence. Choose one [authoring source](project-structure.md). Preserve existing projects unless migration has a clear benefit and approval.
+Use [editor selection](../editor-selection.md) before adopting [Tiled](https://www.mapeditor.org/). Favor it for isometric or hex grids, infinite chunks, multi-layer Automapping and scripted exports. Test the representative layout once in the leading tool. Keep one [authoring source](project-structure.md). Preserve existing projects unless migration has a clear benefit and approval.
 
 1. Follow [individual layout approval](../index.md) or [generated layout approval](procedural-generation.md) before production. Compare traversal constraints before decoration.
 2. Define [tilesets](tilesets.md), [layers](layers.md), [terrain transitions](terrain.md) and [Automapping](automapping.md).

@@ -116,7 +116,8 @@ def rows(root, stale):
         yield "Accessibility · " + area, "access." + key, level + " · " + label, status, note
 
 
-def render(root, stale, style, badge):
+def render(root, stale, style, badge, palettes=None):
+    import palette_page
     records = list(inspect(root, stale))
     overview, sections, claims, feedback = [], [], [], []
     for area in BASIC:
@@ -153,6 +154,7 @@ select{{padding:.45rem}}:focus-visible{{outline:3px solid currentColor;outline-o
 <a href="algorithms.html">Algorithms</a> · <a href="highlights.html">Highlights</a></nav>
 <h1>Accessibility</h1><p>All registered checks · exclusions do not count as passes.</p>
 <div class="areas">{"".join(overview)}</div>
+{palette_page.accessibility(palettes, badge)}
 <h2>Store draft</h2><p>Internal only. Confirm platform wording and limitations before publication.</p>
 <ul>{"".join(claims) or "<li>No verified claims recorded.</li>"}</ul>
 <h2>Feedback and follow-up</h2><ul>{"".join(feedback) or "<li>No reports recorded.</li>"}</ul>

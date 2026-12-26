@@ -5,6 +5,7 @@ import asset_sources
 import audio_cues
 import game_icons
 import map_page
+import palette_page
 import shader_lab
 import algorithms
 import godot_assets
@@ -41,7 +42,7 @@ def local(root, name):
     return path if path.is_file() and path.stat().st_size else None
 
 
-def load(root, items=None, stale=False):
+def load(root, items=None, stale=False, shader_history=None):
     path = root / "asset-library.json"
     if path.is_symlink():
         raise ValueError("Use a local asset-library.json")
@@ -64,7 +65,7 @@ def load(root, items=None, stale=False):
             raise ValueError("Expected boolean planned flag")
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
-        if exists or entry.get("planned") or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders"):
+        if exists or entry.get("planned") or "palette" in entry or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders"):
             audio_cues.validate(entry)
             if "voice" in entry:
                 key = validate_voice(entry)
@@ -101,7 +102,8 @@ def load(root, items=None, stale=False):
         if entry["category"] == "Shaders":
             if systems is None:
                 systems = {r[0][4:] for r in algorithms.inspect(root, stale) if r[0] != "alg.scope"}
-            status = shader_lab.assess(root, entry, row, status, systems)
+            prior = shader_history.get(source, {}) if shader_history is not None else row
+            status = shader_lab.assess(root, entry, prior, status, systems)
         yield entry, row, status
 
 
@@ -203,7 +205,7 @@ def voice_panel(root, voice, preview):
     return "".join(parts) + "</div>"
 
 
-def card(root, entry, row, status, preview, maps=()):
+def card(root, entry, row, status, preview, maps=(), palettes=None):
     source = entry["source"]
     snap = row.get("snapshot", {})
     category = escape(entry["category"])
@@ -256,8 +258,16 @@ def card(root, entry, row, status, preview, maps=()):
                       + asset_sources.panel(root, entry[field], preview) + "</details>")
     if local(root, source):
         label = f'<a href="../../{quote(source)}">{label}</a>'
-    for key in maps:
-        candidate += f'<p>Used in <a href="maps.html#map-{key}">{key}</a></p>'
+    if palettes and source in palettes.assets:
+        info = palettes.assets[source]
+        candidate += palette_page.asset(info)
+        if info["status"] == "Missing":
+            status = "Missing"
+    for region in maps:
+        key = region["key"]
+        layers = region.get("ldtk", {}).get("assets", {}).get(entry["source"], [])
+        detail = " · LDtk · " + escape(", ".join(layers)) if layers else ""
+        candidate += f'<p>Used in <a href="maps.html#map-{key}">{key}</a>{detail} · {escape(region["status"])}</p>'
     return f"""<section id="{map_page.asset_id(source)}" data-origin="{origin}" data-category="{category}" data-status="{status}"
     data-purpose="{escape(entry["icon"].get("purpose", "")) if "icon_snapshot" in entry else ""}"
     data-provider="{escape(entry.get('origin', ''))}" data-godot="{godot_assets.label(entry[field]) if field else ''}"
@@ -270,14 +280,16 @@ def card(root, entry, row, status, preview, maps=()):
     <p>{note}</p>{candidate}<small>{label}</small></section>"""
 
 
-def render(root, items, stale, style, preview, maps=(), rows=None):
+def render(root, items, stale, style, preview, maps=(), rows=None, palettes=None):
     if rows is None:
         rows = list(load(root, items, stale))
     usage = {}
     for region in maps:
-        for source in region.get("item", {}).get("assets", []):
-            usage.setdefault(source, []).append(region["key"])
-    cards = "".join(card(root, *r, preview, usage.get(r[0]["source"], ())) for r in rows)
+        sources = list(region.get("item", {}).get("assets", []))
+        sources.extend(region.get("ldtk", {}).get("assets", {}))
+        for source in dict.fromkeys(sources):
+            usage.setdefault(source, []).append(region)
+    cards = "".join(card(root, *r, preview, usage.get(r[0]["source"], ()), palettes) for r in rows)
     options = "".join(f'<option>{c}</option>' for c in CATEGORIES
                       if any(e["category"] == c for e, _, _ in rows))
     filters = ""
@@ -338,7 +350,7 @@ video,img,canvas,audio{{width:100%;max-height:310px;object-fit:contain}}
 canvas,img,video{{background:#eef2f4;border-radius:6px}}.sprite canvas{{height:240px;image-rendering:pixelated}}
 .grid{{align-items:start}}summary{{font-weight:600}}
 section[data-trial]:not([data-trial=""]) details{{overflow-wrap:anywhere}}
-</style><main><header><a href="dashboard.html#gallery">← Dashboard</a><h1>Asset Library</h1>
+</style><main><header><a href="dashboard.html#gallery">← Dashboard</a> · <a href="architecture.html">Architecture</a><h1>Asset Library</h1>
 {'<p class="flag">Review sync failed. Refresh before relying on status.</p>' if stale else ''}
 <div class="tools"><input type="search" aria-label="Search assets" placeholder="Search assets">
 <select aria-label="Category"><option value="">All categories</option>{options}</select>

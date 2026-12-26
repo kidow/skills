@@ -11,11 +11,11 @@ Separate source tiles, adjacency rules, map instances and gameplay semantics. Ma
 
 ## Choose one map authority
 
-For new 2D tile games compare [Tiled, engine editing and LDtk](../levels/tiled/index.md) on one representative layout. Connect actual tile art, collision and route evidence to Maps.
+For new 2D tile games [choose a leading editor by spatial needs](../levels/editor-selection.md) and test one representative layout. Connect actual tile art, collision and route evidence to Maps.
 
 [Tiled](https://github.com/mapeditor/tiled) suits repeatable [map and tileset exports](https://doc.mapeditor.org/en/latest/manual/export/) and [Automapping rules](https://doc.mapeditor.org/en/latest/manual/automapping/). Confirm the pinned executable supports the requested formats. Inspect external tilesets, object references, transform flags, relative paths and chunk boundaries. The documented Linux CLI may need a display server.
 
-[LDtk](https://github.com/deepnight/ldtk) suits semantic IntGrid layers, entities and [auto layers](https://ldtk.io/docs/general/auto-layers/). Pin the [JSON schema](https://ldtk.io/json/). Validate referenced level files, offsets, scale and generated tiles. Do not independently regenerate art from different rules at runtime.
+[LDtk production](../levels/ldtk/index.md) suits semantic IntGrid layers, entities and auto layers. Pin the [JSON schema](https://ldtk.io/json/). Validate referenced level files, offsets, scale and generated tiles. Do not independently regenerate art from different rules at runtime.
 
 ## Fixture and regression
 

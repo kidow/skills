@@ -8,6 +8,8 @@ import algorithms
 import ui_review
 import accessibility
 import map_review
+import architecture
+import palette_review
 import audio_cues
 import godot_assets
 import godot_demos
@@ -85,7 +87,7 @@ def audit_result(root, item, answer):
     return status, note
 
 
-def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None, cards=None, shared=None, spatial=None):
+def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None, cards=None, shared=None, spatial=None, palettes=None, structure=None):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -97,8 +99,16 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
 
     yield from title_screen.rows(root, extra, evaluate)
     yield from accessibility.rows(root, stale)
-    for region in map_review.inspect(root, stale):
-        yield "Maps", "map." + region["key"], "Layout and traversal · " + region["key"], region["status"], region["note"]
+    regions = map_review.inspect(root, stale)
+    if palettes is None:
+        palettes = palette_review.inspect(root, list(asset_library.load(root, stale=stale)), regions, stale)
+    yield from palettes.checks
+    yield from (structure or architecture.inspect(root, stale)).checks()
+    for region in regions:
+        label = "Editor choice and representative trial" if region["key"] == "editor.selection" else (
+            ("LDtk import and traversal · " if "ldtk" in region or "source_error" in region
+             else "Layout and traversal · ") + region["key"])
+        yield "Maps", "map." + region["key"], label, region["status"], region["note"]
     for key, label, status, note, _, _ in ui_review.collect(root, stale):
         yield "UI Inspector", "ui." + key, label, status, note
     for key, label, status, note, _ in algorithms.inspect(root, stale):
@@ -156,7 +166,7 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                     task += " · Check edition, approval, private files and packaged build"
                 note = entry["origin_reason"]
                 if "shader_snapshot" in entry:
-                    task += " · Shader Lab"
+                    task += " · Shader Lab · " + entry["shader_review"]
                     note = " · ".join(filter(None, (note, entry["shader_note"])))
                 if "icon_snapshot" in entry:
                     task += " · Icon family, states and credits"
@@ -183,7 +193,8 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                 yield ("Game audio", entry["source"], entry["name"] + " · " + sound["kind"],
                        status, audio_note)
             elif "shader_snapshot" in entry:
-                yield ("Shader Lab", entry["source"], entry["name"], status, entry["shader_note"] or entry["source"])
+                yield ("Shader Lab", entry["source"], entry["name"] + " · " + entry["shader_review"],
+                       status, entry["shader_note"] or entry["source"])
             elif "icon_snapshot" in entry:
                 yield ("Icons", entry["source"], entry["name"], status, entry["icon_note"] or entry["source"])
             elif entry.get("planned"):
@@ -220,7 +231,7 @@ def badge(status, count=""):
     return f'<b style="color:{color}">● {status} {count}</b>'
 
 
-def panel(root, stale=False, preview=None, community=None, items=None, standards=None, cards=None, shared=None):
+def panel(root, stale=False, preview=None, community=None, items=None, standards=None, cards=None, shared=None, palettes=None, structure=None):
     groups = {}
     counts = Counter()
     try:
@@ -234,15 +245,19 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
         if cards is None:
             cards = showcase.inspect(root, standards, quality, records(root / "checklist.md"), evaluate, stale)
         standards, cards = genre_priority.schedule(discovery.load(root), quality, standards, cards)
-        rows = list(inventory(root, stale, quality, review, experiments, standards, cards, shared, spatial))
+        rows = list(inventory(root, stale, quality, review, experiments, standards, cards, shared, spatial, palettes, structure))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>'
                 + (community(root, True, items, 1) if community else ""))
     for group, key, task, status, note in rows:
         counts[status] += 1
+        code = f'<code>{escape(key)}</code>'
+        if group == "Architecture":
+            anchor = "" if key == "architecture.record" else "#system-" + key.split(".", 1)[1]
+            code = f'<a href="architecture.html{anchor}">{code}</a>'
         groups.setdefault(group, []).append((status,
-            f'<div class="row">{badge(status)} <code>{escape(key)}</code> {escape(task)}'
+            f'<div class="row">{badge(status)} {code} {escape(task)}'
             f'<div>{escape(note)}</div></div>'))
     required = sum(counts.values()) - counts["N/A"]
     displayed = (*COLORS, "Later")

@@ -29,7 +29,7 @@ def render(report, style, badge):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multiplayer</title><style>{style}{STYLE}</style></head><body><main>
 <nav><a href="dashboard.html">Project dashboard</a><a href="dashboard.html#checklist">All checks</a>
-<a href="#checks">Multiplayer checks</a></nav>"""]
+<a href="architecture.html">Architecture</a><a href="#checks">Multiplayer checks</a></nav>"""]
     active = [r for r in report.rows if r[3] not in ("N/A", "Later")]
     done = sum(r[3] == "Verified" for r in active)
     later = sum(r[3] == "Later" for r in report.rows)

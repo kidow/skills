@@ -52,7 +52,7 @@ def init(write):
         raise ValueError("Use a real local docs/game directory.")
     init_rules(write)
     records = {
-        "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Version:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
+        "progress.md": "# Progress\n\n- Project:\n- Genre:\n- Art style:\n- Version:\n- Goal:\n- Stage:\n- Evidence:\n- Last test:\n- Risks:\n- Next:\n",
         "audit.md": checklist("# Project audit", prompts()),
         "checklist.md": "# Development checks\n\nUse dashboard IDs. Format: ID | Status | Evidence or reason\n",
         "release-checklist.md": checklist("# Release evidence\n\nSHA256 PENDING", RELEASE),
@@ -67,7 +67,8 @@ def init(write):
         records["algorithms.json"] = '{"systems":[]}\n'
         records["ui-review.json"] = '{"screens":[]}\n'
         records["accessibility.json"] = '{"checks":{}}\n'
-        records["maps.json"] = '{"maps":[]}\n'
+        records["maps.json"] = '{"editor_selection":{},"maps":[]}\n'
+        records["architecture.json"] = '{"flow":{},"systems":[]}\n'
     for name, body in records.items():
         path = ROOT / name
         if path.exists() or path.is_symlink():
@@ -168,7 +169,7 @@ def local_path(name):
     return path
 
 
-def review_snapshot(groups):
+def review_snapshot(groups, previous=None):
     if not isinstance(groups, dict) or not groups:
         raise ValueError("Specify at least one review family.")
     snapshot = {}
@@ -194,7 +195,7 @@ def review_snapshot(groups):
                 if key in snapshot:
                     raise ValueError(f"Overlapping review sources: {key}")
                 snapshot[key] = dict(family=family, references=refs, sha256=file_digest(path))
-    for entry, _, _ in asset_library.load(ROOT, {}):
+    for entry, _, _ in asset_library.load(ROOT, {}, shader_history=previous):
         key = entry["source"]
         field = asset_sources.field(entry)
         if key in snapshot and field:
@@ -242,7 +243,8 @@ def review_sync(write):
     data = json.loads(path.read_text(encoding="utf8"))
     if not isinstance(data, dict) or not isinstance(data.get("items", {}), dict):
         raise ValueError("Invalid review record.")
-    items = reconcile(review_snapshot(data.get("families")), data.get("items", {}))
+    previous = data.get("items", {})
+    items = reconcile(review_snapshot(data.get("families"), previous), previous)
     if not items:
         raise ValueError("No review files found. Check source paths.")
     pending = []

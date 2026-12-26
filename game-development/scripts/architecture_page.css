@@ -1,0 +1,35 @@
+main {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+header,section {scroll-margin:1rem}
+section:target {outline:2px solid #277367;outline-offset:3px}
+.trace {list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:1rem 0 0;padding:0;gap:1.25rem}
+.trace li {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+.trace small {letter-spacing:.05em;font-weight:650}
+.trace li:not(:last-child)::after {content:"→";position:absolute;right:-.95rem;color:#456576;top:1.25rem}
+.trace a {font-size:1.08rem;font-weight:650}
+.scroll {overflow:auto}
+.neighbors {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center;text-align:center;background:#f3f5f7;padding:1rem;margin:1rem 0}
+.neighbors ul {list-style:none;padding:0;margin:.25rem 0}
+.selected {display:grid;position:relative;padding:1rem;gap:.3rem;background:white;border:1px solid #cbd5dc;border-radius:6px}
+.selected::before,.selected::after {content:"→";position:absolute;top:calc(50% - .75em);color:#456576}
+.selected::before {left:-1.5rem}
+.selected::after {right:-1.5rem}
+select {font:inherit;padding:.35em;max-width:100%}
+table {width:100%;text-align:left;border-collapse:collapse}
+th,td {vertical-align:top;padding:.65rem;text-align:left;border-bottom:1px solid #dae2e5;min-width:7rem}
+thead th {background:#f3f5f7}
+.tools {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.tools h2 {margin:0}
+h3 {margin:1rem 0 .25rem;font-size:1rem}
+section p {margin:.6rem 0 0}
+summary {cursor:pointer}
+details {margin-top:1rem}
+code {overflow-wrap:anywhere}
+[hidden] {display:none!important}
+@media(max-width:760px){
+  .neighbors {grid-template-columns:minmax(0,1fr);gap:1.8rem}
+  .selected::before,.selected::after {content:"↓";left:0;right:0}
+  .selected::before {top:-1.75rem}
+  .selected::after {top:100%}
+  .trace {grid-template-columns:1fr}
+  .trace li:not(:last-child)::after {content:"↓";left:0;top:100%}
+}
