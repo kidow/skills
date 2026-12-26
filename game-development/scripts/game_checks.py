@@ -9,6 +9,7 @@ import ui_review
 import accessibility
 import map_review
 import architecture
+import game_security
 import palette_review
 import audio_cues
 import godot_assets
@@ -200,6 +201,7 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
             elif entry.get("planned"):
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 
+    yield from game_security.inspect(root, stale)[2]
     guides = {p.stem: p for p in (REF / "genres").glob("*.md")}
     genres = genre_priority.genres(root)
     seen = set()
@@ -253,6 +255,8 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
     for group, key, task, status, note in rows:
         counts[status] += 1
         code = f'<code>{escape(key)}</code>'
+        if group == "Security":
+            code = f'<a href="security.html#{key}">{code}</a>'
         if group == "Architecture":
             anchor = "" if key == "architecture.record" else "#system-" + key.split(".", 1)[1]
             code = f'<a href="architecture.html{anchor}">{code}</a>'

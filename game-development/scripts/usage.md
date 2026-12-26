@@ -207,6 +207,37 @@ Media links are local and relative to the dashboard. Keep the project tree toget
 
 Maintain [spatial-audio.json](../references/audio/spatial-audio-records.md). Refresh the dashboard and open Spatial Audio for the matched engine and Steam Audio captures, performance differences, owner choice and per-target checks. The panel uses local recordings only. The utility does not install a plugin, capture audio or measure game performance.
 
+## Security
+
+The agent [automatically runs reviewed local tools](../references/security/testing/automated-checks.md#automatic-local-execution) on relevant changes and all applicable checks for release candidates. Confirm only a new installation, external project data transfer or cost before proceeding with that action.
+
+For automated checks set the row's `scan` field to `pending` before execution, then `completed`, `missing`, `failed` or `incomplete`. Only completed runs with reviewed results can pass. Manual checks omit scan. If a manual substitute fully covers the requirement, document the replacement and its evidence before changing the method. Keep the worst unresolved outcome when combining multiple runs.
+
+Maintain docs/game/security.json with the [security guide](../references/security/index.md). New projects receive an empty record. Existing games can add it without recreating their other files. The usual dashboard refresh generates security.html and linked checklist rows. Rendering never starts a scanner, contacts a service or copies raw findings into HTML.
+
+```json
+{
+  "engine": "godot",
+  "basis": "Private solo puzzle with local saves only. No account, uploads, mods, shared scores or payments.",
+  "features": [],
+  "checks": {
+    "files": {
+      "inputs": ["src/save.gd", "tests/save_test.gd"],
+      "tool": "manual",
+      "observed": "A truncated save restored the prior slot without changing the adjacent profile.",
+      "result": "pass"
+    }
+  }
+}
+```
+
+This partial example leaves other checks and the stamp open. Choose engine godot, unity, unreal or other. Explain included and excluded capabilities in basis. Supplement delivery.json targets and online status and multiplayer.json play, PvP, voice and Steam settings with applicable features. Supported IDs are local, online, accounts, cloud, multiplayer, social, ranking, competitive, economy, purchases, ugc, service, steam, web, android, ios and console. Declare ambiguous store names explicitly. The four levels are computed from the combined scope. Remove inactive rows only after reviewing the scope change and preserving necessary evidence privately.
+
+1. From the project root run `python3 -B /path/to/game-development/scripts/game_security.py`. It lists required security.KEY checks and expected stamps. Use the part after the dot in checks. Every project covers files, secrets, dependencies, engine and package. Package is Later until a candidate SHA-256 exists unless explicitly reviewed earlier. Missing or malformed scope blocks completion.
+2. Run [the checks](../references/security/testing/automated-checks.md) on the actual project. Include at least one tracked, nonempty, project-relative file per row in inputs. Include the relevant implementation, tests, lockfiles or sanitized evidence. Keep paths local and avoid symlinks. For multiple methods record the primary tool and summarize all coverage in observed. Choose manual, gitleaks, osv-scanner, syft, grype, trivy, zizmor, cargo-deny or other. Include version for tools. Do not store credentials, receipts, player records or raw findings.
+3. Record pass, blocked or low in result. A low risk needs both reason and plan. Include ownership and the next review point. Missing evidence, unresolved impact and untriaged findings stay open. After actual review set stamp to the printed hash for that row. Never refresh stamps automatically. Rerun the command. Exit status 1 indicates an open current check. A hash detects recorded input changes and cannot prove that a scanner ran.
+4. Recheck affected rows on every change. Update inputs when relevant files are added. Changes to selected features and targets can reopen the whole scope. For every candidate set quality.json current.build and current.sha256 first, repeat all applicable checks including the packaged artifact, then record new stamps. The existing release-check verifies the actual package hash and enforces the checklist. The page displays safe method and status labels only.
+
 ## Architecture
 
 Every game has a core flow and an owner for each mutable fact. The agent reads the implementation and tests, traces a representative action, and maintains docs/game/architecture.json. Initialization creates a blank record for new projects. Add it to existing games without overwriting other records. A missing record appears as one open check. Once the core flow is described, each system contributes one check. There is no minimum pattern count.

@@ -69,6 +69,7 @@ def init(write):
         records["accessibility.json"] = '{"checks":{}}\n'
         records["maps.json"] = '{"editor_selection":{},"maps":[]}\n'
         records["architecture.json"] = '{"flow":{},"systems":[]}\n'
+        records["security.json"] = '{"engine":"","basis":"","features":[],"checks":{}}\n'
     for name, body in records.items():
         path = ROOT / name
         if path.exists() or path.is_symlink():

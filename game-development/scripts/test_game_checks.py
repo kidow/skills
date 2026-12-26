@@ -22,14 +22,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 35 + len(accessibility.CATALOG))
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 36 + len(accessibility.CATALOG))
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn(f"Missing {79 + len(accessibility.CATALOG)}", html)
+        self.assertIn(f"Missing {80 + len(accessibility.CATALOG)}", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -61,7 +61,7 @@ class ChecklistTests(unittest.TestCase):
             checks.require(self.root)
         from test_architecture import verified_architecture
         verified_architecture(self.root)
-        with self.assertRaisesRegex(ValueError, "14 unresolved"):
+        with self.assertRaisesRegex(ValueError, "15 unresolved"):
             checks.require(self.root)
         for name in ("a.png", "b.png"):
             (self.base / name).write_bytes(b"fixture")
@@ -83,9 +83,11 @@ class ChecklistTests(unittest.TestCase):
         verified_system(self.root)
         from test_highlights import selection
         (self.root / "highlights.json").write_text(json.dumps(selection()))
+        from test_game_security import verified_security
+        verified_security(self.root)
         checks.require(self.root)
         html = checks.panel(self.root)
-        self.assertIn("58 / 58", html)
+        self.assertIn("63 / 63", html)
         self.assertEqual(html.count("Abstract target practice"), 6)
 
     def test_scoped_recheck(self):

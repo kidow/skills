@@ -1,0 +1,7 @@
+# Security release review
+
+1. Bind the exported package to quality.json current.build and current.sha256 as in the [candidate workflow](../../../scripts/usage.md). Use the actual approved target set. A rebuilt candidate invalidates the previous release review.
+2. Rerun every applicable [automated and manual check](automated-checks.md). Reconcile shipped dependencies, inspect unpacked and engine-packed contents, confirm signing and updater policy, test fresh installation, offline behavior, account boundaries and recovery. Cover every target and explain device gaps.
+3. Keep raw results and sensitive identifiers in restricted storage. Record only sanitized observations, selected input paths, method and review stamps in [security.json](../../../scripts/usage.md#security). Use one outcome per check representing the most serious unresolved issue.
+4. Block unresolved material impact, incomplete coverage and untriaged findings. Examples include exposed publisher credentials, unauthorized transfers, code execution from untrusted player files or irreversible data loss. A high scanner rating alone does not settle actual impact. Require evidence for false positives. For a confirmed low residual risk record a reason, responsible owner, action and revisit point. Retest changes before updating stamps.
+5. Run the normal release check and request the existing candidate approval. Passing checks grant no authority to publish, spend money or take action against players. Follow [incident response](../incident-response.md) for real exposure.

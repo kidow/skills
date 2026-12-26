@@ -272,11 +272,20 @@ class ReleaseTests(Project):
         self.write("maps", dict(excluded="Stationary drill without routes"))
         from test_architecture import verified_architecture
         verified_architecture(self.root)
+        from test_game_security import verified_security
+        verified_security(self.root)
         import accessibility
         self.write("accessibility", {"checks": {
             k: {"excluded":"Synthetic fixture for unrelated release checks"} for k in accessibility.CATALOG}})
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
+        security_path = self.root / "security.json"
+        saved = security_path.read_text()
+        findings = json.loads(saved)
+        findings["checks"]["package"]["result"] = "blocked"
+        self.write("security", findings)
+        self.assertIn("security.package", run().stderr)
+        security_path.write_text(saved)
         code = self.project / "drill.py"
         original = code.read_text()
         code.write_text(original + "\n# revision")

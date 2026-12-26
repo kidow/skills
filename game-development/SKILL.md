@@ -9,6 +9,10 @@ Keep track of what the player experiences, what the team has built, and what sti
 
 ## Start
 
+For security checks, automatically run applicable reviewed local tools during development and candidate verification. Ask one question at a time only before a new installation, sending project information externally or incurring costs. Follow the [local execution procedure](references/security/testing/automated-checks.md#automatic-local-execution).
+
+Assess [game security](references/security/index.md) from the first playable scope. Maintain the [Security page and checklist](scripts/usage.md#security). Run affected checks after each change and repeat the entire applicable review against each release package. Block missing evidence and material risks. Document the rationale and follow-up for low residual risks.
+
 Use [genre priorities](references/workflow/genre-priorities.md) to decide whether systems, presentation or both lead. Record one critical test and scale the design system by stage.
 
 For a new game use [game discovery](references/workflow/game-discovery.md). Start with the player experience and one assumption whose failure would change direction. Recommend the [smallest next test](references/workflow/priority-selection.md) and explain why it comes first, what to observe and what can wait. Rank routine tasks yourself. Ask one consequential question at a time before changing direction or scope.
