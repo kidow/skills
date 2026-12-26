@@ -181,6 +181,47 @@ class Imports(unittest.TestCase):
         self.approve()
         self.assertEqual(status(), "Verified")
 
+    def test_icon_family(self):
+        import design_system
+        self.external()
+        rule = dict(id="icons.combat", area="components", kind="sample", reference="Solid",
+                    current="Solid", use="Combat", evidence="proof.png", credit_approval="Approval 7",
+                    result="match", observed="Recognizable at 16px")
+        Path("proof.png").write_bytes(b"screen")
+        design = self.root / "design-system.json"
+        record = dict(phase="approved", approval="UI review", rules=[rule])
+        design.write_text(json.dumps(record))
+        rule["reviewed"] = next(r[4] for r in design_system.inspect(self.root) if r[1])
+        design.write_text(json.dumps(record))
+        Path("locked.png").write_bytes(b"locked")
+        Path("shield.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"><title>Shield test</title></svg>')
+        self.data["original"] = "shield.svg"
+        self.entry.update(category="Icons", icon=dict(id="block", rule="icons.combat", purpose="Skill",
+                          used_in="HUD", observed="Clear at 16px", states={"locked": "locked.png"}))
+        url = "https://game-icons.net/1x1/lorc/shield.html"
+        credit = "Shield by Artist " + url + " https://creativecommons.org/licenses/by/3.0/ recolored"
+        self.data.update(url=url, license="CC-BY-3.0", approval="Approval 7", attribution=True,
+                         obligations="Credit", credit=credit, credits="credits.txt", credit_check="Menu")
+        def status():
+            return next(r[3] for r in game_checks.inventory(self.root) if r[0] == "Game-icons.net")
+        self.approve()
+        self.assertEqual(status(), "Missing")
+        Path("credits.txt").write_text(credit)
+        self.approve()
+        self.assertEqual(status(), "Verified")
+        (self.root / "progress.md").write_text("# Project")
+        dashboard.generate(self.root)
+        self.assertIn("Shared icons", (self.root / "design-system.html").read_text())
+        html = (self.root / "asset-library.html").read_text()
+        self.assertNotIn("<title>Shield test</title>", html)
+        for label in ('data-purpose="Skill"', 'data-provider="Game-icons.net"', "64px", "locked.png", 'src="../../shield.svg"'):
+            self.assertIn(label, html)
+        Path("locked.png").write_bytes(b"changed")
+        self.assertEqual(status(), "Needs verification")
+        self.data["approval"] = "Different family"
+        self.approve()
+        self.assertEqual(status(), "Needs verification")
+
     def test_private_and_modified(self):
         self.external()
         self.assertEqual(self.state(), "Verified")

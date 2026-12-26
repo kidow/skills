@@ -1,5 +1,7 @@
 # Selecting level work
 
+Use [map production](tiled/index.md) to select an editor and review exports. Track playable regions in [Maps](../../scripts/usage.md#maps) regardless of engine or dimension. The dashboard never edits source layouts.
+
 ## Approve each hand-authored map and stage before implementation
 
 For generated layouts use the [procedural approval process](generation.md). In a hybrid game, approve fixed layouts individually and apply the generator's approved rules to randomized sections. Test the connections between them.

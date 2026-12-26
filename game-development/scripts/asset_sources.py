@@ -66,6 +66,9 @@ def market_checks(data):
 
 def provider(data):
     url = data.get("url")
+    if ((valid_url(url) and urlsplit(url).hostname in ("game-icons.net", "www.game-icons.net"))
+            or str(data.get("provider", "")).strip().casefold() == "game-icons.net"):
+        return "Game-icons.net"
     if market_url(url) or str(data.get("provider", "")).strip().casefold() in ("gamedev market", "gamedevmarket"):
         return "GameDev Market"
     if ((valid_url(url) and urlsplit(url).hostname in ("sketchfab.com", "www.sketchfab.com"))
@@ -156,6 +159,16 @@ def assess(root, entry, review, status):
     if data.get("commercial") is not True:
         missing.append("commercial use clearance")
     required = ["original", "notice"]
+    if provider(data) == "Game-icons.net":
+        url = data.get("url")
+        if not valid_url(url) or urlsplit(url).hostname not in ("game-icons.net", "www.game-icons.net") or not urlsplit(url).path.endswith(".html"):
+            missing.append("Game-icons.net icon page")
+        if data.get("license") not in ("CC-BY-3.0", "CC0-1.0", "Public Domain"):
+            missing.append("individual icon licence")
+        if data.get("license") == "CC-BY-3.0":
+            credit = str(data.get("credit"))
+            if not all(str(value) in credit for value in (data.get("author"), url, "https://creativecommons.org/licenses/by/3.0/")):
+                missing.append("creator, icon page and CC BY 3.0 link in credit")
     if provider(data) == "GameDev Market":
         missing.extend(market_checks(data))
         required.append("export_evidence")

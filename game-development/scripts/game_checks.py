@@ -4,6 +4,10 @@ from html import escape
 from pathlib import Path
 import asset_library
 import highlights
+import algorithms
+import ui_review
+import accessibility
+import map_review
 import audio_cues
 import godot_assets
 import godot_demos
@@ -92,6 +96,13 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
             yield group, "", plain(line[6:]), *audit_result(root, line[6:], audit.get(line[6:], empty))
 
     yield from title_screen.rows(root, extra, evaluate)
+    yield from accessibility.rows(root, stale)
+    for region in map_review.inspect(root, stale):
+        yield "Maps", "map." + region["key"], "Layout and traversal · " + region["key"], region["status"], region["note"]
+    for key, label, status, note, _, _ in ui_review.collect(root, stale):
+        yield "UI Inspector", "ui." + key, label, status, note
+    for key, label, status, note, _ in algorithms.inspect(root, stale):
+        yield "Algorithms", key, label, status, note
     quality = quality if quality is not None else quality_review.load(root)
     yield from quality_review.rows(root, quality, extra, evaluate)
     review = review or readiness.inspect(root)
@@ -144,6 +155,12 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                 if entry["origin"] == "GameDev Market":
                     task += " · Check edition, approval, private files and packaged build"
                 note = entry["origin_reason"]
+                if "shader_snapshot" in entry:
+                    task += " · Shader Lab"
+                    note = " · ".join(filter(None, (note, entry["shader_note"])))
+                if "icon_snapshot" in entry:
+                    task += " · Icon family, states and credits"
+                    note = " · ".join(filter(None, (note, entry["icon_note"])))
                 kind = godot_assets.label(entry[asset_sources.field(entry)])
                 if kind:
                     task += " · Godot " + kind + " · Verify compatibility, export and rollback"
@@ -165,6 +182,10 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
             elif sound:
                 yield ("Game audio", entry["source"], entry["name"] + " · " + sound["kind"],
                        status, audio_note)
+            elif "shader_snapshot" in entry:
+                yield ("Shader Lab", entry["source"], entry["name"], status, entry["shader_note"] or entry["source"])
+            elif "icon_snapshot" in entry:
+                yield ("Icons", entry["source"], entry["name"], status, entry["icon_note"] or entry["source"])
             elif entry.get("planned"):
                 yield ("Asset Library", entry["category"], entry["name"], status, entry["source"])
 

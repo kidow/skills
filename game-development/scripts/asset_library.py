@@ -3,6 +3,10 @@ import json
 import math
 import asset_sources
 import audio_cues
+import game_icons
+import map_page
+import shader_lab
+import algorithms
 import godot_assets
 import godot_demos
 from html import escape
@@ -11,7 +15,7 @@ from urllib.parse import quote
 
 MARKER = "<!doctype html>\n<!-- game-development asset library v1 -->"
 CATEGORIES = ("Characters", "Monsters", "Animations", "VFX", "Environments",
-              "Items", "UI", "Audio", "Voices", "3D Models", "Other")
+              "Items", "UI", "Icons", "Shaders", "Audio", "Voices", "3D Models", "Other")
 
 
 def validate_voice(entry):
@@ -60,7 +64,7 @@ def load(root, items=None, stale=False):
             raise ValueError("Expected boolean planned flag")
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
-        if exists or entry.get("planned") or asset_sources.field(entry):
+        if exists or entry.get("planned") or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders"):
             audio_cues.validate(entry)
             if "voice" in entry:
                 key = validate_voice(entry)
@@ -73,6 +77,8 @@ def load(root, items=None, stale=False):
             family = row.get("snapshot", {}).get("family", "")
             category = next((c for c in CATEGORIES if c.lower() == family.lower()), "Other")
             indexed[source] = dict(name=Path(source).stem, source=source, category=category)
+    game_icons.prepare(root, indexed.values(), stale)
+    systems = None
     for source, entry in indexed.items():
         row = items.get(source, {})
         status = "Missing" if not local(root, source) else (
@@ -87,6 +93,15 @@ def load(root, items=None, stale=False):
                 entry = dict(entry, audition_hashes=hashes)
             status, note = audio_cues.assess(entry, row, status)
             entry = dict(entry, audio_note=note)
+        if "icon_snapshot" in entry:
+            if status == "Verified" and row.get("snapshot", {}).get("icon") != entry["icon_snapshot"]:
+                entry["icon_note"] += " · Review changed icon"
+            if entry["icon_note"] and status == "Verified":
+                status = "Needs verification"
+        if entry["category"] == "Shaders":
+            if systems is None:
+                systems = {r[0][4:] for r in algorithms.inspect(root, stale) if r[0] != "alg.scope"}
+            status = shader_lab.assess(root, entry, row, status, systems)
         yield entry, row, status
 
 
@@ -188,7 +203,7 @@ def voice_panel(root, voice, preview):
     return "".join(parts) + "</div>"
 
 
-def card(root, entry, row, status, preview):
+def card(root, entry, row, status, preview, maps=()):
     source = entry["source"]
     snap = row.get("snapshot", {})
     category = escape(entry["category"])
@@ -196,6 +211,12 @@ def card(root, entry, row, status, preview):
     name = escape(entry["name"])
     note = escape(entry.get("notes", ""))
     candidate = preview(root, source) if local(root, source) else ""
+    if "shader_snapshot" in entry:
+        candidate += shader_lab.summary(entry)
+        for key in ("before", "after"):
+            candidate += preview(root, entry["shader"].get(key))
+    if "icon_snapshot" in entry:
+        candidate += game_icons.panel(root, entry)
     controls = player(entry) if candidate and "<img " in candidate else ""
     if controls:
         candidate = controls + "<details open><summary>Sprite sheet</summary>" + candidate + "</details>"
@@ -235,7 +256,10 @@ def card(root, entry, row, status, preview):
                       + asset_sources.panel(root, entry[field], preview) + "</details>")
     if local(root, source):
         label = f'<a href="../../{quote(source)}">{label}</a>'
-    return f"""<section data-origin="{origin}" data-category="{category}" data-status="{status}"
+    for key in maps:
+        candidate += f'<p>Used in <a href="maps.html#map-{key}">{key}</a></p>'
+    return f"""<section id="{map_page.asset_id(source)}" data-origin="{origin}" data-category="{category}" data-status="{status}"
+    data-purpose="{escape(entry["icon"].get("purpose", "")) if "icon_snapshot" in entry else ""}"
     data-provider="{escape(entry.get('origin', ''))}" data-godot="{godot_assets.label(entry[field]) if field else ''}"
     data-demo="{escape(godot_demos.topic(entry[field])) if field else ''}"
     data-trial="{godot_demos.mode(entry[field]) if field else ''}"
@@ -246,9 +270,14 @@ def card(root, entry, row, status, preview):
     <p>{note}</p>{candidate}<small>{label}</small></section>"""
 
 
-def render(root, items, stale, style, preview):
-    rows = list(load(root, items, stale))
-    cards = "".join(card(root, *r, preview) for r in rows)
+def render(root, items, stale, style, preview, maps=(), rows=None):
+    if rows is None:
+        rows = list(load(root, items, stale))
+    usage = {}
+    for region in maps:
+        for source in region.get("item", {}).get("assets", []):
+            usage.setdefault(source, []).append(region["key"])
+    cards = "".join(card(root, *r, preview, usage.get(r[0]["source"], ())) for r in rows)
     options = "".join(f'<option>{c}</option>' for c in CATEGORIES
                       if any(e["category"] == c for e, _, _ in rows))
     filters = ""
@@ -281,6 +310,10 @@ def render(root, items, stale, style, preview):
             filters += (f'<select data-field="{field}" aria-label="{label}"><option value="">All {label.lower()}</option>'
                         + "".join(f'<option value="{k}">{title}</option>'
                                   for k, title in labels.items() if k in modes) + "</select>")
+    purposes = sorted({e["icon"]["purpose"] for e, _, _ in rows if "icon_snapshot" in e and e["icon"].get("purpose")})
+    if purposes:
+        filters += ('<select data-field="purpose" aria-label="Icon purpose"><option value="">All icon purposes</option>'
+                    + "".join(f'<option>{escape(v)}</option>' for v in purposes) + "</select>")
     sounds = [audio_cues.labels(e) for e, _, _ in rows]
     for key, label in (("kind", "audio types"), ("tool", "audio tools"),
                        ("speaker", "speakers"), ("locale", "languages")):

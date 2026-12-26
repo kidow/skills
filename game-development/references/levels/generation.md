@@ -1,5 +1,7 @@
 # Procedural generation
 
+Compare [terrain generation](../algorithms/procedural-terrain.md) and [map pressure](../algorithms/map-analysis.md) using actual generator outputs in Algorithms.
+
 ## Approve the generator and four representative outputs
 
 Build a preview generator before production integration. Describe its rules, allowed variation, difficulty targets, reward budgets and recovery behavior. Generate a wider sample, then choose four distinct reproducible seeds that show typical and contrasting layouts. Explain the selection and disclose failures separately. Present all four annotated maps at a comparable scale, labeled with seed and generator version. Mark required paths, locks, optional branches, rewards and exits.

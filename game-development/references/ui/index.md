@@ -1,5 +1,7 @@
 # Gameplay UI task directory
 
+Follow [Game UI Database and screen review](game-ui-database.md) to connect research and in-game evidence through UI References and UI Inspector.
+
 Start from the player's decision. Load one affected surface and the shared behavior it needs. For a spacing fix, inspect the approved component and its neighbors. Skip unrelated genres, systems and research.
 
 ## New game or major redesign

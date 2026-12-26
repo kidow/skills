@@ -211,6 +211,8 @@ Select Multiplayer from the dashboard or open `docs/game/multiplayer.html`. Main
 
 ## Design System
 
+[Shared icons](../references/assets/game-icons.md) use one components rule per family and Icons entries in asset-library.json. The same entries populate Design System and Asset Library. Filter by purpose or provider. Size strips are display previews. Verify the actual engine output separately. Use the optional icon_export.py helper only for monochrome PNG masks.
+
 Record [genre and presentation priorities](../references/workflow/genre-priorities.md) in discovery.json. On refresh the priority panel compares applicable genres with the chosen experiment. Later checks stay outside the displayed denominator but remain required for release and Discord readiness.
 
 Choose **Components** on the dashboard to open `design-system.html#showcase`. Maintain [showcase.json](../references/design-system/showcase.md) and checklist results together. Start the local dev build separately to use live URLs. Native scene names remain text.
@@ -253,6 +255,166 @@ Example with an existing monster, one explicitly requested effect and an existin
 - Use actual game timings and names. Clips use zero-based row-major frames on a uniform, unpadded image grid. The viewer supports motion selection, looping, speed and single-frame steps. For packed atlases, variable durations, particles and skeletal animation provide rendered proof instead. Related audio plays independently. Use a recorded clip to judge synchronization.
 - Use an OBJ source or a separate static OBJ preview (up to 1 MB, 8,000 vertices and 5,000 faces). Rotation, zoom and wireframe show approximate geometry only. Include a rendered turntable for lighting, materials, rigging and motion. Review the original in-engine. Add related media to the review record as proof when used for verification.
 - After updates open the local page, check search, category and status filters, confirm missing counts against designated targets, inspect representative previews and confirm the dashboard link back. A stale review cannot show green in the library. Resolve review-sync errors before sign-off.
+
+### Shader Lab
+
+Use [the shader guides](../references/shaders/index.md). Dashboard refresh creates shader-lab.html from Shaders entries in asset-library.json. Include the source in a review group. Register authored, modified and gameplay- or performance-critical effects only. No separate list or empty-game checklist item is required. Example row with illustrative values:
+
+```json
+{
+  "name": "Shore foam",
+  "category": "Shaders",
+  "source": "effects/foam.frag",
+  "shader": {
+    "mode": "runtime",
+    "authoring": "original",
+    "material": "Harbor water at the pier",
+    "decision": "Stock water obscured the edge. Runtime UVs follow tides better than a loop.",
+    "style": "Ocean palette review 3",
+    "rights": "Original code and studio noise map",
+    "dependencies": ["textures/noise.png"],
+    "before": "proof/pier-off.png",
+    "after": "proof/pier-on.png",
+    "performance": "Minimum device A, build 12, 720p GPU 9 to 10 ms against 16 ms",
+    "compile": "First encounter captured after cold boot",
+    "targets": "720p and ultrawide shoreline checked",
+    "fallback": "Static edge on low quality",
+    "comfort": "Reduced motion holds edge without flicker",
+    "observed": "Player can locate the landing during high tide",
+    "passed": false
+  }
+}
+```
+
+Set mode to runtime or baked. Include inputs, shared includes and baked outputs in dependencies. Record actual engine observations and distinct image or video evidence before setting passed true and completing the normal asset review. For external code set authoring to external and supply top-level provenance including approval. Use shader.algorithm only for a critical algorithm registered in algorithms.json. Changes to the source, parameters, inputs or captures reopen the review.
+
+**Optional WebGL 2 playback.** Only after manual review of a self-contained local .frag or .glsl file up to 128 KiB, set shader.webgl_review to its exact lowercase SHA-256. Use a complete GLSL ES 3.00 fragment with main(), explicit output and optional uniforms uResolution (vec2), uTime (float seconds), uColor (vec3), uIntensity and uScale (float). Speed scales elapsed time. No texture channels, arbitrary scripts or multipass support. Use captures for engine-only effects. Remove the field to disable preview. Refresh after edits and review again before updating the digest.
+
+Optional shader.presets accepts named settings such as `{"Harbor":{"color":"#80d8ff","speed":1,"intensity":1,"scale":1}}`. Keep speed within 0–4, intensity 0–2 and scale 0.1–4. Controls are temporary. Record approved settings in the source record and verify again in play. Only press Play for trusted effects. Never publish embedded source without clearance.
+
+### Maps
+
+Open maps.html locally. Maintain docs/game/maps.json for any game where traversal or spatial layout matters. For a game without relevant spaces use `{"maps":[],"excluded":"Single-screen trivia without spatial decisions"}` with the actual reason. Each registered map adds a release check. Follow [map production](../references/levels/tiled/index.md). Edit only the chosen original. The viewer displays exported layers and projected markers, not raw TMX or engine scenes.
+
+Example manifest with illustrative paths and decisions:
+
+```json
+{
+  "maps": [{
+    "id": "village",
+    "editor": "Tiled 1.12.2",
+    "kind": "authored",
+    "revision": "r2",
+    "approval": "Owner layout review 2",
+    "source": "levels/village.tmx",
+    "dependencies": ["levels/terrain.tsx", "levels/rules.txt"],
+    "tmj": "proof/village-audit.tmj",
+    "export": "proof/village.json",
+    "assets": ["art/ground.png"],
+    "algorithms": ["pursuit"]
+  }]
+}
+```
+
+Use unique lowercase IDs with hyphens. Asset paths must match registered Asset Library sources. Algorithm IDs must match algorithms.json without the alg. prefix. Omit irrelevant lists. Supply tmj for Tiled tile validation using a flattened-dependency audit copy with embedded tile definitions and numeric arrays. The tile count includes occupied tile layer cells across groups and chunks, excluding tile objects. Omit tmj for other tools. Report actual tile checks in the engine either way.
+
+Example engine export with pixel coordinates from the top left. Use project-relative paths and the exact Version in progress.md. Replace sample observations with actual results. Limit each JSON report to 4 MB. Use separate records for floors or large regions.
+
+```json
+{
+  "id": "village", "build": "v1", "width": 960, "height": 540,
+  "layers": {"Ground":"proof/base.png", "Collision":"proof/solid.png", "Navigation":"proof/routes.png"},
+  "tiles": 1480, "tiles_valid": true,
+  "objects": [
+    {"id":"entry","kind":"spawn","x":48,"y":80},
+    {"id":"market","kind":"audio","x":320,"y":160,"w":128,"h":96},
+    {"id":"return","kind":"portal","x":700,"y":110,"target":"village","arrival":"entry","required":true}
+  ],
+  "imported_ids":["entry","market","return"],
+  "routes":"Reached market and returned after unlocking gate",
+  "collision":"Capsule stopped at walls, passed doorway",
+  "zones":"Camera stayed inside. Market audio faded at exit.",
+  "play":"Packaged build round trip, controller replay 4",
+  "performance":"Target device, 12 ms p95 during transition",
+  "passed":false
+}
+```
+
+Provide aligned PNG, JPEG or WebP layers in draw order. Use named object kinds for spawns, NPCs, events, camera bounds, audio and lights. Export expected gameplay objects separately from observed imported_ids. Portals require target map and arrival object IDs. For simple static movement add optional walk rows like `["...",".#.","..."]` using dots for open cells and hashes for blocked cells. Every spawn must reach every required marker by four-way movement. Limit to 262144 cells. For other movement models use actual game tests.
+
+For generated or hybrid kinds include four distinct string seeds and replay observations in the export. Hybrid records need generator_approval in addition to layout approval. Set passed true only after engine checks. After inspecting the layout and evidence, record the Review fingerprint as reviewed on that manifest entry. Refresh again. Changed dependencies, metadata or arrival positions reopen review. Never copy a fingerprint without review.
+
+### Accessibility
+
+Register actual play blockers immediately at any level. Set blocker to a concrete description such as "A player without a microphone cannot confirm extraction". This prioritizes the row and prevents exclusion. For substantial impacts only, add decisions with the relevant keys, for example `"decisions":{"fairness":null,"cost":null}`. Allowed keys are rules, fairness and cost. Ask one at a time and replace each null with the owner's decision reference for the chosen approach. Leave unresolved choices pending. Ordinary fixes need no decision record. Verification still requires a passed replay of the blocked task.
+
+Open accessibility.html after dashboard refresh. Maintain docs/game/accessibility.json. Existing projects can add it directly. The 28 Basic checks always appear. Use the short IDs shown on the page as keys. Checklist IDs add the access. prefix. Link an existing play report with a project-relative file: path or a verified observation plus the standard @sha256 evidence reference.
+
+```json
+{
+  "checks": {
+    "vr": {"excluded": "Flat-screen game with no headset mode"},
+    "navigation": {
+      "implemented": true, "passed": true, "build": "rc2",
+      "device": "PC minimum preset", "input": "Controller",
+      "task": "Start, rebind, pause and recover",
+      "observed": "Focus restored after restart",
+      "evidence": "file:proof/controller-rc2.md",
+      "player_test": "Internal test only",
+      "claim": "Controller navigation in menus",
+      "limitations": "Desktop build only",
+      "feedback": "Focus issue fixed and rechecked in rc2"
+    },
+    "objective-recap": {
+      "area": "Cognitive", "level": "Intermediate",
+      "label": "Recover the current task after returning",
+      "implemented": false
+    }
+  }
+}
+```
+
+Use the exact Version in progress.md. Replace examples with observed evidence. Registered Intermediate and Advanced checks require a lowercase ID, area, level and label. Areas are Motor, Cognitive, Vision, Hearing, Speech and General. Use a specific excluded reason alone for inapplicable tasks. Leave unimplemented or failed tasks open. Set passed false on a regression. Only verified rows with claim text enter the internal store draft. Keep feedback anonymous. See [the workflow](../references/accessibility/index.md).
+
+### UI References and UI Inspector
+
+Open ui-references.html and ui-inspector.html from the local dashboard. Both use docs/game/ui-review.json. Existing projects can add this record without reinitializing. Follow the [screen review guide](../references/ui/game-ui-database.md). Use lowercase IDs with hyphens, project-relative PNG or JPEG captures up to 12 MB each and stable public HTTPS links. Replace the illustrative values with observed evidence.
+
+```json
+{
+  "screens": [{
+    "id": "inventory",
+    "task": "Equip a weapon and return to combat",
+    "target": "PC controller, 1920x1080, Korean",
+    "build": "playtest-12",
+    "references": [{
+      "game": "Example title and edition",
+      "platform": "PC controller",
+      "state": "Inventory selection",
+      "date": "2026-01-12",
+      "url": "https://example.org/gameplay",
+      "timestamp": "03:14",
+      "observed": "Focus returns to the equipped item",
+      "decision": "Keep focus to avoid traversing the list again"
+    }],
+    "capture": "proof/inventory.png",
+    "before": "proof/previous.png",
+    "layout": "Measured bounds against inventory.panel and checked safe insets",
+    "visibility": "Selection remains visible without color and targets stay clear",
+    "interaction": "Cancel returned focus to the original slot in replay 12",
+    "coverage": "Checked controller, long labels and 16:10 in build 12",
+    "passed": false
+  }]
+}
+```
+
+Omit before if unavailable. For still-only research record a screen-level video_gap explaining the limitation and alternative verification. Only add reference preview and permission together. Keep private captures and generated pages out of public builds. Use separate records for significant variants. Set passed true only after actual play and visual checks. Copy Review fingerprint from UI Inspector to the corresponding reviewed field after review and refresh. Changing that record or its images reopens the affected row. For a project without UI, use an empty screens list with a concrete excluded reason.
+
+### Algorithms
+
+Register only systems critical to game rules, fairness or performance. With no qualifying systems, set systems to an empty list and explain why in excluded. The scope check remains open until a reason is recorded.
+
+Dashboard refresh publishes docs/game/algorithms.html from algorithms.json and local game captures. Existing projects can add the file without rerunning initialization. Use the [topic router](../references/algorithms/index.md) and [capture contract](../references/algorithms/interactive-debugging.md). The dashboard never starts a server or executes engine code.
 
 ### Highlights
 

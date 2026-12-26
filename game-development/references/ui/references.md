@@ -4,6 +4,8 @@ Use these leads with the [existing research process](../screens/research.md). Re
 
 ## Combine visual and interaction evidence
 
+Use [the shared screen record](game-ui-database.md) for both dashboard pages. Keep references link-first and document permission before including external previews.
+
 For a new UI direction or major redesign, investigate all three source groups below. Reuse the same evidence log for focused changes and refresh only the affected decisions.
 
 - **Specialist collections.** Search [Game UI Database](https://www.gameuidatabase.com/) and [Interface In Game](https://interfaceingame.com/) by title and player task. Compare actual game screenshots at equivalent states for hierarchy, density, spacing, icon meaning and reserved space. Link the specific example when available.

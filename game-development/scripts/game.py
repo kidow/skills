@@ -64,6 +64,10 @@ def init(write):
         records["multiplayer.json"] = '{"play":"pending"}\n'
         records["spatial-audio.json"] = '{"mode":"pending"}\n'
         records["highlights.json"] = '{"candidates":[],"decision":"","cuts":[]}\n'
+        records["algorithms.json"] = '{"systems":[]}\n'
+        records["ui-review.json"] = '{"screens":[]}\n'
+        records["accessibility.json"] = '{"checks":{}}\n'
+        records["maps.json"] = '{"maps":[]}\n'
     for name, body in records.items():
         path = ROOT / name
         if path.exists() or path.is_symlink():
@@ -197,6 +201,10 @@ def review_snapshot(groups):
             snapshot[key][field] = asset_sources.snapshot(ROOT, entry[field])
         if key not in snapshot:
             continue
+        if "icon_snapshot" in entry:
+            snapshot[key]["icon"] = entry["icon_snapshot"]
+        if "shader_snapshot" in entry:
+            snapshot[key]["shader"] = entry["shader_snapshot"]
         if "sfx" in entry:
             snapshot[key]["sfx"] = audio_cues.snapshot(entry)
         if "voice" not in entry:

@@ -1,5 +1,7 @@
 # Choosing game AI
 
+For pursuit, crowds and perception, select the [route, flow field or sight guide](../algorithms/index.md) and compare exported behavior in Algorithms.
+
 Define what an actor can observe, remember and express before choosing a planner. Start with explicit states for a few mutually exclusive modes. Use a behavior tree for nested sequences that can return running, success or failure. Use utility selection when competing needs vary continuously. Normalize scores and require a meaningful margin or commitment time before switching.
 
 Example: a courier waits for a parcel, walks a route, hands it over and returns. A closed gate triggers a bounded wait or alternate route. Cancel obsolete path requests when the destination changes. Record observed inputs, scores, chosen action and exit cause. Reproduce with the same clock and seed.

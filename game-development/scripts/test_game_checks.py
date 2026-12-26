@@ -1,6 +1,7 @@
 import tempfile
 import json
 import test_quality_review
+import accessibility
 import unittest
 from pathlib import Path
 
@@ -21,14 +22,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 31)
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 34 + len(accessibility.CATALOG))
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn("Missing 75", html)
+        self.assertIn(f"Missing {78 + len(accessibility.CATALOG)}", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -40,6 +41,11 @@ class ChecklistTests(unittest.TestCase):
             self.assertTrue(all(r[1] and r[2] for r in rows))
 
     def test_reason_and_release(self):
+        (self.root / "algorithms.json").write_text('{"excluded":"Fixed target input drill"}')
+        (self.root / "ui-review.json").write_text('{"excluded":"Input drill has no interface"}')
+        (self.root / "maps.json").write_text('{"excluded":"Fixed target drill without movement"}')
+        (self.root / "accessibility.json").write_text(json.dumps({"checks": {
+            k: {"excluded":"Synthetic fixture for unrelated release checks"} for k in accessibility.CATALOG}}))
         self.progress.write_text("- Genre: action\n- Version: v2")
         (self.root / "audit.md").write_text(game.checklist("Audit", game.prompts()).replace(
             "Open | PENDING", "Verified | review 3"))

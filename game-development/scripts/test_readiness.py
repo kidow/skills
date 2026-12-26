@@ -267,6 +267,12 @@ class ReleaseTests(Project):
         verified_system(self.root)
         from test_highlights import selection
         self.write("highlights", selection())
+        self.write("algorithms", dict(excluded="Fixed target input drill"))
+        self.write("ui-review", dict(excluded="Input drill has no interface"))
+        self.write("maps", dict(excluded="Stationary drill without routes"))
+        import accessibility
+        self.write("accessibility", {"checks": {
+            k: {"excluded":"Synthetic fixture for unrelated release checks"} for k in accessibility.CATALOG}})
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
         self.write("multiplayer", dict(play="local", players=[2, 2], modes=["local-multiplayer"],
