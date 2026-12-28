@@ -8,7 +8,8 @@ Use the existing [art workflow](../production/art-production.md) and [consistenc
 | New asset family or changed target | [Specification](specification.md) and [reference views](reference-to-3d.md) |
 | Buildings, mechanical shapes and repeatable props | [Sculta to Blender](procedural-modeling.md) and [environment kits](environments.md) |
 | Organic forms, faces and clothing | [Direct Blender modeling](characters.md) from approved designs |
-| Surface detail and texture export | [Materials](materials.md) |
+| Surface selection and approval | [Material families, Matsynth and PBR](materials/index.md) |
+| Surface detail and texture export | [Surface treatment and baking](materials.md) |
 | Deformation or gameplay motion | [Rigging](rigging.md) and [animation](animation.md) |
 | Runtime cost or delivery | [Optimization](optimization.md) and [acceptance](validation.md) |
 

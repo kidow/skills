@@ -2,6 +2,8 @@
 
 ## Prototype handoff
 
+Prepare the [stage questions and evidence](../mechanics/playtests.md) before the session. Observe naturally, then consolidate findings in Playtests. Keep the existing single owner review.
+
 Use the [testing routes](../testing/index.md) for internal checks and the [observation guide](../testing/playtesting.md) to prepare the owner's task. Record real play separately from simulation.
 
 1. Run automated rule and boundary tests first. Exercise the playable build through two rounds. Check input response, retry, progression and representative difficulty or economy cases. Fix blockers and rerun failures. Report simulations, observed runtime behavior and untested devices separately.

@@ -5,6 +5,8 @@ import asset_sources
 import audio_cues
 import game_icons
 import map_page
+import material_review
+import microsprite
 import palette_page
 import shader_lab
 import algorithms
@@ -16,7 +18,7 @@ from urllib.parse import quote
 
 MARKER = "<!doctype html>\n<!-- game-development asset library v1 -->"
 CATEGORIES = ("Characters", "Monsters", "Animations", "VFX", "Environments",
-              "Items", "UI", "Icons", "Shaders", "Audio", "Voices", "3D Models", "Other")
+              "Items", "UI", "Icons", "Shaders", "Audio", "Voices", "3D Models", "Materials", "Other")
 
 
 def validate_voice(entry):
@@ -65,7 +67,10 @@ def load(root, items=None, stale=False, shader_history=None):
             raise ValueError("Expected boolean planned flag")
         if source in indexed or entry.get("category") not in CATEGORIES:
             raise ValueError(f"Duplicate source or unknown category: {source}")
-        if exists or entry.get("planned") or "palette" in entry or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders"):
+        entry.pop("surface", None)
+        entry.pop("material_snapshot", None)
+        entry.pop("sprite_snapshot", None)
+        if exists or "microsprite" in entry or entry.get("planned") or "palette" in entry or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders", "Materials"):
             audio_cues.validate(entry)
             if "voice" in entry:
                 key = validate_voice(entry)
@@ -77,9 +82,13 @@ def load(root, items=None, stale=False, shader_history=None):
         if source not in indexed and row.get("status") != "Removed" and local(root, source):
             family = row.get("snapshot", {}).get("family", "")
             category = next((c for c in CATEGORIES if c.lower() == family.lower()), "Other")
+            # Individual channels in a review family are not independent surface records.
+            if category == "Materials":
+                category = "Other"
             indexed[source] = dict(name=Path(source).stem, source=source, category=category)
     game_icons.prepare(root, indexed.values(), stale)
     systems = None
+    rules, material_hashes = None, {}
     for source, entry in indexed.items():
         row = items.get(source, {})
         status = "Missing" if not local(root, source) else (
@@ -99,11 +108,17 @@ def load(root, items=None, stale=False, shader_history=None):
                 entry["icon_note"] += " · Review changed icon"
             if entry["icon_note"] and status == "Verified":
                 status = "Needs verification"
+        if entry["category"] in ("Shaders", "Materials") and systems is None:
+            systems = {r[0][4:] for r in algorithms.inspect(root, stale) if r[0] != "alg.scope"}
+        if entry["category"] == "Materials":
+            if rules is None:
+                rules = material_review.baselines(root, stale)
+            status = material_review.assess(root, entry, row, status, rules, indexed, systems, material_hashes)
         if entry["category"] == "Shaders":
-            if systems is None:
-                systems = {r[0][4:] for r in algorithms.inspect(root, stale) if r[0] != "alg.scope"}
             prior = shader_history.get(source, {}) if shader_history is not None else row
             status = shader_lab.assess(root, entry, prior, status, systems)
+        if "microsprite" in entry and not (entry.get("planned") and status == "Missing"):
+            status, entry["sprite_note"] = microsprite.assess(root, entry, row, status, local)
         yield entry, row, status
 
 
@@ -213,6 +228,8 @@ def card(root, entry, row, status, preview, maps=(), palettes=None):
     name = escape(entry["name"])
     note = escape(entry.get("notes", ""))
     candidate = preview(root, source) if local(root, source) else ""
+    if "surface" in entry:
+        candidate = material_review.card(root, entry, preview, map_page.asset_id(source))
     if "shader_snapshot" in entry:
         candidate += shader_lab.summary(entry)
         for key in ("before", "after"):
@@ -222,6 +239,12 @@ def card(root, entry, row, status, preview, maps=(), palettes=None):
     controls = player(entry) if candidate and "<img " in candidate else ""
     if controls:
         candidate = controls + "<details open><summary>Sprite sheet</summary>" + candidate + "</details>"
+    if "sprite_snapshot" in entry:
+        spec = entry["microsprite"]
+        candidate += "<p><strong>Microsprite</strong> · " + escape(entry["sprite_note"]) + "</p>"
+        if isinstance(spec, dict):
+            candidate += "".join(f"<p>{key.title()} · {escape(str(spec[key]))}</p>"
+                                 for key in ("project", "resource", "anchor", "actions", "engine_test") if key in spec)
     obj = entry.get("obj", source if source.lower().endswith(".obj") else None)
     if obj:
         geometry = mesh(local(root, obj))
@@ -349,6 +372,8 @@ b,a{{color:#145aab}}figure{{margin:8px 0}}figcaption{{font-size:12px}}
 video,img,canvas,audio{{width:100%;max-height:310px;object-fit:contain}}
 canvas,img,video{{background:#eef2f4;border-radius:6px}}.sprite canvas{{height:240px;image-rendering:pixelated}}
 .grid{{align-items:start}}summary{{font-weight:600}}
+.surface-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-top:8px;overflow-wrap:anywhere}}
+.surface-grid img{{aspect-ratio:1;object-fit:contain}}
 section[data-trial]:not([data-trial=""]) details{{overflow-wrap:anywhere}}
 </style><main><header><a href="dashboard.html#gallery">← Dashboard</a> · <a href="architecture.html">Architecture</a><h1>Asset Library</h1>
 {'<p class="flag">Review sync failed. Refresh before relying on status.</p>' if stale else ''}

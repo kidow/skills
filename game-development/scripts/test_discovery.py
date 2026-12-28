@@ -72,14 +72,15 @@ class DiscoveryTests(unittest.TestCase):
         self.assertNotIn("Later", [row[3] for row in rows])
         required = sum(row[3] != "N/A" for row in rows)
         html = self.html()
-        self.assertIn("Later 2", html)
-        self.assertIn(f"/ {required - 2} applicable checks", html)
+        self.assertIn("Later 9", html)
+        self.assertIn("Later 7", html)
+        self.assertIn(f"/ {required - 2 - 7} applicable checks", html)
         design = self.root / "design-system.html"
         self.assertIn("Later · Vertical slice", design.read_text())
         self.assertIn("design.record", [row[1] for row in rows if row[3] == "Missing"])
         self.plan["phase"] = "slice"
         self.save()
-        self.assertNotIn("Later 2", self.html())
+        self.assertIn("Later 4", self.html())
         self.assertNotIn("Later · Vertical slice", design.read_text())
 
     def test_package_and_deviation(self):

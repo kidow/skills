@@ -22,14 +22,14 @@ class ChecklistTests(unittest.TestCase):
         self.progress = self.root / "progress.md"
 
     def test_empty_and_hybrid(self):
-        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 36 + len(accessibility.CATALOG))
+        self.assertEqual(len(list(checks.inventory(self.root))), len(game.prompts()) + 46 + len(accessibility.CATALOG))
         self.progress.write_text("- Genre: Puzzle, horror + puzzle\n")
         dashboard.generate(self.root)
         html = (self.root / "dashboard.html").read_text()
         self.assertIn('href="#checklist"', html)
         self.assertEqual(html.count("<code>puzzle.design</code>"), 1)
         self.assertIn("horror.prototype", html)
-        self.assertIn(f"Missing {80 + len(accessibility.CATALOG)}", html)
+        self.assertIn(f"Missing {90 + len(accessibility.CATALOG)}", html)
         self.progress.write_text("- Genre: <unknown>")
         self.assertIn("&lt;unknown&gt;", checks.panel(self.root))
 
@@ -61,7 +61,7 @@ class ChecklistTests(unittest.TestCase):
             checks.require(self.root)
         from test_architecture import verified_architecture
         verified_architecture(self.root)
-        with self.assertRaisesRegex(ValueError, "15 unresolved"):
+        with self.assertRaisesRegex(ValueError, "25 unresolved"):
             checks.require(self.root)
         for name in ("a.png", "b.png"):
             (self.base / name).write_bytes(b"fixture")
@@ -85,9 +85,13 @@ class ChecklistTests(unittest.TestCase):
         (self.root / "highlights.json").write_text(json.dumps(selection()))
         from test_game_security import verified_security
         verified_security(self.root)
+        with self.assertRaisesRegex(ValueError, "10 unresolved"):
+            checks.require(self.root)
+        from test_playtests import verified_playtests
+        verified_playtests(self.root)
         checks.require(self.root)
         html = checks.panel(self.root)
-        self.assertIn("63 / 63", html)
+        self.assertIn("73 / 73", html)
         self.assertEqual(html.count("Abstract target practice"), 6)
 
     def test_scoped_recheck(self):

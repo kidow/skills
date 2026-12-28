@@ -2,6 +2,8 @@
 import hashlib
 import palette_page
 import shader_production
+import material_review
+from map_page import asset_id
 from html import escape
 import json
 from pathlib import Path
@@ -121,7 +123,13 @@ def summary(entry):
 
 
 def render(root, rows, style, badge, preview, palettes=None):
+    rows = list(rows)
     cards = []
+    surfaces = {}
+    for entry, _, state in rows:
+        shader = entry.get("surface", {}).get("shader")
+        if shader:
+            surfaces.setdefault(shader, []).append((entry, state))
     for e, _, status in rows:
         if "shader_snapshot" not in e:
             continue
@@ -142,6 +150,15 @@ def render(root, rows, style, badge, preview, palettes=None):
             parts.append(f'<div><h3>{k.title()}</h3>{media or "Capture needed"}</div>')
         parts.append("</div>")
         parts.append(shader_production.render(root, e, preview))
+        for entry, state in surfaces.get(e["source"], []):
+            parts.append(material_review.link(entry, state, asset_id, badge))
+            fallback = entry["material"].get("fallback")
+            if meaningful(fallback):
+                parts.append(f'<p>Material fallback · {escape(fallback)}</p>')
+            parts.append('<div class="pair">')
+            for title, path in entry["surface"]["states"].items():
+                parts.append(f'<div><h4>{escape(title)}</h4>{preview(root, path)}</div>')
+            parts.append('</div>')
         if palettes:
             parts.append(palette_page.effect(palettes.effects.get(e["source"])))
         if "fragment" in e:

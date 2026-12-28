@@ -6,6 +6,8 @@ import re
 
 from evidence import local_file, meaningful, read, version
 import algorithm_views as views
+import material_review
+from map_page import asset_id
 
 MARKER = "<!doctype html>\n<!-- game-development algorithms v1 -->"
 FIELDS = ("rule", "comparison", "decision", "budget", "observation")
@@ -89,6 +91,8 @@ def render(root, stale, style, badge, assets=(), maps=()):
                              f'{len(source["refs"])} entity links</p>'
                              f'<p>Route check · {escape(str(region["scene"].get("routes", "Pending")))}</p>')
         for entry, _, state in assets:
+            if key != "alg.scope" and entry.get("surface", {}).get("algorithm") == key[4:]:
+                info += material_review.link(entry, state, asset_id, badge)
             if "shader_id" in entry and key != "alg.scope" and entry["shader"].get("algorithm") == key[4:]:
                 info += (f'<p><a href="shader-lab.html#{entry["shader_id"]}">Shader Lab · '
                          f'{escape(entry["name"])}</a> {badge(state)}</p>')

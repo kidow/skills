@@ -55,9 +55,13 @@ for (const box of all(".sprite")) {
     let frame = 0, timer;
     const current = () => clips[motion.selectedIndex];
     function stop() {
-        clearInterval(timer);
+        clearTimeout(timer);
         play.textContent = "Play";
         timer = null;
+    }
+    function duration() {
+        const ms = current().durations?.[frame];
+        return Number.isInteger(ms) && ms >= 20 && ms <= 5000 ? ms : 1000 / current().fps;
     }
     function draw(delta) {
         const {start, width, height, count} = current();
@@ -80,12 +84,18 @@ for (const box of all(".sprite")) {
         ctx.clearRect(0, 0, width, height);
         ctx.drawImage(image, i % cols * width, Math.floor(i / cols) * height,
                       width, height, 0, 0, width, height);
-        output.textContent = (frame + 1) + " / " + count;
+        output.textContent = (frame + 1) + " / " + count + " · " + Math.round(duration()) + " ms";
     }
     function start() {
         stop();
         play.textContent = "Pause";
-        timer = setInterval(() => draw(1), 1000 / current().fps / Number(speed.value));
+        function schedule() {
+            timer = setTimeout(() => {
+                draw(1);
+                if (timer) schedule();
+            }, duration() / Number(speed.value));
+        }
+        schedule();
     }
     play.onclick = () => timer ? stop() : start();
     speed.onchange = () => { if (timer) start(); };

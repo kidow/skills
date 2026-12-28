@@ -207,6 +207,10 @@ Media links are local and relative to the dashboard. Keep the project tree toget
 
 Maintain [spatial-audio.json](../references/audio/spatial-audio-records.md). Refresh the dashboard and open Spatial Audio for the matched engine and Steam Audio captures, performance differences, owner choice and per-target checks. The panel uses local recordings only. The utility does not install a plugin, capture audio or measure game performance.
 
+## Playtests
+
+Maintain [question records and evidence](../references/mechanics/playtests.md) in docs/game/playtests.json. Open Playtests from dashboard.html or follow a play.* checklist link to the matching question. Use the existing balance.json observations for human session summaries. Development views defer future checks. Release checks require a verified answer or a reasoned exclusion for every question. Preserve owner approval separately.
+
 ## Security
 
 The agent [automatically runs reviewed local tools](../references/security/testing/automated-checks.md#automatic-local-execution) on relevant changes and all applicable checks for release candidates. Confirm only a new installation, external project data transfer or cost before proceeding with that action.
@@ -331,6 +335,8 @@ Open `docs/game/design-system.html` from the project dashboard. New projects sta
 
 ## Asset Library
 
+Use [Materials](#materials) for adopted 3D surfaces and their channel previews.
+
 For Godot projects use the [Godot import records](#godot-imports). The Godot type filter works together with provider, origin, status and search. Keep the actual provider even when an add-on is listed on multiple sites.
 
 Filter by Sketchfab to compare [model records](../references/assets/sketchfab.md) and inspect the local engine evidence. Refresh after changes to the original, derivative, evidence or rights. No network or account access occurs during refresh.
@@ -365,6 +371,49 @@ Example with an existing monster, one explicitly requested effect and an existin
 - Use actual game timings and names. Clips use zero-based row-major frames on a uniform, unpadded image grid. The viewer supports motion selection, looping, speed and single-frame steps. For packed atlases, variable durations, particles and skeletal animation provide rendered proof instead. Related audio plays independently. Use a recorded clip to judge synchronization.
 - Use an OBJ source or a separate static OBJ preview (up to 1 MB, 8,000 vertices and 5,000 faces). Rotation, zoom and wireframe show approximate geometry only. Include a rendered turntable for lighting, materials, rigging and motion. Review the original in-engine. Add related media to the review record as proof when used for verification.
 - After updates open the local page, check search, category and status filters, confirm missing counts against designated targets, inspect representative previews and confirm the dashboard link back. A stale review cannot show green in the library. Resolve review-sync errors before sign-off.
+
+### Materials
+
+Follow [material production](../references/3d-art/materials/index.md). In asset-library.json create one Materials entry per adopted surface or independently reviewed variant. Use a stable project-relative source file such as a recipe, native material or editable master. Track it in an asset review family. Keep candidate studies separate. A game without registered materials has no new gate.
+
+```json
+{
+  "name": "Inn beams",
+  "category": "Materials",
+  "source": "art/oak/recipe.json",
+  "material": {
+    "family": "inn-timber",
+    "method": "Matsynth",
+    "revision": "5a34614fb7f1a9ef6c55a04848bae5c9c2a77e18",
+    "recipe": "Oak seed 32, five boards, wear 0.91, 2048 square. Repeat with the tracked Rust driver.",
+    "choice": "Background kit. Varied grain remains legible across repeated beams.",
+    "rights": "Original driver and dye. Record actual output rights review here.",
+    "mode": "baked",
+    "width_m": 1.25,
+    "channels": {
+      "base": "art/oak/base.png",
+      "normal": "art/oak/normal.png",
+      "roughness": "art/oak/rough.png",
+      "height": "art/oak/height.png"
+    },
+    "inputs": {"driver": "art/oak/bake.rs", "runtime": "game/oak.tres"},
+    "mapping": "Board-local UV along the beam. End cuts mapped separately.",
+    "import": "sRGB base, linear data, tangent +Y. Height used only for bump.",
+    "sample": "proof/oak-neutral.png",
+    "scene": "proof/oak-in-game.png",
+    "style": "match",
+    "observed": "Replace with actual build, device and seam observations.",
+    "budget": "Replace with measured texture memory and frame impact.",
+    "passed": false
+  }
+}
+```
+
+- Use method Matsynth, scan, authored or hybrid. Matsynth and hybrid need revision and recipe. Keep the existing provenance record for external assets. Explain the selection, rights, mapping, import, target budget and result. Use width_m for the positive real-world width represented by the tile or preview.
+- Link family to the ID of a Design System rule with area art and kind sample. Include the representative swatch and application in the existing art approval. Compare each surface with the approved family. For style different require approval and reason. Keep a separate local sample and actual engine scene. Preview images use PNG, JPEG, AVIF or WebP. Track original and exported dependencies by label in inputs.
+- Baked surfaces require base. Include normal, roughness and height or explain missing channels in omitted. Metallic, ao and mask are optional. For runtime mode link shader to an existing Shaders source. Runtime and other changing surfaces need states mapping at least two names to distinct local captures and a fallback description. Shader Lab shows the states for the linked shader. Set critical true and algorithm to the registered system ID for rule, fairness or performance critical updates.
+- List the material source under assets on each applicable map. Maps shows surface scale and review status. Algorithms links the relevant material from the matching system. These links do not substitute for the separate map, shader and algorithm tests.
+- Set passed true only after in-game verification. Sync the usual asset reviews and refresh the dashboard. Changes to recorded inputs, images, linked shader source, family approval or material metadata reopen review. Do not register each PBR channel as a separate mandatory asset. Rendering reads local evidence only.
 
 ### Shader Lab
 

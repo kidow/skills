@@ -7,6 +7,21 @@ description: Start a game from scratch in an empty folder, even without an idea 
 
 Keep track of what the player experiences, what the team has built, and what still needs proof. Respond in the user's language. Match local genre terms to the English guides by gameplay mechanics. Ask for clarification only when ambiguity changes the work.
 
+## Ten questions for every game
+
+Revisit these questions when making and testing the game. Use [Playtests](references/mechanics/playtests.md) to connect each answer to a scene, observed behavior and a decision. Ask the owner about consequential uncertainties one at a time. Keep the existing direct play approval.
+
+1. **Core appeal** — Would the central action still be enjoyable without the surrounding rewards?
+2. **Discovery** — Can a new player discover what to do without help from the developer?
+3. **Control** — Does the game respond as the player intended and expected?
+4. **Choice** — Do changing circumstances give the player reasons to choose differently?
+5. **Failure** — After a setback, can the player explain what happened and what to try next?
+6. **Mastery** — What can the player understand or do better through play, beyond character upgrades?
+7. **Curiosity** — What makes the player wonder what might happen next?
+8. **Repetition** — Does repeating the loop reveal new pleasures or turn into a chore?
+9. **Memory** — Which feeling or moment stays with the player after they stop?
+10. **Volition** — When free to stop, does the player choose to continue or return?
+
 ## Start
 
 For security checks, automatically run applicable reviewed local tools during development and candidate verification. Ask one question at a time only before a new installation, sending project information externally or incurring costs. Follow the [local execution procedure](references/security/testing/automated-checks.md#automatic-local-execution).
@@ -128,6 +143,7 @@ Use the same neutral dashboard layout and fixed light palette across projects. K
 - [Typography](references/typography/index.md) — For every new game, consult the [font catalog](references/typography/catalog/index.md) and run a fresh web search for free and paid alternatives. Compare both sources before proposing four combinations on the chosen UI layout. Wait for approval before extending the interface. Confirm purchases separately. Use AI font generation only on request.
 
 - [Graphics production](references/production/art-production.md) — For new art, prefer AI image generation or procedural generation. Use external assets only where needed after confirming usage rights and consistency with the approved style.
+- [3D materials](references/3d-art/materials/index.md) — Evaluate Matsynth first for terrain and repeating backgrounds. Compare scans and authored work for close-ups or signature materials. Approve family samples with the existing art review, bake by default and track adopted surfaces in [Materials](scripts/usage.md#materials).
 - [3D assets](references/3d-art/index.md) — Compare [Sketchfab](references/assets/sketchfab.md) candidates with direct creation on style, quality, rights and adaptation effort. Prefer Sculta blockouts and Blender finishing for rigid kits. Model organic forms directly in Blender from approved views. Use image-to-3D only on request. Separate comparison previews from engine-verified deliveries.
 - [Character design](references/characters/actors.md) — Present four visual options per lead or key NPC for individual selection. Use the approved style for supporting characters without a separate design vote.
 
@@ -249,6 +265,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 
 ### production
 
+- [Pixel characters and animation](references/pixel-art/microsprite.md) — Create new layered Microsprite sources and sheets locally without MCP. Preserve existing pipelines. Verify timing, pose anchors and actual engine playback in Asset Library.
 - [Pixel art](references/pixel-art/index.md) — Research [Lospec](references/pixel-art/lospec.md) and original options. Present each palette with its scene in the existing four art directions for one approval. Pin [roles and variants](references/pixel-art/palette-selection.md), check source pixels and verify the imported composite in motion at play size.
 
 - [game-feel](references/production/game-feel.md) — Input response and sensory feedback

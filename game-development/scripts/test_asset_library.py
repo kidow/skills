@@ -45,6 +45,44 @@ class AssetTests(unittest.TestCase):
         self.project = Path(temp.name)
         self.root = sample(self.project)
 
+    @unittest.skipUnless(__import__("importlib.util").util.find_spec("PIL"), "Pillow required")
+    def test_microsprite(self):
+        import microsprite as ms
+        from PIL import Image
+        layers = {"body": [Image.new("RGBA", (16, 16), color) for color in ("red", "green")],
+                  "gear": [Image.new("RGBA", (16, 16)) for _ in range(2)]}
+        data = ms.build(layers, [{"name":"idle","from":0,"to":1}], [150,50])
+        entries = []
+        for name in ("hero", "mob"):
+            path = self.project / (name+".microsprite")
+            path.write_text(json.dumps(data))
+            ms.export(path, self.project)
+            with self.assertRaises(ValueError):
+                ms.export(path, self.project)
+            entries.append(dict(name=name, source=name+".png", category="Characters",
+                                microsprite=dict(project=path.name, resource=name+".tres",
+                                                 actions="idle loop", anchor="8,15", engine_test="Test fixture")))
+        (self.root/"asset-library.json").write_text(json.dumps(entries))
+        dashboard.generate(self.root)
+        html = (self.root/"asset-library.html").read_text()
+        self.assertIn("Microsprite", html)
+        self.assertIn("[150, 50]", html)
+        self.assertIn('"duration": 0.5', (self.project/"hero.tres").read_text())
+        items = {e["source"]: dict(status="Verified", snapshot=dict(microsprite=e["sprite_snapshot"]))
+                 for e, _, _ in asset_library.load(self.root) if "sprite_snapshot" in e}
+        (self.root/"review.json").write_text(json.dumps(dict(items=items)))
+        def states():
+            return [r[3] for r in game_checks.inventory(self.root) if r[0] == "Pixel animation"]
+        self.assertEqual(states(), ["Verified", "Verified"])
+        data["durations"].reverse()
+        path.write_text(json.dumps(data))
+        self.assertEqual(states(), ["Verified", "Needs verification"])
+        data["tags"][0]["to"] = 2
+        path.write_text(json.dumps(data))
+        self.assertIn("tag", list(asset_library.load(self.root))[1][0]["sprite_note"])
+        (self.project/"hero.png").unlink()
+        self.assertEqual(states()[0], "Missing")
+
     def test_page(self):
         html = (self.root / "asset-library.html").read_text()
         self.assertIn("3 assets · 1 missing", (self.root / "dashboard.html").read_text())

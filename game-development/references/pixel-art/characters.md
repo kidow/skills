@@ -2,6 +2,8 @@
 
 ## Original production first
 
+Start new pixel characters, NPCs and enemies with the [local Microsprite workflow](microsprite.md). Preserve existing editable sources and pipelines. Establish motion with the [animation guide](animation.md) before multiplying directions or skins.
+
 Block a readable neutral silhouette with integer coordinates. Separate indexed body, clothing, hair, accessories and shadows. Define frame size, feet, hand and attachment anchors, drawing order per facing and identifiers for compatible poses. Preserve an asymmetric detail across direction changes. Mirror only approved symmetric parts.
 
 Prototype idle and one interaction before generating variants. Render every layer independently and the final stack. For each action and direction, check missing cels, clipping during overlap, gaps at joints and changes in height caused by trimming. Validate new gear on the widest and narrowest poses. Keep transparent padding out of collision calculations.

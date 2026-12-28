@@ -21,7 +21,7 @@ Prefer reproducible code or CLI work that the agent can render, inspect and revi
 
 | Need | First path | Alternative |
 |---|---|---|
-| [Character families](characters.md) | Original masks, palette indices and layered poses | Pixelorama editing or a rights-cleared modular generator |
+| [Character families](characters.md) | [Local Microsprite projects and sheets](microsprite.md) for new actors | Preserve existing tools, source formats and approvals |
 | [Tiles and maps](tilesets.md) | Choose LDtk, Tiled or native authoring by gameplay | Pixelorama tile art and map previews |
 | [Backgrounds](environments.md) | Seeded layers and authored silhouettes | Specialized shaders or painted planes |
 | [Animation](animation.md) | Timed frames and repeatable sheet export | Pixelorama or LibreSprite timeline refinement |

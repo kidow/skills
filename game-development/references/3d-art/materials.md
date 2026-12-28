@@ -1,5 +1,7 @@
 # Surface treatment and baking
 
+Choose a [material production route](materials/index.md) before baking. Use [Matsynth](materials/matsynth.md) for a first terrain or repeated background study and compare close-up candidates against scans and direct art.
+
 Begin with the approved family swatches in neutral light. Compare material response under grazing light and the gameplay rig. Distinguish actual texture from highlights, shadows and emissive effects.
 
 1. Check UV seams, orientation and checker distortion. Set texel density by projected size. Reserve unique space for unique bakes. Share mirrored or tiled regions only where direction and lighting allow. Check padding at the lowest expected mip level.

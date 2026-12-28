@@ -5,6 +5,7 @@ from urllib.parse import quote
 import hashlib
 import math
 import palette_page
+import material_review
 import re
 
 
@@ -75,7 +76,8 @@ def trial(row, badge):
             f'{escape(row["note"])}<dl>{"".join(details)}</dl>{link}</article>')
 
 
-def render(rows, style, badge, palettes=None):
+def render(rows, style, badge, palettes=None, assets=()):
+    surfaces = {e["source"]:(e, status) for e, _, status in assets if "surface" in e}
     gallery, cards = [], []
     decision = ""
     for row in rows:
@@ -139,6 +141,10 @@ def render(rows, style, badge, palettes=None):
                 parts.append(palette_page.region(palettes.maps.get(key), palettes, asset_id))
             parts.append(f'<details><summary>Objects and portals</summary><ul>{"".join(objects)}</ul></details>')
             for asset in item.get("assets",[]):
+                if asset in surfaces:
+                    entry, status = surfaces[asset]
+                    parts.append(material_review.link(entry, status, asset_id, badge))
+                    continue
                 parts.append(f'<a href="asset-library.html#{asset_id(asset)}">{escape(asset)}</a> ')
             for alg in item.get("algorithms",[]):
                 parts.append(f'<a href="algorithms.html#alg.{quote(alg)}">Algorithm · {escape(alg)}</a> ')

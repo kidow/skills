@@ -1,5 +1,7 @@
 # Playtest observations
 
+Use the [ten questions](playtests.md) as review prompts throughout development. Link findings to the Playtests page and keep the original owner review.
+
 Use the existing [direct play approval](../workflow/playtesting.md) to check enjoyment, clarity and motivation to try again. Include all three in the same review. Do not add another sign-off or infer the owner's judgment from automated runs.
 
 ## Before the session

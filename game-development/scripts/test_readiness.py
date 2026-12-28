@@ -277,6 +277,9 @@ class ReleaseTests(Project):
         import accessibility
         self.write("accessibility", {"checks": {
             k: {"excluded":"Synthetic fixture for unrelated release checks"} for k in accessibility.CATALOG}})
+        self.assertIn("play.core", run().stderr)
+        from test_playtests import verified_playtests
+        verified_playtests(self.root)
         passed = run()
         self.assertEqual(passed.returncode, 0, passed.stderr)
         security_path = self.root / "security.json"

@@ -8,7 +8,9 @@ import algorithms
 import ui_review
 import accessibility
 import map_review
+from map_page import asset_id
 import architecture
+import playtests
 import game_security
 import palette_review
 import audio_cues
@@ -88,7 +90,7 @@ def audit_result(root, item, answer):
     return status, note
 
 
-def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None, cards=None, shared=None, spatial=None, palettes=None, structure=None):
+def inventory(root, stale=False, quality=None, review=None, experiments=None, standards=None, cards=None, shared=None, spatial=None, palettes=None, structure=None, release=True):
     audit = records(root / "audit.md")
     extra = records(root / "checklist.md")
     empty = ("Missing", "")
@@ -122,6 +124,7 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
         yield "Highlights", *row
     yield from principles.checks(root, principles.load(root) if experiments is None else experiments, evaluate)
     plan = discovery.load(root)
+    yield from playtests.inspect(root, stale, plan, quality, review.balance, release)[3]
     shared = shared or multiplayer.inspect(root)
     yield from shared.rows
     spatial = spatial or spatial_audio.inspect(root, review.scope, shared, extra, evaluate)
@@ -153,6 +156,11 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                *evaluate(root, extra.get("godot.reuse", empty)))
     if (root / "asset-library.json").exists():
         for entry, _, status in asset_library.load(root, stale=stale):
+            if "sprite_snapshot" in entry:
+                yield ("Pixel animation", entry["source"], entry["name"] + " · Microsprite source, timing and engine playback",
+                       status, entry["sprite_note"])
+                if not asset_sources.field(entry):
+                    continue
             sound = audio_cues.labels(entry)
             if sound:
                 cue = entry.get("sfx", {})
@@ -166,6 +174,9 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                 if entry["origin"] == "GameDev Market":
                     task += " · Check edition, approval, private files and packaged build"
                 note = entry["origin_reason"]
+                if "surface" in entry:
+                    task += " · Material and engine review"
+                    note = " · ".join(filter(None, (note, entry["surface"]["note"])))
                 if "shader_snapshot" in entry:
                     task += " · Shader Lab · " + entry["shader_review"]
                     note = " · ".join(filter(None, (note, entry["shader_note"])))
@@ -193,6 +204,9 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
             elif sound:
                 yield ("Game audio", entry["source"], entry["name"] + " · " + sound["kind"],
                        status, audio_note)
+            elif "surface" in entry:
+                yield ("Materials", entry["source"], entry["name"] + " · Surface and engine review",
+                       status, entry["surface"]["note"] or entry["source"])
             elif "shader_snapshot" in entry:
                 yield ("Shader Lab", entry["source"], entry["name"] + " · " + entry["shader_review"],
                        status, entry["shader_note"] or entry["source"])
@@ -222,7 +236,7 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
 
 
 def require(root):
-    pending = [key or task for _, key, task, status, _ in inventory(root)
+    pending = [key or task for _, key, task, status, _ in inventory(root, release=True)
                if status not in ("Verified", "N/A")]
     if pending:
         raise ValueError(f"{len(pending)} unresolved checklist items. See dashboard.html. First: {pending[0]}")
@@ -247,7 +261,7 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
         if cards is None:
             cards = showcase.inspect(root, standards, quality, records(root / "checklist.md"), evaluate, stale)
         standards, cards = genre_priority.schedule(discovery.load(root), quality, standards, cards)
-        rows = list(inventory(root, stale, quality, review, experiments, standards, cards, shared, spatial, palettes, structure))
+        rows = list(inventory(root, stale, quality, review, experiments, standards, cards, shared, spatial, palettes, structure, release=False))
     except ValueError as error:
         return (f'<section id="checklist"><h2>Development checklist</h2>{badge("Missing")} '
                 f'Fix checklist records: {escape(str(error))}</section>'
@@ -255,6 +269,10 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
     for group, key, task, status, note in rows:
         counts[status] += 1
         code = f'<code>{escape(key)}</code>'
+        if group == "Materials":
+            code = f'<a href="asset-library.html#{asset_id(key)}">{code}</a>'
+        if group == "Playtests":
+            code = f'<a href="playtests.html#{key}">{code}</a>'
         if group == "Security":
             code = f'<a href="security.html#{key}">{code}</a>'
         if group == "Architecture":

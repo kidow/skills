@@ -1,5 +1,7 @@
 # Shader production
 
+For interactive wetness, snow, footprints or surface wear follow [dynamic surfaces](dynamic-surfaces.md). Keep stable states baked and link the affected [materials](../3d-art/materials/index.md).
+
 Register authored or modified shaders and effects critical to gameplay cues or performance. Skip ordinary stock materials. Use one [Shaders record](../../scripts/usage.md#shader-lab) per delivered source and its approved preset family. Never register every tutorial or rejected idea. Preserve existing artwork and compare changes in the same scene.
 
 1. Specify the event, cue, footprint, camera, target devices and fallback. Explore [Shadertoy](shadertoy.md), then follow [rights review](licensing.md).

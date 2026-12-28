@@ -11,6 +11,8 @@ Define a clip by stable ID, direction, frame sequence, durations, loop range, pi
 
 ## Tools and repeatability
 
+For new characters use [Microsprite offline](microsprite.md) to preserve layer cels and variable holds through export, Asset Library playback and target-engine checks. Keep the original workflow for existing animations.
+
 [Pixelorama](https://github.com/Orama-Interactive/Pixelorama) provides layers, timeline, onion skinning and tags. Check its [CLI manual](https://pixelorama.org/user_manual/cli/) and the installed build. For an existing project, adapt this export example to the actual executable and an unused output path.
 
 ```sh

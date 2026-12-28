@@ -20,6 +20,7 @@ class Report:
     problems: list = field(default_factory=list)
     scenarios: int = 0
     observations: int = 0
+    observed_html: str = ""
 
 
 def schema(record, required, optional=()):
@@ -193,6 +194,7 @@ def render(data):
                         f'Confusion · {label(row["confusion"])}<br>Retry · {label(row["retry"])}</p>'
                         f'Next test · {label(row["next"])}</div>')
     return Report(configured=True, build=data["build"].strip(), scenarios=len(cards), observations=len(sessions),
+                  observed_html="".join(sessions),
                   html=panels("".join(cards), "".join(sessions), build))
 
 
@@ -202,7 +204,7 @@ def panels(simulated, observed, build=""):
             '<small>Simulated outcomes · timing statistics cover completed trials only</small>'
             f'{simulated or "<p>No simulation configured</p>"}</section>'
             f'<section id="playtest-insights"><h2>Playtest Insights{stamp}</h2>'
-            '<small>Observed sessions · counts cannot establish enjoyment</small>'
+            '<small>Observed sessions · counts cannot establish enjoyment · <a href="playtests.html">Playtests</a></small>'
             f'{observed or "<p>No observed sessions recorded</p>"}</section>')
 
 

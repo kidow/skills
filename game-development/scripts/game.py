@@ -68,6 +68,7 @@ def init(write):
         records["ui-review.json"] = '{"screens":[]}\n'
         records["accessibility.json"] = '{"checks":{}}\n'
         records["maps.json"] = '{"editor_selection":{},"maps":[]}\n'
+        records["playtests.json"] = '{"checks":{}}\n'
         records["architecture.json"] = '{"flow":{},"systems":[]}\n'
         records["security.json"] = '{"engine":"","basis":"","features":[],"checks":{}}\n'
     for name, body in records.items():
@@ -207,6 +208,10 @@ def review_snapshot(groups, previous=None):
             snapshot[key]["icon"] = entry["icon_snapshot"]
         if "shader_snapshot" in entry:
             snapshot[key]["shader"] = entry["shader_snapshot"]
+        if "sprite_snapshot" in entry:
+            snapshot[key]["microsprite"] = entry["sprite_snapshot"]
+        if "material_snapshot" in entry:
+            snapshot[key]["material"] = entry["material_snapshot"]
         if "sfx" in entry:
             snapshot[key]["sfx"] = audio_cues.snapshot(entry)
         if "voice" not in entry:
