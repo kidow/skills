@@ -265,6 +265,7 @@ Select the narrowest match for the current question. Read the shared genre guide
 
 ### production
 
+- [OpenFX](references/pixel-art/openfx.md) — Evaluate HUDs, panels and title screens first in OpenFX for new pixel games. Compare combat effects with PixelFX and original work. Keep text, live values, input and state in the engine. Require graphic rights and owner approval before adopting exports.
 - [Pixel characters and animation](references/pixel-art/microsprite.md) — Create new layered Microsprite sources and sheets locally without MCP. Preserve existing pipelines. Verify timing, pose anchors and actual engine playback in Asset Library.
 - [Pixel art](references/pixel-art/index.md) — Research [Lospec](references/pixel-art/lospec.md) and original options. Present each palette with its scene in the existing four art directions for one approval. Pin [roles and variants](references/pixel-art/palette-selection.md), check source pixels and verify the imported composite in motion at play size.
 

@@ -156,6 +156,11 @@ def inventory(root, stale=False, quality=None, review=None, experiments=None, st
                *evaluate(root, extra.get("godot.reuse", empty)))
     if (root / "asset-library.json").exists():
         for entry, _, status in asset_library.load(root, stale=stale):
+            if "fx_info" in entry:
+                yield ("OpenFX", entry["source"], entry["name"] + " · Rights, export and in-game review",
+                       status, entry["fx_note"])
+                if not asset_sources.field(entry):
+                    continue
             if "sprite_snapshot" in entry:
                 yield ("Pixel animation", entry["source"], entry["name"] + " · Microsprite source, timing and engine playback",
                        status, entry["sprite_note"])
@@ -269,7 +274,7 @@ def panel(root, stale=False, preview=None, community=None, items=None, standards
     for group, key, task, status, note in rows:
         counts[status] += 1
         code = f'<code>{escape(key)}</code>'
-        if group == "Materials":
+        if group in ("Materials", "OpenFX"):
             code = f'<a href="asset-library.html#{asset_id(key)}">{code}</a>'
         if group == "Playtests":
             code = f'<a href="playtests.html#{key}">{code}</a>'

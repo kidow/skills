@@ -61,12 +61,17 @@ for (const box of all(".sprite")) {
     }
     function duration() {
         const ms = current().durations?.[frame];
-        return Number.isInteger(ms) && ms >= 20 && ms <= 5000 ? ms : 1000 / current().fps;
+        return Number.isFinite(ms) && ms > 0 && ms <= 60000 ? ms : 1000 / current().fps;
     }
     function draw(delta) {
         const {start, width, height, count} = current();
         const cols = Math.floor(image.naturalWidth / width);
-        const valid = start + count <= cols * Math.floor(image.naturalHeight / height);
+        const coords = current().coords;
+        const valid = coords ? Array.isArray(coords) && coords.length === count &&
+            coords.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isInteger)
+                && p[0] >= 0 && p[1] >= 0 && p[0] + width <= image.naturalWidth
+                && p[1] + height <= image.naturalHeight)
+            : start + count <= cols * Math.floor(image.naturalHeight / height);
         play.disabled = prev.disabled = next.disabled = !valid;
         canvas.hidden = !valid;
         if (!valid) {
@@ -82,15 +87,18 @@ for (const box of all(".sprite")) {
         }
         const ctx = canvas.getContext("2d");
         ctx.clearRect(0, 0, width, height);
-        ctx.drawImage(image, i % cols * width, Math.floor(i / cols) * height,
+        const [x, y] = coords?.[frame] ?? [i % cols * width, Math.floor(i / cols) * height];
+        ctx.drawImage(image, x, y,
                       width, height, 0, 0, width, height);
         output.textContent = (frame + 1) + " / " + count + " · " + Math.round(duration()) + " ms";
     }
     function start() {
         stop();
         play.textContent = "Pause";
+        if (current().loop === false && frame === current().count - 1) draw(1);
         function schedule() {
             timer = setTimeout(() => {
+                if (current().loop === false && frame === current().count - 1) return stop();
                 draw(1);
                 if (timer) schedule();
             }, duration() / Number(speed.value));

@@ -1,5 +1,7 @@
 # Pixel effects in context
 
+For combat, compare [OpenFX](openfx.md), [PixelFX](pixelfx.md) and hand-authored alternatives on the same actor and action. Check for a duplicated weapon, a detached projectile or a second impact when the clip repeats.
+
 For GPU effects follow [pixel-aligned shaders](../shaders/pixel-art.md) and compare runtime output against a baked alternative in [Shader Lab](../../scripts/usage.md#shader-lab).
 
 Name the event and the information the player needs. A pickup should confirm collection even if particles are suppressed. Define event ID, attachment, front or back layer, footprint, palette ramp, timing, repeat policy, priority and maximum concurrent instances. Link optional sound or haptics to the same event.

@@ -101,7 +101,7 @@ def collect(root, stale=False):
         yield "scope", "UI scope", "Missing", str(exc), {}, {}
 
 
-def page(root, rows, name, style, badge):
+def page(root, rows, name, style, badge, fx_html=""):
     title = TITLES[name]
     marker = f"<!doctype html>\n<!-- game-development {name} v1 -->"
     inspector = name == "ui-inspector"
@@ -144,7 +144,7 @@ article img,canvas{{display:block;max-width:100%;height:auto}}canvas{{touch-acti
 </style><body><main><nav><a href="dashboard.html#checklist">Checklist</a> · <a href="{other}.html">{TITLES[other]}</a> ·
 <a href="design-system.html">Design System</a> · <a href="design-system.html#showcase">Components</a> · <a href="asset-library.html">Asset Library</a></nav>
 <h1>{title}</h1><label>Find a screen <input type="search" id="search"></label>
-{"".join(cards)}</main><script>
+{fx_html}{"".join(cards)}</main><script>
 document.querySelector('#search').oninput = e => document.querySelectorAll('article').forEach(a =>
  a.hidden = !a.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
 {js}</script></body></html>"""

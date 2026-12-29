@@ -333,6 +333,10 @@ Choose **Components** on the dashboard to open `design-system.html#showcase`. Ma
 
 Open `docs/game/design-system.html` from the project dashboard. New projects start with temporary [design records](../references/design-system/records.md). Add the same record to existing projects before release. Refresh the dashboard after sample, implementation or evidence changes. The page works offline and shares its audit with the release checklist.
 
+## OpenFX
+
+Follow the [OpenFX production and record guide](../references/pixel-art/openfx.md). Register adopted exports as individual UI, Items, Animations or VFX entries. Use the asset-library.json openfx field. Dashboard refresh reads local sheets and layered PNG exports, links approved rules and runtime screens and derives one checklist item per export. Nothing is installed or downloaded during refresh.
+
 ## Asset Library
 
 Use [Materials](#materials) for adopted 3D surfaces and their channel previews.

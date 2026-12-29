@@ -198,7 +198,7 @@ def render(root, entries, style, preview, showcase_html=""):
             passed = "yes" if status in ("Verified", "N/A", "Later") else "no"
             parts.append(f'<article data-reviewed="{passed}"><div class="tag" data-state="{status}">{status} · {escape(note)}</div>')
             if rule:
-                parts.append(f'<h3>{escape(rule["id"])}</h3>{escape(rule.get("use", ""))}' + specimen(rule))
+                parts.append(f'<h3 id="rule-{escape(rule["id"])}">{escape(rule["id"])}</h3>{escape(rule.get("use", ""))}' + specimen(rule))
                 parts.append('<div class="pair">' + "".join(comparison(root, rule, side, preview)
                              for side in ("reference", "current")) + "</div>")
                 for key in ("observed", "result", "asset", "evidence", "exception", "reason"):

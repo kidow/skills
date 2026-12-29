@@ -1,5 +1,7 @@
 # Game design system
 
+For [OpenFX](../pixel-art/openfx.md) exports, link the approved rule and check palette, grid, native type, states, timing and reusable borders against the target scene. Follow the OpenFX entries to Asset Library and UI Inspector.
+
 For shared symbols, link a components sample to the [icon family workflow](../assets/game-icons.md). Inspect the shared size and state gallery on this page and review individual sources in the Asset Library.
 
 Use this route when the game establishes a visual or feedback language, adds a screen or asset family, or changes an existing convention. Keep the game implementation authoritative. The offline page is a review surface.

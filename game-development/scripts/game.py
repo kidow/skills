@@ -208,6 +208,8 @@ def review_snapshot(groups, previous=None):
             snapshot[key]["icon"] = entry["icon_snapshot"]
         if "shader_snapshot" in entry:
             snapshot[key]["shader"] = entry["shader_snapshot"]
+        if "fx_snapshot" in entry:
+            snapshot[key]["openfx"] = entry["fx_snapshot"]
         if "sprite_snapshot" in entry:
             snapshot[key]["microsprite"] = entry["sprite_snapshot"]
         if "material_snapshot" in entry:

@@ -7,6 +7,7 @@ import game_icons
 import map_page
 import material_review
 import microsprite
+import openfx_review
 import palette_page
 import shader_lab
 import algorithms
@@ -70,7 +71,9 @@ def load(root, items=None, stale=False, shader_history=None):
         entry.pop("surface", None)
         entry.pop("material_snapshot", None)
         entry.pop("sprite_snapshot", None)
-        if exists or "microsprite" in entry or entry.get("planned") or "palette" in entry or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders", "Materials"):
+        entry.pop("fx_info", None)
+        entry.pop("fx_snapshot", None)
+        if exists or "openfx" in entry or "microsprite" in entry or entry.get("planned") or "palette" in entry or asset_sources.field(entry) or entry["category"] in ("Icons", "Shaders", "Materials"):
             audio_cues.validate(entry)
             if "voice" in entry:
                 key = validate_voice(entry)
@@ -88,6 +91,7 @@ def load(root, items=None, stale=False, shader_history=None):
             indexed[source] = dict(name=Path(source).stem, source=source, category=category)
     game_icons.prepare(root, indexed.values(), stale)
     systems = None
+    fx_refs = None
     rules, material_hashes = None, {}
     for source, entry in indexed.items():
         row = items.get(source, {})
@@ -119,6 +123,10 @@ def load(root, items=None, stale=False, shader_history=None):
             status = shader_lab.assess(root, entry, prior, status, systems)
         if "microsprite" in entry and not (entry.get("planned") and status == "Missing"):
             status, entry["sprite_note"] = microsprite.assess(root, entry, row, status, local)
+        if "openfx" in entry and not (entry.get("planned") and status == "Missing"):
+            if fx_refs is None:
+                fx_refs = openfx_review.dependencies(root, stale)
+            status, entry["fx_note"] = openfx_review.assess(root, entry, row, status, local, fx_refs)
         yield entry, row, status
 
 
@@ -245,6 +253,8 @@ def card(root, entry, row, status, preview, maps=(), palettes=None):
         if isinstance(spec, dict):
             candidate += "".join(f"<p>{key.title()} · {escape(str(spec[key]))}</p>"
                                  for key in ("project", "resource", "anchor", "actions", "engine_test") if key in spec)
+    if "fx_info" in entry:
+        candidate += openfx_review.card(entry, map_page.asset_id(source))
     obj = entry.get("obj", source if source.lower().endswith(".obj") else None)
     if obj:
         geometry = mesh(local(root, obj))

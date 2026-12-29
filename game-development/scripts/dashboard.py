@@ -14,6 +14,7 @@ import architecture
 import architecture_page
 import playtests
 import material_review
+import openfx_review
 import game_security
 import ui_review
 import accessibility
@@ -399,6 +400,7 @@ def generate(root, stale=False):
         pass  # Keep raw evidence visible when planning records need repair.
     showcase_html = showcase.render(cards, launch_card) + game_icons.gallery(root, library_rows)
     showcase_html += material_review.design(root, library_rows, preview, game_checks.badge, map_page.asset_id)
+    showcase_html += openfx_review.gallery(library_rows, game_checks.badge, map_page.asset_id, root)
     showcase_html = palette_page.design(palettes, game_checks.badge) + showcase_html
     publish(root / "multiplayer.html", multiplayer_page.render(shared, STYLE, game_checks.badge), multiplayer_page.MARKER)
     publish(root / "playtests.html", playtests.render(playtests.inspect(root, stale), STYLE, game_checks.badge), playtests.MARKER)
@@ -414,7 +416,8 @@ def generate(root, stale=False):
     screens = list(ui_review.collect(root, stale))
     publish(root / "accessibility.html", accessibility.render(root, stale, STYLE, game_checks.badge, palettes), accessibility.MARKER)
     for name in ui_review.TITLES:
-        marker, content = ui_review.page(root, screens, name, STYLE, game_checks.badge)
+        fx_html = openfx_review.gallery(library_rows, game_checks.badge, map_page.asset_id, root, True) if name == "ui-inspector" else ""
+        marker, content = ui_review.page(root, screens, name, STYLE, game_checks.badge, fx_html)
         publish(root / (name + ".html"), content, marker)
     if stale:
         html = html.replace('<main id="top">', '<main id="top"><p class="flag">Review sync failed. Asset status may be stale.</p>', 1)

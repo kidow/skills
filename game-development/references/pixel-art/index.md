@@ -25,7 +25,8 @@ Prefer reproducible code or CLI work that the agent can render, inspect and revi
 | [Tiles and maps](tilesets.md) | Choose LDtk, Tiled or native authoring by gameplay | Pixelorama tile art and map previews |
 | [Backgrounds](environments.md) | Seeded layers and authored silhouettes | Specialized shaders or painted planes |
 | [Animation](animation.md) | Timed frames and repeatable sheet export | Pixelorama or LibreSprite timeline refinement |
-| [Effects](vfx.md) | [PixelFX](pixelfx.md) for compatible effects | Original frames for precise silhouettes and timing |
+| HUDs, panels and title screens | Evaluate [OpenFX](openfx.md) first in new pixel projects | Keep live UI in the engine and preserve established styles |
+| [Effects](vfx.md) | Compare [OpenFX](openfx.md), [PixelFX](pixelfx.md) and original combat effects | Choose by silhouette, timing, integration cost and rights |
 
 ## Rights and provenance
 
